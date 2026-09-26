@@ -39,6 +39,36 @@ GET {{estoqueVegetal_HostAddress}}/api/v1/estoques-liquidos/{{estoque_id}}
 Accept: application/json
 Authorization: Bearer {{auth_token}}
 
+### Create session with stock exit
+POST {{estoqueVegetal_HostAddress}}/api/v1/sessoes
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{auth_token}}
+
+{
+  "sessao": "Sessão 42",
+  "data": "2026-09-26",
+  "tipoSessao": "Cerimônia",
+  "dirigente": "João Pereira",
+  "mestreAssistente": "Maria Silva",
+  "auxiliar": "Pedro Souza",
+  "explanacao": "Explanação opcional",
+  "leituraDocumento": "Leitura opcional",
+  "copos": 30,
+  "vegetal": [
+    { "estoqueId": "{{estoque_id}}", "volumeLitros": 10 }
+  ],
+  "quantidadeUsadaLitros": 10,
+  "saldoLitros": 5
+}
+
+> {% client.global.set("sessao_id", response.body.id); %}
+
+### Get session by id
+GET {{estoqueVegetal_HostAddress}}/api/v1/sessoes/{{sessao_id}}
+Accept: application/json
+Authorization: Bearer {{auth_token}}
+
 ### OpenAPI (Development only)
 GET {{estoqueVegetal_HostAddress}}/openapi/v1.json
 Accept: application/json

@@ -37,6 +37,14 @@ public static class SessaoEndpoints
                 return await next(context);
             });
 
+        group.MapGet("/{id}", GetByIdAsync)
+            .WithName("GetSessao")
+            .Produces<SessaoResponse>()
+            .ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .RequireAuthorization();
+
         return endpoints;
     }
 
@@ -96,6 +104,29 @@ public static class SessaoEndpoints
                 {
                     ["estoqueId"] = resultado.EstoqueIdRejeitado,
                 });
+    }
+
+    private static async Task<IResult> GetByIdAsync(
+        string id,
+        SessaoService service,
+        CancellationToken cancellationToken)
+    {
+        if (!Guid.TryParse(id, out var sessaoId))
+        {
+            return Results.ValidationProblem(new Dictionary<string, string[]>
+            {
+                ["id"] = ["id must be a valid GUID."],
+            });
+        }
+
+        var (sessao, itens) = await service.ObterPorIdAsync(sessaoId, cancellationToken);
+
+        return sessao is null
+            ? Results.Problem(
+                statusCode: StatusCodes.Status404NotFound,
+                title: "Not Found",
+                detail: "Session not found.")
+            : Results.Ok(ToResponse(sessao, itens!, sessao.EstoqueSaldoId));
     }
 
     internal static SessaoResponse ToResponse(

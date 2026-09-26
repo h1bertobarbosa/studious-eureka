@@ -186,9 +186,9 @@ corpo; repetir com id aleatório e conferir `404`.
 | SES-14 | Explanação e leitura opcionais | Tasks | Verified |
 | SES-15 | Autenticação obrigatória no POST | Tasks | Verified |
 | SES-16 | Auditoria de criação | Tasks | Verified |
-| SES-17 | Consulta por id | Tasks | Pending |
-| SES-18 | Id inválido e inexistente no GET | Tasks | Pending |
-| SES-19 | Autenticação obrigatória no GET | Tasks | Pending |
+| SES-17 | Consulta por id | Tasks | Verified |
+| SES-18 | Id inválido e inexistente no GET | Tasks | Verified |
+| SES-19 | Autenticação obrigatória no GET | Tasks | Verified |
 
 **Cobertura:** 19 requisitos, 19 mapeados para tarefas, 0 pendentes.
 

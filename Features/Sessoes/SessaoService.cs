@@ -129,6 +129,7 @@ public sealed class SessaoService(AppDbContext dbContext, TimeProvider timeProvi
             };
             dbContext.EstoquesLiquidos.Add(estoqueSaldo);
             estoqueSaldoId = estoqueSaldo.Id;
+            sessao.EstoqueSaldoId = estoqueSaldo.Id;
         }
 
         await dbContext.SaveChangesAsync(cancellationToken);

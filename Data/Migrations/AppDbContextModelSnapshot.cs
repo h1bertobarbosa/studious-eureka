@@ -143,6 +143,10 @@ namespace EstoqueVegetal.Data.Migrations
                         .HasColumnType("character varying(200)")
                         .HasColumnName("dirigente");
 
+                    b.Property<Guid?>("EstoqueSaldoId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("estoque_saldo_id");
+
                     b.Property<string>("Explanacao")
                         .HasMaxLength(1000)
                         .HasColumnType("character varying(1000)")

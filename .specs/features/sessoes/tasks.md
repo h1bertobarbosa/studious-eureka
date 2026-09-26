@@ -10,7 +10,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 **Design**: `.specs/features/sessoes/design.md`
 **Spec**: `.specs/features/sessoes/spec.md`
-**Status**: In Progress
+**Status**: Done
 
 ---
 
@@ -154,13 +154,15 @@ Cross-phase: T2 -> T3
 
 **Done when**:
 
-- [ ] Id existente retorna `200` com a mesma representação do POST, incluindo array `vegetal` em litros
-- [ ] Id não GUID retorna `400`; id inexistente retorna `404` com Problem Details; sem token retorna `401`
-- [ ] `estoqueVegetal.http` cobre criar sessão e consultar com Bearer token
-- [ ] Gate full passa; `dotnet format --verify-no-changes` limpo
+- [x] Id existente retorna `200` com a mesma representação do POST, incluindo array `vegetal` em litros
+- [x] Id não GUID retorna `400`; id inexistente retorna `404` com Problem Details; sem token retorna `401`
+- [x] `estoqueVegetal.http` cobre criar sessão e consultar com Bearer token
+- [x] Gate full passa; `dotnet format --verify-no-changes` limpo
 
-**Tests**: integration (GetSessaoEndpointTests, coleção postgres)
-**Gate**: full
+**Tests**: integration (GetSessaoEndpointTests, coleção postgres) — 4 casos
+**Gate**: full ✅ (112/112)
+
+**Nota**: para o GET devolver `estoqueSaldoId`, a referência passou a ser persistida em `sessoes.estoque_saldo_id` (migration `AddSessaoEstoqueSaldoId`).
 
 ---
 

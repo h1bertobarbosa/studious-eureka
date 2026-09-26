@@ -191,7 +191,8 @@ public sealed class SessaoServiceTests(PostgresFixture postgres)
         var (ausente, itensAusente) = await service.ObterPorIdAsync(Guid.NewGuid());
 
         Assert.NotNull(encontrada);
-        Assert.Equal(criada.Sessao.Id, encontrada!.Id);
+        Assert.Equal(criada.Sessao!.Id, encontrada!.Id);
+        Assert.Equal(criada.EstoqueSaldoId, encontrada.EstoqueSaldoId);
         Assert.Single(itens!);
         Assert.Equal(estoque.Id, itens![0].EstoqueId);
         Assert.Equal(10000, itens[0].VolumeMl);

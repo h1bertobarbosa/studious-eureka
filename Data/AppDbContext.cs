@@ -85,6 +85,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
             .HasColumnName("quantidade_consumida_ml");
         sessao.Property(item => item.Copos).HasColumnName("copos");
         sessao.Property(item => item.RegistradoPor).HasColumnName("registrado_por");
+        sessao.Property(item => item.EstoqueSaldoId).HasColumnName("estoque_saldo_id");
         sessao.Property(item => item.CriadoEm).HasColumnName("criado_em");
 
         var sessaoVegetal = modelBuilder.Entity<SessaoVegetal>();

@@ -30,5 +30,7 @@ public sealed class Sessao
 
     public Guid RegistradoPor { get; set; }
 
+    public Guid? EstoqueSaldoId { get; set; }
+
     public DateTimeOffset CriadoEm { get; set; }
 }

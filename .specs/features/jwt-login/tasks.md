@@ -178,11 +178,11 @@ de hash sem enumeração de usuário.
 
 **Done when:**
 
-- [ ] Credenciais válidas produzem a resposta bearer esperada.
-- [ ] E-mail ausente, senha incorreta e usuário inativo têm o mesmo resultado.
-- [ ] Usuário ausente percorre verificação com hash sentinela.
-- [ ] Senha, hash e token não são registrados.
-- [ ] Todos os ramos do serviço possuem testes unitários aprovados.
+- [x] Credenciais válidas produzem a resposta bearer esperada.
+- [x] E-mail ausente, senha incorreta e usuário inativo têm o mesmo resultado.
+- [x] Usuário ausente percorre verificação com hash sentinela.
+- [x] Senha, hash e token não são registrados.
+- [x] Todos os ramos do serviço possuem testes unitários aprovados.
 
 **Tests:** unit
 **Gate:** quick

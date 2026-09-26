@@ -10,7 +10,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 **Design**: inline (escopo médio, sem decisões arquiteturais novas)
 **Spec**: `.specs/features/estoque-liquido/spec.md`
-**Status**: In Progress
+**Status**: Done
 
 ---
 

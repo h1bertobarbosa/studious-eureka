@@ -9,7 +9,7 @@ caminho presumido.
 Se a skill não puder ser ativada, pare e informe o usuário.
 
 **Design:** `.specs/features/jwt-login/design.md`
-**Status:** In Progress
+**Status:** Done
 
 ## Test Coverage Matrix
 
@@ -254,10 +254,10 @@ o ambiente completo inicie por um único comando.
 
 **Done when:**
 
-- [ ] Middleware está na ordem correta e endpoints aparecem no OpenAPI.
-- [ ] `Dockerfile` executa a API sem incorporar segredos.
-- [ ] `docker compose up --build` aguarda o banco saudável.
-- [ ] `estoqueVegetal.http` demonstra login, captura do token e `/me`.
+- [x] Middleware está na ordem correta e endpoints aparecem no OpenAPI.
+- [x] `Dockerfile` executa a API sem incorporar segredos.
+- [x] `docker compose up --build` aguarda o banco saudável.
+- [x] `estoqueVegetal.http` demonstra login, captura do token e `/me`.
 - [ ] Gate build completo passa e não há segredo versionado.
 
 **Tests:** integration

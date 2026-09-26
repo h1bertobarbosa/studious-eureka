@@ -1,4 +1,26 @@
 services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_HTTP_PORTS: 8080
+      HttpsRedirection__Enabled: "false"
+      ConnectionStrings__Default: Host=db;Port=5432;Database=${POSTGRES_DB:-estoque_vegetal};Username=${POSTGRES_USER:-estoque};Password=${POSTGRES_PASSWORD:-estoque_dev_only}
+      Jwt__Issuer: estoque-vegetal-api
+      Jwt__Audience: estoque-vegetal-client
+      Jwt__Key: ${JWT_KEY:-local-development-signing-key-change-before-production}
+      Jwt__ExpirationMinutes: 60
+      BOOTSTRAP_ADMIN_EMAIL: ${BOOTSTRAP_ADMIN_EMAIL:-admin@example.com}
+      BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:-change-this-local-password}
+    ports:
+      - "${API_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
   db:
     image: postgres:18-alpine
     environment:

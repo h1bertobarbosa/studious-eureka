@@ -1,0 +1,11 @@
+.git
+.specs
+.env
+.env.*
+!.env.example
+.vs
+.vscode
+bin
+obj
+tests
+TestResults

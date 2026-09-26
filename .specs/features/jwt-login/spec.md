@@ -7,11 +7,11 @@ armazenados no PostgreSQL e emitir tokens JWT para acesso autenticado.
 
 ## Goals
 
-- [ ] Executar PostgreSQL 18 Alpine por Docker Compose.
-- [ ] Autenticar um usuário por e-mail e senha em `POST /api/v1/auth/login`.
-- [ ] Armazenar senhas somente como hash seguro.
-- [ ] Emitir um JWT assinado com tempo de expiração definido.
-- [ ] Cobrir o contrato HTTP e a autenticação com testes de integração.
+- [x] Executar PostgreSQL 18 Alpine por Docker Compose.
+- [x] Autenticar um usuário por e-mail e senha em `POST /api/v1/auth/login`.
+- [x] Armazenar senhas somente como hash seguro.
+- [x] Emitir um JWT assinado com tempo de expiração definido.
+- [x] Cobrir o contrato HTTP e a autenticação com testes de integração.
 
 ## Out of Scope
 
@@ -160,7 +160,7 @@ validar que a sexta retorna `429` com `Retry-After`.
 | AUTH-03 | Validação da entrada | Tasks | Verificado |
 | AUTH-04 | Emissão segura do JWT | Tasks | Verificado |
 | AUTH-05 | Senha protegida | Tasks | Verificado |
-| AUTH-06 | PostgreSQL no Docker | Tasks | Implementando |
+| AUTH-06 | PostgreSQL no Docker | Tasks | Verificado |
 | AUTH-07 | Migrations na inicialização | Tasks | Verificado |
 | AUTH-08 | E-mail único | Tasks | Verificado |
 | AUTH-09 | Seed idempotente | Tasks | Verificado |
@@ -170,14 +170,14 @@ validar que a sexta retorna `429` com `Retry-After`.
 | AUTH-13 | Validação completa do JWT | Tasks | Verificado |
 | AUTH-14 | Rate limit | Tasks | Verificado |
 | AUTH-15 | Retry-After | Tasks | Verificado |
-| AUTH-16 | Inicialização segura | Tasks | Implementando |
+| AUTH-16 | Inicialização segura | Tasks | Verificado |
 
-**Cobertura:** 16 requisitos, 0 mapeados para tarefas, 16 pendentes.
+**Cobertura:** 16 requisitos, 16 mapeados para tarefas, 0 pendentes.
 
 ## Success Criteria
 
-- [ ] Um usuário persistido autentica e acessa `/api/v1/auth/me` com o JWT.
-- [ ] Credenciais e tokens não aparecem em código, configuração versionada ou
+- [x] Um usuário persistido autentica e acessa `/api/v1/auth/me` com o JWT.
+- [x] Credenciais e tokens não aparecem em código, configuração versionada ou
   logs.
-- [ ] Todos os critérios P1 possuem testes automatizados aprovados.
-- [ ] O ambiente local inicia com `docker compose up --build`.
+- [x] Todos os critérios P1 possuem testes automatizados aprovados.
+- [x] O ambiente local inicia com `docker compose up --build`.

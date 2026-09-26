@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="estoqueVegetal.csproj" />
+  <Folder Name="/tests/">
+    <Project Path="tests/EstoqueVegetal.Api.Tests/EstoqueVegetal.Api.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -30,7 +30,8 @@ public sealed class CreateSessaoEndpointTests(PostgresFixture postgres)
             Rota,
             ValidRequest(
                 (estoqueA.Id, 10m),
-                (estoqueB.Id, 10m)) with { SaldoLitros = 5m });
+                (estoqueB.Id, 10m)) with
+            { SaldoLitros = 5m });
 
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
         var payload = await response.Content.ReadFromJsonAsync<SessaoPayload>();

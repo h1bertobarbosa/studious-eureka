@@ -26,6 +26,18 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: AppDbContext.cs:41 / edge case tipo_recipiente (api/ef-core)
 - last seen: 2026-09-26T17:23:25Z
 
+### L-003 - Bloqueio pessimista (FOR UPDATE) só é provado por teste concorrente real (N operações paralelas sobre o mesmo recurso); testes sequenciais não detectam a remoção do lock.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `api/ef-core` · harmful: 0
+- features: sessoes
+- evidence: SessaoService.cs FOR UPDATE / SessaoServiceTests.cs:175 (api/ef-core)
+- last seen: 2026-09-26T18:53:19Z
+
+### L-004 - Quando a spec enumera condições de validação por campo (ausente, vazio, limite), cada condição enumerada precisa de sua própria asserção; um teste por campo não basta.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `api/testing` · harmful: 0
+- features: sessoes
+- evidence: SES-11/SES-12 (api/testing)
+- last seen: 2026-09-26T18:53:19Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

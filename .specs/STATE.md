@@ -26,11 +26,11 @@
 
 ## Handoff
 
-- **Feature**: estoque-liquido / `.specs/features/estoque-liquido`
-- **Phase / Task**: Execute concluída (T1-T4 + FIX-1/FIX-2); Verifier reprovou na 1ª passagem (flap de µs no EST-12 e casing da coluna `tipo_recipiente`), fixes aplicados e PASS na re-verificação (iteração 2)
-- **Completed**: POST `/api/v1/estoques-liquidos` e GET `/{id}` com bearer JWT; entrada em litros e persistência em ml (`volume_ml`); migration `AddEstoqueLiquido`; 41 testes novos (73 no total); 7 commits (506402f..ea30f46)
+- **Feature**: sessoes / `.specs/features/sessoes`
+- **Phase / Task**: Execute concluída (T1-T4 + FIX-1/FIX-2); Verifier reprovou na 1ª passagem (condições de validação sem asserção e mutante sobrevivente do FOR UPDATE), fixes aplicados e PASS na re-verificação (iteração 2)
+- **Completed**: POST `/api/v1/sessoes` e GET `/{id}` com bearer JWT; débito transacional por litros em múltiplos estoques (FOR UPDATE); consumida = usada − saldo; estoque de saldo `Saldo {sessao} M {dirigente}` em `observacoes`; migrations `AddSessoes` e `AddSessaoEstoqueSaldoId`; 48 testes novos (121 no total); 7 commits (fd4dff9..6ee3303)
 - **In-progress**: none
-- **Next step**: possível listagem paginada de lançamentos (fora de escopo desta entrega)
+- **Next step**: possíveis listagens paginadas de sessões/estoques e consulta de saldo disponível (fora de escopo, registradas em context.md)
 - **Blockers**: none
-- **Uncommitted files**: relatório `validation.md`, rastreio da spec e lições L-001/L-002 a commitar
+- **Uncommitted files**: relatório `validation.md`, status da spec e lições L-003/L-004 a commitar
 - **Branch**: main

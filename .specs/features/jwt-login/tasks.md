@@ -126,11 +126,11 @@ idempotente do administrador.
 
 **Done when:**
 
-- [ ] A migration cria usuários e índice único de e-mail normalizado.
-- [ ] O initializer aplica migrations e cria o bootstrap somente quando completo.
-- [ ] Execuções repetidas e concorrentes mantêm um único usuário.
-- [ ] Ausência de variáveis gera aviso sem dados sensíveis.
-- [ ] Testes de integração de persistência e bootstrap passam.
+- [x] A migration cria usuários e índice único de e-mail normalizado.
+- [x] O initializer aplica migrations e cria o bootstrap somente quando completo.
+- [x] Execuções repetidas e concorrentes mantêm um único usuário.
+- [x] Ausência de variáveis gera aviso sem dados sensíveis.
+- [x] Testes de integração de persistência e bootstrap passam.
 
 **Tests:** integration
 **Gate:** full

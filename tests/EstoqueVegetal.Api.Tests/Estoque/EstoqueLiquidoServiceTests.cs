@@ -128,6 +128,27 @@ public sealed class EstoqueLiquidoServiceTests
         Assert.Null(encontrado);
     }
 
+    [Fact]
+    public async Task Create_truncates_creation_time_to_microsecond_precision()
+    {
+        await using var dbContext = CreateContext();
+        var agora = new DateTimeOffset(
+            2026, 9, 26, 12, 0, 0, TimeSpan.Zero).AddTicks(1234567);
+        var service = new EstoqueLiquidoService(dbContext, new FixedTimeProvider(agora));
+
+        var estoque = await service.CreateAsync(
+            TipoRecipiente.Pet,
+            quantidadeRecipientes: 10,
+            volumeLitros: 20,
+            mestrePreparo: "Maria Silva",
+            localPreparo: "Galpão 2",
+            observacoes: null,
+            registradoPor: Guid.NewGuid());
+
+        Assert.Equal(0, estoque.CriadoEm.Ticks % TimeSpan.TicksPerMicrosecond);
+        Assert.Equal(agora.AddTicks(-7), estoque.CriadoEm);
+    }
+
     private static AppDbContext CreateContext()
     {
         var options = new DbContextOptionsBuilder<AppDbContext>()
@@ -137,10 +158,10 @@ public sealed class EstoqueLiquidoServiceTests
     }
 
     private static EstoqueLiquidoService CreateService(AppDbContext dbContext) =>
-        new(dbContext, new FixedTimeProvider());
+        new(dbContext, new FixedTimeProvider(AgoraUtc));
 
-    private sealed class FixedTimeProvider : TimeProvider
+    private sealed class FixedTimeProvider(DateTimeOffset utcNow) : TimeProvider
     {
-        public override DateTimeOffset GetUtcNow() => AgoraUtc;
+        public override DateTimeOffset GetUtcNow() => utcNow;
     }
 }

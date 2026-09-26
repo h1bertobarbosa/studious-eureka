@@ -15,6 +15,7 @@ public sealed class EstoqueLiquidoService(AppDbContext dbContext, TimeProvider t
         Guid registradoPor,
         CancellationToken cancellationToken = default)
     {
+        var criadoEm = timeProvider.GetUtcNow();
         var estoque = new EstoqueLiquido
         {
             Id = Guid.NewGuid(),
@@ -25,7 +26,9 @@ public sealed class EstoqueLiquidoService(AppDbContext dbContext, TimeProvider t
             LocalPreparo = localPreparo.Trim(),
             Observacoes = string.IsNullOrWhiteSpace(observacoes) ? null : observacoes.Trim(),
             RegistradoPor = registradoPor,
-            CriadoEm = timeProvider.GetUtcNow(),
+            CriadoEm = new DateTimeOffset(
+                criadoEm.Ticks - criadoEm.Ticks % TimeSpan.TicksPerMicrosecond,
+                criadoEm.Offset),
         };
 
         dbContext.EstoquesLiquidos.Add(estoque);

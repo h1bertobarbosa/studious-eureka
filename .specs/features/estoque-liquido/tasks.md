@@ -122,15 +122,15 @@ T3 → T4
 
 **Done when**:
 
-- [ ] Caminho feliz retorna `201`, `Location` `/api/v1/estoques-liquidos/{id}` e corpo com `volumeLitros` igual a 20 para entrada 20
-- [ ] Banco persiste `volume_ml` igual a 20000 e `registrado_por` igual ao id do usuário do token
-- [ ] Cada campo inválido retorna `400` apontando o campo (volume ≤ 0, > 100000, 4 casas decimais; tipo inválido; quantidade 0 e 10001; mestre/local vazio e 201 chars; observacoes 1001)
-- [ ] Sem token retorna `401`; corpo acima de 16 KiB retorna `413`
-- [ ] `tipoRecipiente` `PET` é aceito e normalizado; `observacoes` ausente vira null
-- [ ] Gate full passa com todos os testes novos e pré-existentes
+- [x] Caminho feliz retorna `201`, `Location` `/api/v1/estoques-liquidos/{id}` e corpo com `volumeLitros` igual a 20 para entrada 20
+- [x] Banco persiste `volume_ml` igual a 20000 e `registrado_por` igual ao id do usuário do token
+- [x] Cada campo inválido retorna `400` apontando o campo (volume ≤ 0, > 100000, 4 casas decimais; tipo inválido; quantidade 0 e 10001; mestre/local vazio e 201 chars; observacoes 1001)
+- [x] Sem token retorna `401`; corpo acima de 16 KiB retorna `413`
+- [x] `tipoRecipiente` `PET` é aceito e normalizado; `observacoes` ausente vira null
+- [x] Gate full passa com todos os testes novos e pré-existentes
 
-**Tests**: integration (CreateEstoqueLiquidoEndpointTests, coleção postgres)
-**Gate**: full
+**Tests**: integration (CreateEstoqueLiquidoEndpointTests, coleção postgres) — 22 casos
+**Gate**: full ✅ (68/68)
 
 ---
 

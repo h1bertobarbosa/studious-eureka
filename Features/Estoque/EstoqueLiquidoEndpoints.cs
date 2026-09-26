@@ -1,0 +1,162 @@
+using System.Globalization;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+
+namespace EstoqueVegetal.Features.Estoque;
+
+public static class EstoqueLiquidoEndpoints
+{
+    public const string BaseRoute = "/api/v1/estoques-liquidos";
+    private const long MaxRequestBytes = 16 * 1024;
+
+    public static IEndpointRouteBuilder MapEstoqueLiquidoEndpoints(this IEndpointRouteBuilder endpoints)
+    {
+        var group = endpoints.MapGroup(BaseRoute).WithTags("Estoque líquido");
+
+        group.MapPost("/", CreateAsync)
+            .WithName("CreateEstoqueLiquido")
+            .Accepts<CreateEstoqueLiquidoRequest>("application/json")
+            .Produces<EstoqueLiquidoResponse>(StatusCodes.Status201Created)
+            .ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status413PayloadTooLarge)
+            .RequireAuthorization()
+            .AddEndpointFilter(async (context, next) =>
+            {
+                var request = context.HttpContext.Request;
+                if (request.ContentLength > MaxRequestBytes)
+                {
+                    return Results.Problem(
+                        statusCode: StatusCodes.Status413PayloadTooLarge,
+                        title: "Payload Too Large",
+                        detail: "The request body is too large.");
+                }
+
+                return await next(context);
+            });
+
+        return endpoints;
+    }
+
+    private static async Task<IResult> CreateAsync(
+        HttpRequest http,
+        CreateEstoqueLiquidoRequest request,
+        ClaimsPrincipal principal,
+        EstoqueLiquidoService service,
+        CancellationToken cancellationToken)
+    {
+        var errors = Validate(request);
+        if (errors.Count > 0)
+        {
+            return Results.ValidationProblem(errors);
+        }
+
+        if (!Guid.TryParse(
+                principal.FindFirstValue(JwtRegisteredClaimNames.Sub),
+                out var registradoPor))
+        {
+            return Results.Unauthorized();
+        }
+
+        var tipoRecipiente = request.TipoRecipiente!.Trim().ToLowerInvariant() switch
+        {
+            "pet" => TipoRecipiente.Pet,
+            _ => TipoRecipiente.Vidro,
+        };
+
+        var estoque = await service.CreateAsync(
+            tipoRecipiente,
+            request.QuantidadeRecipientes!.Value,
+            request.VolumeLitros!.Value,
+            request.MestrePreparo!,
+            request.LocalPreparo!,
+            request.Observacoes,
+            registradoPor,
+            cancellationToken);
+
+        return Results.Created(
+            string.Create(
+                CultureInfo.InvariantCulture,
+                $"{http.Scheme}://{http.Host}{BaseRoute}/{estoque.Id}"),
+            ToResponse(estoque));
+    }
+
+    internal static EstoqueLiquidoResponse ToResponse(EstoqueLiquido estoque) =>
+        new(
+            estoque.Id,
+            estoque.TipoRecipiente.ToString().ToLowerInvariant(),
+            estoque.QuantidadeRecipientes,
+            estoque.VolumeMl / 1000m,
+            estoque.MestrePreparo,
+            estoque.LocalPreparo,
+            estoque.Observacoes,
+            estoque.CriadoEm);
+
+    private static Dictionary<string, string[]> Validate(CreateEstoqueLiquidoRequest request)
+    {
+        var errors = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase);
+
+        var tipoRecipiente = request.TipoRecipiente?.Trim().ToLowerInvariant();
+        if (tipoRecipiente is not ("pet" or "vidro"))
+        {
+            errors[nameof(request.TipoRecipiente)] =
+                ["tipoRecipiente must be 'pet' or 'vidro'."];
+        }
+
+        if (request.QuantidadeRecipientes is null or < 1 or > 10000)
+        {
+            errors[nameof(request.QuantidadeRecipientes)] =
+                ["quantidadeRecipientes must be between 1 and 10000."];
+        }
+
+        var volumeLitros = request.VolumeLitros;
+        if (volumeLitros is null ||
+            volumeLitros <= 0m ||
+            volumeLitros > 100000m ||
+            volumeLitros != decimal.Round(volumeLitros.Value, 3))
+        {
+            errors[nameof(request.VolumeLitros)] =
+                ["volumeLitros is required, greater than 0, at most 100000, with up to 3 decimal places."];
+        }
+
+        if (string.IsNullOrWhiteSpace(request.MestrePreparo) ||
+            request.MestrePreparo.Trim().Length > 200)
+        {
+            errors[nameof(request.MestrePreparo)] =
+                ["mestrePreparo is required with at most 200 characters."];
+        }
+
+        if (string.IsNullOrWhiteSpace(request.LocalPreparo) ||
+            request.LocalPreparo.Trim().Length > 200)
+        {
+            errors[nameof(request.LocalPreparo)] =
+                ["localPreparo is required with at most 200 characters."];
+        }
+
+        if (request.Observacoes?.Trim().Length > 1000)
+        {
+            errors[nameof(request.Observacoes)] =
+                ["observacoes must have at most 1000 characters."];
+        }
+
+        return errors;
+    }
+}
+
+public sealed record CreateEstoqueLiquidoRequest(
+    string? TipoRecipiente,
+    int? QuantidadeRecipientes,
+    decimal? VolumeLitros,
+    string? MestrePreparo,
+    string? LocalPreparo,
+    string? Observacoes);
+
+public sealed record EstoqueLiquidoResponse(
+    Guid Id,
+    string TipoRecipiente,
+    int QuantidadeRecipientes,
+    decimal VolumeLitros,
+    string MestrePreparo,
+    string LocalPreparo,
+    string? Observacoes,
+    DateTimeOffset CriadoEm);

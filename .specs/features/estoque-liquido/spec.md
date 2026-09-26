@@ -148,17 +148,17 @@ conferir o corpo; repetir com id aleatório e conferir `404`.
 
 | Requisito | História | Fase | Status |
 | --------- | -------- | ---- | ------ |
-| EST-01 | Criação com contrato 201 | Tasks | Pending |
+| EST-01 | Criação com contrato 201 | Tasks | Verified |
 | EST-02 | Persistência em mililitros | Tasks | Implementing |
-| EST-03 | Validação de volume em litros | Tasks | Pending |
-| EST-04 | Validação de tipo de recipiente | Tasks | Pending |
-| EST-05 | Validação de quantidade de recipientes | Tasks | Pending |
-| EST-06 | Validação de mestre e local | Tasks | Pending |
-| EST-07 | Limite de observações | Tasks | Pending |
+| EST-03 | Validação de volume em litros | Tasks | Verified |
+| EST-04 | Validação de tipo de recipiente | Tasks | Verified |
+| EST-05 | Validação de quantidade de recipientes | Tasks | Verified |
+| EST-06 | Validação de mestre e local | Tasks | Verified |
+| EST-07 | Limite de observações | Tasks | Verified |
 | EST-08 | Observações ausentes como null | Tasks | Verified |
-| EST-09 | Autenticação obrigatória no POST | Tasks | Pending |
-| EST-10 | Auditoria de criação | Tasks | Pending |
-| EST-11 | Limite de corpo no POST | Tasks | Pending |
+| EST-09 | Autenticação obrigatória no POST | Tasks | Verified |
+| EST-10 | Auditoria de criação | Tasks | Verified |
+| EST-11 | Limite de corpo no POST | Tasks | Verified |
 | EST-12 | Consulta por id com litros | Tasks | Pending |
 | EST-13 | Id inválido e inexistente no GET | Tasks | Pending |
 | EST-14 | Autenticação obrigatória no GET | Tasks | Pending |

@@ -285,9 +285,10 @@ public sealed class CreateSessaoEndpointTests(PostgresFixture postgres)
     }
 
     [Theory]
+    [InlineData(null)]
     [InlineData(-1)]
     [InlineData(100001)]
-    public async Task Invalid_copos_returns_400(int copos)
+    public async Task Invalid_copos_returns_400(int? copos)
     {
         await using var factory = await SessaoTestHelpers.CreateFactoryAsync(postgres.ConnectionString);
         var (client, _) = await SessaoTestHelpers.AuthenticateAsync(factory);
@@ -298,6 +299,119 @@ public sealed class CreateSessaoEndpointTests(PostgresFixture postgres)
             ValidRequest((estoque.Id, 10m)) with { Copos = copos });
 
         await AssertFieldErrorAsync(response, "copos");
+    }
+
+    [Fact]
+    public async Task Null_vegetal_array_returns_400()
+    {
+        await using var factory = await SessaoTestHelpers.CreateFactoryAsync(postgres.ConnectionString);
+        var (client, _) = await SessaoTestHelpers.AuthenticateAsync(factory);
+        var estoque = await SessaoTestHelpers.SeedEstoqueAsync(factory, volumeMl: 20000);
+
+        using var response = await client.PostAsJsonAsync(
+            Rota,
+            ValidRequest((estoque.Id, 10m)) with { Vegetal = null });
+
+        await AssertFieldErrorAsync(response, "vegetal");
+    }
+
+    [Fact]
+    public async Task Vegetal_above_fifty_items_returns_400()
+    {
+        await using var factory = await SessaoTestHelpers.CreateFactoryAsync(postgres.ConnectionString);
+        var (client, _) = await SessaoTestHelpers.AuthenticateAsync(factory);
+        await SessaoTestHelpers.SeedEstoqueAsync(factory, volumeMl: 20000);
+        var itens = Enumerable.Range(0, 51)
+            .Select(_ => new SessaoVegetalItemRequest(Guid.NewGuid(), 0.001m))
+            .ToList();
+
+        using var response = await client.PostAsJsonAsync(
+            Rota,
+            ValidRequest((Guid.NewGuid(), 0.001m)) with
+            {
+                Vegetal = itens,
+                QuantidadeUsadaLitros = 0.051m,
+            });
+
+        await AssertFieldErrorAsync(response, "vegetal");
+    }
+
+    [Fact]
+    public async Task Item_with_null_volume_returns_400()
+    {
+        await using var factory = await SessaoTestHelpers.CreateFactoryAsync(postgres.ConnectionString);
+        var (client, _) = await SessaoTestHelpers.AuthenticateAsync(factory);
+        var estoque = await SessaoTestHelpers.SeedEstoqueAsync(factory, volumeMl: 20000);
+
+        using var response = await client.PostAsJsonAsync(
+            Rota,
+            ValidRequest((estoque.Id, 10m)) with
+            {
+                Vegetal = [new SessaoVegetalItemRequest(estoque.Id, null)],
+                QuantidadeUsadaLitros = null,
+            });
+
+        await AssertFieldErrorAsync(response, "vegetal");
+    }
+
+    [Fact]
+    public async Task Item_volume_above_100000_returns_400()
+    {
+        await using var factory = await SessaoTestHelpers.CreateFactoryAsync(postgres.ConnectionString);
+        var (client, _) = await SessaoTestHelpers.AuthenticateAsync(factory);
+        var estoque = await SessaoTestHelpers.SeedEstoqueAsync(factory, volumeMl: 20000);
+
+        using var response = await client.PostAsJsonAsync(
+            Rota,
+            ValidRequest((estoque.Id, 10m)) with
+            {
+                Vegetal = [new SessaoVegetalItemRequest(estoque.Id, 100001m)],
+                QuantidadeUsadaLitros = 100001m,
+            });
+
+        await AssertFieldErrorAsync(response, "vegetal");
+    }
+
+    [Fact]
+    public async Task Oversized_tipo_sessao_returns_400()
+    {
+        await using var factory = await SessaoTestHelpers.CreateFactoryAsync(postgres.ConnectionString);
+        var (client, _) = await SessaoTestHelpers.AuthenticateAsync(factory);
+        var estoque = await SessaoTestHelpers.SeedEstoqueAsync(factory, volumeMl: 20000);
+
+        using var response = await client.PostAsJsonAsync(
+            Rota,
+            ValidRequest((estoque.Id, 10m)) with { TipoSessao = new string('t', 101) });
+
+        await AssertFieldErrorAsync(response, "tipoSessao");
+    }
+
+    [Fact]
+    public async Task Oversized_leitura_documento_returns_400()
+    {
+        await using var factory = await SessaoTestHelpers.CreateFactoryAsync(postgres.ConnectionString);
+        var (client, _) = await SessaoTestHelpers.AuthenticateAsync(factory);
+        var estoque = await SessaoTestHelpers.SeedEstoqueAsync(factory, volumeMl: 20000);
+
+        using var response = await client.PostAsJsonAsync(
+            Rota,
+            ValidRequest((estoque.Id, 10m)) with { LeituraDocumento = new string('l', 1001) });
+
+        await AssertFieldErrorAsync(response, "leituraDocumento");
+    }
+
+    [Fact]
+    public async Task Debit_from_zero_volume_stock_returns_422()
+    {
+        await using var factory = await SessaoTestHelpers.CreateFactoryAsync(postgres.ConnectionString);
+        var (client, _) = await SessaoTestHelpers.AuthenticateAsync(factory);
+        var estoque = await SessaoTestHelpers.SeedEstoqueAsync(factory, volumeMl: 0);
+
+        using var response = await client.PostAsJsonAsync(Rota, ValidRequest((estoque.Id, 5m)));
+
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, response.StatusCode);
+        var problem = await response.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.Equal(estoque.Id.ToString(), problem.GetProperty("estoqueId").GetString());
     }
 
     [Theory]
@@ -349,6 +463,7 @@ public sealed class CreateSessaoEndpointTests(PostgresFixture postgres)
             Rota,
             ValidRequest((estoque.Id, 10m)) with
             {
+                Dirigente = "  João Pereira  ",
                 Explanacao = "  Leitura do documento  ",
                 LeituraDocumento = "   ",
             });
@@ -356,6 +471,7 @@ public sealed class CreateSessaoEndpointTests(PostgresFixture postgres)
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
         var payload = await response.Content.ReadFromJsonAsync<SessaoPayload>();
         Assert.NotNull(payload);
+        Assert.Equal("João Pereira", payload.Dirigente);
         Assert.Equal("Leitura do documento", payload.Explanacao);
         Assert.Null(payload.LeituraDocumento);
     }

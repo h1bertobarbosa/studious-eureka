@@ -173,6 +173,34 @@ public sealed class SessaoServiceTests(PostgresFixture postgres)
     }
 
     [Fact]
+    public async Task Concurrent_debits_beyond_available_allow_only_the_available_volume()
+    {
+        await using var factory = await SessaoTestHelpers.CreateFactoryAsync(postgres.ConnectionString);
+        var estoque = await SessaoTestHelpers.SeedEstoqueAsync(factory, volumeMl: 20000);
+
+        var tarefas = Enumerable.Range(0, 10)
+            .Select(_ => Task.Run(async () =>
+            {
+                await using var escopo = factory.Services.CreateAsyncScope();
+                var servico = escopo.ServiceProvider.GetRequiredService<SessaoService>();
+                return await servico.RegistrarAsync(
+                    SessaoTestHelpers.CreateCommand(
+                        [new SessaoVegetalDebito(estoque.Id, 5000)],
+                        quantidadeUsadaMl: 5000,
+                        saldoMl: 0,
+                        registradoPor: Guid.NewGuid()),
+                    CancellationToken.None);
+            }))
+            .ToArray();
+        var resultados = await Task.WhenAll(tarefas);
+
+        Assert.Equal(4, resultados.Count(resultado => resultado.Sucesso));
+        Assert.Equal(6, resultados.Count(resultado => !resultado.Sucesso));
+        Assert.Equal(0, (await SessaoTestHelpers.FindEstoqueAsync(factory, estoque.Id)).VolumeMl);
+        Assert.Equal(4, await SessaoTestHelpers.CountSessoesAsync(factory));
+    }
+
+    [Fact]
     public async Task GetById_returns_session_with_items_or_null()
     {
         await using var factory = await SessaoTestHelpers.CreateFactoryAsync(postgres.ConnectionString);

@@ -179,6 +179,26 @@ Execution is strictly sequential - there is no intra-phase parallelism. A single
 
 ---
 
+---
+
+## Fix Tasks (do Verifier)
+
+### FIX-1: Cobrir condições de validação enumeradas sem asserção
+
+**What**: Testes para SES-11/SES-12 e minors: copos ausente; vegetal ausente/null; >50 itens; volumeLitros ausente e >100000 por item; tipoSessao 101; leituraDocumento 1001; débito de estoque com volume 0 (422); trim de dirigente obrigatório.
+**Where**: `tests/EstoqueVegetal.Api.Tests/Sessoes/CreateSessaoEndpointTests.cs`
+**Requirement**: SES-10, SES-11, SES-12, SES-14
+**Status**: ✅ Done
+
+### FIX-2: Matar mutante do FOR UPDATE com débito concorrente real
+
+**What**: Teste com 10 débitos concorrentes de 5000 ml sobre estoque de 20000 ml: exatamente 4 sucesso, 6 falha, volume final 0. Sem `FOR UPDATE`, mais de 4 passam e o teste falha.
+**Where**: `tests/EstoqueVegetal.Api.Tests/Sessoes/SessaoServiceTests.cs`
+**Requirement**: Edge case de concorrência
+**Status**: ✅ Done
+
+---
+
 ## Task Granularity Check
 
 | Task | Scope | Status |

@@ -190,7 +190,10 @@ corpo; repetir com id aleatório e conferir `404`.
 | SES-18 | Id inválido e inexistente no GET | Tasks | Verified |
 | SES-19 | Autenticação obrigatória no GET | Tasks | Verified |
 
-**Cobertura:** 19 requisitos, 19 mapeados para tarefas, 0 pendentes.
+**Cobertura:** 19 requisitos, 19 mapeados para tarefas, 17 verificados, 2 com
+lacuna de cobertura de teste (SES-11: copos ausente sem asserção; SES-12:
+array ausente, >50 itens, volumeLitros ausente e >100000 sem asserção). Ver
+`validation.md`.
 
 ## Success Criteria
 

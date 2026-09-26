@@ -152,11 +152,11 @@ definidas na especificação.
 
 **Done when:**
 
-- [ ] Configuração ausente ou chave menor que 32 bytes impede inicialização.
-- [ ] Token contém `sub`, `email`, `jti`, `iat`, `nbf` e `exp`.
-- [ ] Emissor, audiência, assinatura e expiração são validados.
-- [ ] `expiresIn` é exatamente `3600`.
-- [ ] Testes unitários validam valores e rejeições, não apenas presença.
+- [x] Configuração ausente ou chave menor que 32 bytes impede inicialização.
+- [x] Token contém `sub`, `email`, `jti`, `iat`, `nbf` e `exp`.
+- [x] Emissor, audiência, assinatura e expiração são validados.
+- [x] `expiresIn` é exatamente `3600`.
+- [x] Testes unitários validam valores e rejeições, não apenas presença.
 
 **Tests:** unit
 **Gate:** quick

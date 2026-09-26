@@ -158,7 +158,7 @@ validar que a sexta retorna `429` com `Retry-After`.
 | AUTH-01 | Login válido | Tasks | Implementando |
 | AUTH-02 | Credencial inválida | Design | Pendente |
 | AUTH-03 | Validação da entrada | Design | Pendente |
-| AUTH-04 | Emissão segura do JWT | Design | Pendente |
+| AUTH-04 | Emissão segura do JWT | Tasks | Verificado |
 | AUTH-05 | Senha protegida | Tasks | Implementando |
 | AUTH-06 | PostgreSQL no Docker | Tasks | Implementando |
 | AUTH-07 | Migrations na inicialização | Tasks | Verificado |
@@ -167,7 +167,7 @@ validar que a sexta retorna `429` com `Retry-After`.
 | AUTH-10 | Seed opcional | Tasks | Verificado |
 | AUTH-11 | Recurso autenticado | Design | Pendente |
 | AUTH-12 | Rejeição de token inválido | Design | Pendente |
-| AUTH-13 | Validação completa do JWT | Design | Pendente |
+| AUTH-13 | Validação completa do JWT | Tasks | Implementando |
 | AUTH-14 | Rate limit | Design | Pendente |
 | AUTH-15 | Retry-After | Design | Pendente |
 | AUTH-16 | Inicialização segura | Tasks | Implementando |

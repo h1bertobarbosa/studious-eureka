@@ -159,9 +159,9 @@ conferir o corpo; repetir com id aleatório e conferir `404`.
 | EST-09 | Autenticação obrigatória no POST | Tasks | Verified |
 | EST-10 | Auditoria de criação | Tasks | Verified |
 | EST-11 | Limite de corpo no POST | Tasks | Verified |
-| EST-12 | Consulta por id com litros | Tasks | Pending |
-| EST-13 | Id inválido e inexistente no GET | Tasks | Pending |
-| EST-14 | Autenticação obrigatória no GET | Tasks | Pending |
+| EST-12 | Consulta por id com litros | Tasks | Verified |
+| EST-13 | Id inválido e inexistente no GET | Tasks | Verified |
+| EST-14 | Autenticação obrigatória no GET | Tasks | Verified |
 
 **Cobertura:** 14 requisitos, 14 mapeados para tarefas, 0 pendentes.
 

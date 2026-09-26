@@ -35,6 +35,14 @@ public static class EstoqueLiquidoEndpoints
                 return await next(context);
             });
 
+        group.MapGet("/{id}", GetByIdAsync)
+            .WithName("GetEstoqueLiquido")
+            .Produces<EstoqueLiquidoResponse>()
+            .ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .RequireAuthorization();
+
         return endpoints;
     }
 
@@ -79,6 +87,29 @@ public static class EstoqueLiquidoEndpoints
                 CultureInfo.InvariantCulture,
                 $"{http.Scheme}://{http.Host}{BaseRoute}/{estoque.Id}"),
             ToResponse(estoque));
+    }
+
+    private static async Task<IResult> GetByIdAsync(
+        string id,
+        EstoqueLiquidoService service,
+        CancellationToken cancellationToken)
+    {
+        if (!Guid.TryParse(id, out var estoqueId))
+        {
+            return Results.ValidationProblem(new Dictionary<string, string[]>
+            {
+                ["id"] = ["id must be a valid GUID."],
+            });
+        }
+
+        var estoque = await service.GetByIdAsync(estoqueId, cancellationToken);
+
+        return estoque is null
+            ? Results.Problem(
+                statusCode: StatusCodes.Status404NotFound,
+                title: "Not Found",
+                detail: "Liquid stock entry not found.")
+            : Results.Ok(ToResponse(estoque));
     }
 
     internal static EstoqueLiquidoResponse ToResponse(EstoqueLiquido estoque) =>

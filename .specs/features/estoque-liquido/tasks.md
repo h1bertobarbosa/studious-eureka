@@ -149,13 +149,13 @@ T3 → T4
 
 **Done when**:
 
-- [ ] Id existente retorna `200` com `volumeLitros` igual a 20 para `volume_ml` 20000
-- [ ] Id não GUID retorna `400`; id inexistente retorna `404` com Problem Details; sem token retorna `401`
-- [ ] `estoqueVegetal.http` cobre criar e consultar com Bearer token
-- [ ] Gate full passa; `dotnet format --verify-no-changes` limpo
+- [x] Id existente retorna `200` com `volumeLitros` igual a 20 para `volume_ml` 20000
+- [x] Id não GUID retorna `400`; id inexistente retorna `404` com Problem Details; sem token retorna `401`
+- [x] `estoqueVegetal.http` cobre criar e consultar com Bearer token
+- [x] Gate full passa; `dotnet format --verify-no-changes` limpo
 
-**Tests**: integration (GetEstoqueLiquidoEndpointTests, coleção postgres)
-**Gate**: full
+**Tests**: integration (GetEstoqueLiquidoEndpointTests, coleção postgres) — 4 casos
+**Gate**: full ✅ (72/72)
 
 ---
 

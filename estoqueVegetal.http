@@ -17,6 +17,28 @@ GET {{estoqueVegetal_HostAddress}}/api/v1/auth/me
 Accept: application/json
 Authorization: Bearer {{auth_token}}
 
+### Create liquid stock entry
+POST {{estoqueVegetal_HostAddress}}/api/v1/estoques-liquidos
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{auth_token}}
+
+{
+  "tipoRecipiente": "pet",
+  "quantidadeRecipientes": 10,
+  "volumeLitros": 20,
+  "mestrePreparo": "Maria Silva",
+  "localPreparo": "Galpão 2",
+  "observacoes": "Primeiro lote"
+}
+
+> {% client.global.set("estoque_id", response.body.id); %}
+
+### Get liquid stock entry by id
+GET {{estoqueVegetal_HostAddress}}/api/v1/estoques-liquidos/{{estoque_id}}
+Accept: application/json
+Authorization: Bearer {{auth_token}}
+
 ### OpenAPI (Development only)
 GET {{estoqueVegetal_HostAddress}}/openapi/v1.json
 Accept: application/json

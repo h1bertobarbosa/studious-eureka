@@ -99,17 +99,17 @@ Cross-phase: T2 -> T3
 
 **Done when**:
 
-- [ ] Débito de dois estoques (10 L cada) grava sessão e deixa 10000 ml em cada
-- [ ] Consumida = usada − saldo persistida em ml; filtrada = soma dos itens
-- [ ] Saldo 5 L cria estoque com observacoes `Saldo {sessao} M {dirigente}`, volume 5000 ml, 1 pet, mestre dirigente, local sessão
-- [ ] Saldo 0 não cria estoque de saldo
-- [ ] Estoque inexistente e volume acima do disponível retornam 422 sem alterar nenhum estoque (atomicidade verificada)
-- [ ] Estoque totalmente debitado permanece com volume 0
-- [ ] Débito concorrente além do disponível: primeira passa, segunda 422 (sequencial no teste)
-- [ ] Gate full passa com todos os testes novos e pré-existentes
+- [x] Débito de dois estoques (10 L cada) grava sessão e deixa 10000 ml em cada
+- [x] Consumida = usada − saldo persistida em ml; filtrada = soma dos itens
+- [x] Saldo 5 L cria estoque com observacoes `Saldo {sessao} M {dirigente}`, volume 5000 ml, 1 pet, mestre dirigente, local sessão
+- [x] Saldo 0 não cria estoque de saldo
+- [x] Estoque inexistente e volume acima do disponível retornam 422 sem alterar nenhum estoque (atomicidade verificada)
+- [x] Estoque totalmente debitado permanece com volume 0
+- [x] Débito concorrente além do disponível: primeira passa, segunda 422 (sequencial no teste)
+- [x] Gate full passa com todos os testes novos e pré-existentes
 
-**Tests**: integration (SessaoServiceTests, coleção postgres)
-**Gate**: full
+**Tests**: integration (SessaoServiceTests, coleção postgres) — 7 casos
+**Gate**: full ✅ (80/80)
 
 ---
 

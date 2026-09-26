@@ -3,6 +3,7 @@ using System.Threading.RateLimiting;
 using EstoqueVegetal.Data;
 using EstoqueVegetal.Features.Auth;
 using EstoqueVegetal.Features.Estoque;
+using EstoqueVegetal.Features.Sessoes;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -27,6 +28,7 @@ builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<EstoqueLiquidoService>();
+builder.Services.AddScoped<SessaoService>();
 builder.Services.AddSingleton(TimeProvider.System);
 
 builder.Services

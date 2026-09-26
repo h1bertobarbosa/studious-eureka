@@ -171,21 +171,21 @@ corpo; repetir com id aleatório e conferir `404`.
 | Requisito | História | Fase | Status |
 | --------- | -------- | ---- | ------ |
 | SES-01 | Criação com contrato 201 | Tasks | Pending |
-| SES-02 | Débito em ml transacional | Tasks | Pending |
-| SES-03 | Estoque inexistente 422 | Tasks | Pending |
-| SES-04 | Débito acima do disponível 422 | Tasks | Pending |
-| SES-05 | Fechamento usada = soma | Tasks | Pending |
+| SES-02 | Débito em ml transacional | Tasks | Verified |
+| SES-03 | Estoque inexistente 422 | Tasks | Verified |
+| SES-04 | Débito acima do disponível 422 | Tasks | Verified |
+| SES-05 | Fechamento usada = soma | Tasks | Verified |
 | SES-06 | Regras de saldo 400 | Tasks | Pending |
-| SES-07 | Estoque de saldo gerado | Tasks | Pending |
-| SES-08 | Saldo zero sem estoque | Tasks | Pending |
-| SES-09 | Estoque zerado mantido | Tasks | Pending |
+| SES-07 | Estoque de saldo gerado | Tasks | Verified |
+| SES-08 | Saldo zero sem estoque | Tasks | Verified |
+| SES-09 | Estoque zerado mantido | Tasks | Verified |
 | SES-10 | Validação de campos da sessão | Tasks | Pending |
 | SES-11 | Validação de copos | Tasks | Pending |
 | SES-12 | Validação do array vegetal | Tasks | Pending |
 | SES-13 | Itens duplicados 400 | Tasks | Pending |
 | SES-14 | Explanação e leitura opcionais | Tasks | Pending |
 | SES-15 | Autenticação obrigatória no POST | Tasks | Pending |
-| SES-16 | Auditoria de criação | Tasks | Pending |
+| SES-16 | Auditoria de criação | Tasks | Verified |
 | SES-17 | Consulta por id | Tasks | Pending |
 | SES-18 | Id inválido e inexistente no GET | Tasks | Pending |
 | SES-19 | Autenticação obrigatória no GET | Tasks | Pending |

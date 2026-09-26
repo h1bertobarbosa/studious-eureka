@@ -47,9 +47,9 @@ internal static class SessaoTestHelpers
         return user.Id;
     }
 
-    public static async Task<HttpClient> AuthenticateAsync(ApiFactory factory)
+    public static async Task<(HttpClient Client, Guid UserId)> AuthenticateAsync(ApiFactory factory)
     {
-        await SeedUserAsync(factory);
+        var userId = await SeedUserAsync(factory);
         using var loginClient = factory.CreateClient();
         using var login = await loginClient.PostAsJsonAsync(
             "/api/v1/auth/login",
@@ -60,7 +60,7 @@ internal static class SessaoTestHelpers
 
         var client = factory.CreateClient();
         client.DefaultRequestHeaders.Authorization = new("Bearer", token.AccessToken);
-        return client;
+        return (client, userId);
     }
 
     public static async Task<EstoqueLiquido> SeedEstoqueAsync(

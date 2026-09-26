@@ -170,21 +170,21 @@ corpo; repetir com id aleatório e conferir `404`.
 
 | Requisito | História | Fase | Status |
 | --------- | -------- | ---- | ------ |
-| SES-01 | Criação com contrato 201 | Tasks | Pending |
+| SES-01 | Criação com contrato 201 | Tasks | Verified |
 | SES-02 | Débito em ml transacional | Tasks | Verified |
 | SES-03 | Estoque inexistente 422 | Tasks | Verified |
 | SES-04 | Débito acima do disponível 422 | Tasks | Verified |
 | SES-05 | Fechamento usada = soma | Tasks | Verified |
-| SES-06 | Regras de saldo 400 | Tasks | Pending |
+| SES-06 | Regras de saldo 400 | Tasks | Verified |
 | SES-07 | Estoque de saldo gerado | Tasks | Verified |
 | SES-08 | Saldo zero sem estoque | Tasks | Verified |
 | SES-09 | Estoque zerado mantido | Tasks | Verified |
-| SES-10 | Validação de campos da sessão | Tasks | Pending |
-| SES-11 | Validação de copos | Tasks | Pending |
-| SES-12 | Validação do array vegetal | Tasks | Pending |
-| SES-13 | Itens duplicados 400 | Tasks | Pending |
-| SES-14 | Explanação e leitura opcionais | Tasks | Pending |
-| SES-15 | Autenticação obrigatória no POST | Tasks | Pending |
+| SES-10 | Validação de campos da sessão | Tasks | Verified |
+| SES-11 | Validação de copos | Tasks | Verified |
+| SES-12 | Validação do array vegetal | Tasks | Verified |
+| SES-13 | Itens duplicados 400 | Tasks | Verified |
+| SES-14 | Explanação e leitura opcionais | Tasks | Verified |
+| SES-15 | Autenticação obrigatória no POST | Tasks | Verified |
 | SES-16 | Auditoria de criação | Tasks | Verified |
 | SES-17 | Consulta por id | Tasks | Pending |
 | SES-18 | Id inválido e inexistente no GET | Tasks | Pending |

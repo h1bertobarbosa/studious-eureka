@@ -104,6 +104,7 @@ app.UseAuthorization();
 
 app.MapAuthEndpoints();
 app.MapEstoqueLiquidoEndpoints();
+app.MapSessaoEndpoints();
 
 await using (var scope = app.Services.CreateAsyncScope())
 {

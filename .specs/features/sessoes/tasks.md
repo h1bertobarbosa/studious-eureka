@@ -128,14 +128,14 @@ Cross-phase: T2 -> T3
 
 **Done when**:
 
-- [ ] Caminho feliz com dois estoques retorna `201`, `Location`, corpo com `quantidadeFiltradaLitros` 20, `quantidadeConsumidaLitros` 15, `saldoLitros` 5, `estoqueSaldoId` preenchido e array `vegetal` em litros
-- [ ] Banco: estoques debitados em ml, sessão + itens persistidos, `registrado_por` = usuário do token
-- [ ] Cada validação de campo retorna `400` apontando o campo (sessão/data/tipo/dirigente/mestre/auxiliar ausentes ou > limite; copos 0→ok/negativo/100001; vegetal ausente/vazio/>50 itens/volume ≤ 0/> 100000/4 casas; usada ≠ soma; saldo negativo e > usada; duplicidade de estoqueId; explanacao/leitura 1001)
-- [ ] Estoque inexistente e disponível insuficiente retornam `422` com Problem Details apontando o item; sem token retorna `401`
-- [ ] Gate full passa com todos os testes novos e pré-existentes
+- [x] Caminho feliz com dois estoques retorna `201`, `Location`, corpo com `quantidadeFiltradaLitros` 20, `quantidadeConsumidaLitros` 15, `saldoLitros` 5, `estoqueSaldoId` preenchido e array `vegetal` em litros
+- [x] Banco: estoques debitados em ml, sessão + itens persistidos, `registrado_por` = usuário do token
+- [x] Cada validação de campo retorna `400` apontando o campo (sessão/data/tipo/dirigente/mestre/auxiliar ausentes ou > limite; copos 0→ok/negativo/100001; vegetal ausente/vazio/>50 itens/volume ≤ 0/> 100000/4 casas; usada ≠ soma; saldo negativo e > usada; duplicidade de estoqueId; explanacao/leitura 1001)
+- [x] Estoque inexistente e disponível insuficiente retornam `422` com Problem Details apontando o item; sem token retorna `401`
+- [x] Gate full passa com todos os testes novos e pré-existentes
 
-**Tests**: integration (CreateSessaoEndpointTests, coleção postgres)
-**Gate**: full
+**Tests**: integration (CreateSessaoEndpointTests, coleção postgres) — 28 casos
+**Gate**: full ✅ (108/108)
 
 ---
 

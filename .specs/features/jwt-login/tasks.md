@@ -100,11 +100,11 @@ externa segura.
 
 **Done when:**
 
-- [ ] `postgres:18-alpine` possui volume persistente e health check com
+- [x] `postgres:18-alpine` possui volume persistente e health check com
   `pg_isready`.
-- [ ] `.env.example` documenta valores locais sem conter segredo real.
-- [ ] A connection string aceita sobrescrita por variável de ambiente.
-- [ ] `docker compose config` e o gate build passam.
+- [x] `.env.example` documenta valores locais sem conter segredo real.
+- [x] A connection string aceita sobrescrita por variável de ambiente.
+- [x] `docker compose config` e o gate build passam.
 
 **Tests:** none
 **Gate:** build

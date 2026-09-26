@@ -170,7 +170,7 @@ validar que a sexta retorna `429` com `Retry-After`.
 | AUTH-13 | Validação completa do JWT | Design | Pendente |
 | AUTH-14 | Rate limit | Design | Pendente |
 | AUTH-15 | Retry-After | Design | Pendente |
-| AUTH-16 | Inicialização segura | Design | Pendente |
+| AUTH-16 | Inicialização segura | Tasks | Implementando |
 
 **Cobertura:** 16 requisitos, 0 mapeados para tarefas, 16 pendentes.
 

@@ -112,6 +112,119 @@ namespace EstoqueVegetal.Data.Migrations
 
                     b.ToTable("estoques_liquidos", (string)null);
                 });
+
+            modelBuilder.Entity("EstoqueVegetal.Features.Sessoes.Sessao", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Auxiliar")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("auxiliar");
+
+                    b.Property<int>("Copos")
+                        .HasColumnType("integer")
+                        .HasColumnName("copos");
+
+                    b.Property<DateTimeOffset>("CriadoEm")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("criado_em");
+
+                    b.Property<DateOnly>("Data")
+                        .HasColumnType("date")
+                        .HasColumnName("data");
+
+                    b.Property<string>("Dirigente")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("dirigente");
+
+                    b.Property<string>("Explanacao")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("explanacao");
+
+                    b.Property<string>("LeituraDocumento")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("leitura_documento");
+
+                    b.Property<string>("MestreAssistente")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("mestre_assistente");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("sessao");
+
+                    b.Property<int>("QuantidadeConsumidaMl")
+                        .HasColumnType("integer")
+                        .HasColumnName("quantidade_consumida_ml");
+
+                    b.Property<int>("QuantidadeFiltradaMl")
+                        .HasColumnType("integer")
+                        .HasColumnName("quantidade_filtrada_ml");
+
+                    b.Property<Guid>("RegistradoPor")
+                        .HasColumnType("uuid")
+                        .HasColumnName("registrado_por");
+
+                    b.Property<int>("SaldoMl")
+                        .HasColumnType("integer")
+                        .HasColumnName("saldo_ml");
+
+                    b.Property<string>("TipoSessao")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("tipo_sessao");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("sessoes", (string)null);
+                });
+
+            modelBuilder.Entity("EstoqueVegetal.Features.Sessoes.SessaoVegetal", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("EstoqueId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("estoque_id");
+
+                    b.Property<Guid>("SessaoId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("sessao_id");
+
+                    b.Property<int>("VolumeMl")
+                        .HasColumnType("integer")
+                        .HasColumnName("volume_ml");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SessaoId");
+
+                    b.ToTable("sessao_vegetais", (string)null);
+                });
+
+            modelBuilder.Entity("EstoqueVegetal.Features.Sessoes.SessaoVegetal", b =>
+                {
+                    b.HasOne("EstoqueVegetal.Features.Sessoes.Sessao", null)
+                        .WithMany()
+                        .HasForeignKey("SessaoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
 #pragma warning restore 612, 618
         }
     }

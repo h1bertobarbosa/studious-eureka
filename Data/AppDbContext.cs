@@ -1,5 +1,6 @@
 using EstoqueVegetal.Features.Auth;
 using EstoqueVegetal.Features.Estoque;
+using EstoqueVegetal.Features.Sessoes;
 using Microsoft.EntityFrameworkCore;
 
 namespace EstoqueVegetal.Data;
@@ -10,6 +11,10 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<User> Users => Set<User>();
 
     public DbSet<EstoqueLiquido> EstoquesLiquidos => Set<EstoqueLiquido>();
+
+    public DbSet<Sessao> Sessoes => Set<Sessao>();
+
+    public DbSet<SessaoVegetal> SessaoVegetais => Set<SessaoVegetal>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -56,5 +61,43 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
             .HasMaxLength(1000);
         estoqueLiquido.Property(item => item.RegistradoPor).HasColumnName("registrado_por");
         estoqueLiquido.Property(item => item.CriadoEm).HasColumnName("criado_em");
+
+        var sessao = modelBuilder.Entity<Sessao>();
+
+        sessao.ToTable("sessoes");
+        sessao.HasKey(item => item.Id);
+        sessao.Property(item => item.Id).HasColumnName("id").ValueGeneratedNever();
+        sessao.Property(item => item.Nome).HasColumnName("sessao").HasMaxLength(100);
+        sessao.Property(item => item.Data).HasColumnName("data");
+        sessao.Property(item => item.TipoSessao).HasColumnName("tipo_sessao").HasMaxLength(100);
+        sessao.Property(item => item.Dirigente).HasColumnName("dirigente").HasMaxLength(200);
+        sessao.Property(item => item.MestreAssistente)
+            .HasColumnName("mestre_assistente")
+            .HasMaxLength(200);
+        sessao.Property(item => item.Auxiliar).HasColumnName("auxiliar").HasMaxLength(200);
+        sessao.Property(item => item.Explanacao).HasColumnName("explanacao").HasMaxLength(1000);
+        sessao.Property(item => item.LeituraDocumento)
+            .HasColumnName("leitura_documento")
+            .HasMaxLength(1000);
+        sessao.Property(item => item.QuantidadeFiltradaMl).HasColumnName("quantidade_filtrada_ml");
+        sessao.Property(item => item.SaldoMl).HasColumnName("saldo_ml");
+        sessao.Property(item => item.QuantidadeConsumidaMl)
+            .HasColumnName("quantidade_consumida_ml");
+        sessao.Property(item => item.Copos).HasColumnName("copos");
+        sessao.Property(item => item.RegistradoPor).HasColumnName("registrado_por");
+        sessao.Property(item => item.CriadoEm).HasColumnName("criado_em");
+
+        var sessaoVegetal = modelBuilder.Entity<SessaoVegetal>();
+
+        sessaoVegetal.ToTable("sessao_vegetais");
+        sessaoVegetal.HasKey(item => item.Id);
+        sessaoVegetal.Property(item => item.Id).HasColumnName("id").ValueGeneratedNever();
+        sessaoVegetal.Property(item => item.SessaoId).HasColumnName("sessao_id");
+        sessaoVegetal.Property(item => item.EstoqueId).HasColumnName("estoque_id");
+        sessaoVegetal.Property(item => item.VolumeMl).HasColumnName("volume_ml");
+        sessaoVegetal.HasOne<Sessao>()
+            .WithMany()
+            .HasForeignKey(item => item.SessaoId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

@@ -38,7 +38,9 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
         estoqueLiquido.Property(item => item.Id).HasColumnName("id").ValueGeneratedNever();
         estoqueLiquido.Property(item => item.TipoRecipiente)
             .HasColumnName("tipo_recipiente")
-            .HasConversion<string>()
+            .HasConversion(
+                tipo => tipo.ToString().ToLowerInvariant(),
+                valor => Enum.Parse<TipoRecipiente>(valor, ignoreCase: true))
             .HasMaxLength(10);
         estoqueLiquido.Property(item => item.QuantidadeRecipientes)
             .HasColumnName("quantidade_recipientes");

@@ -96,6 +96,9 @@ public sealed class CreateEstoqueLiquidoEndpointTests(PostgresFixture postgres)
         var persistido = await FindAsync(factory, payload.Id);
         Assert.NotNull(persistido);
         Assert.Equal(TipoRecipiente.Pet, persistido.TipoRecipiente);
+        Assert.Equal(
+            "pet",
+            await FindTipoRecipienteColumnAsync(factory, payload.Id));
 
         await factory.DisposeAsync();
     }
@@ -348,6 +351,15 @@ public sealed class CreateEstoqueLiquidoEndpointTests(PostgresFixture postgres)
         return await dbContext.EstoquesLiquidos
             .AsNoTracking()
             .SingleOrDefaultAsync(item => item.Id == id);
+    }
+
+    private static async Task<string> FindTipoRecipienteColumnAsync(ApiFactory factory, Guid id)
+    {
+        await using var scope = factory.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        return await dbContext.Database.SqlQueryRaw<string>(
+            "SELECT tipo_recipiente AS \"Value\" FROM estoques_liquidos WHERE id = {0}",
+            id).SingleAsync();
     }
 
     private sealed record EstoqueLiquidoPayload(

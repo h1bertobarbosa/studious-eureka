@@ -129,8 +129,8 @@ T3 → T4
 - [x] `tipoRecipiente` `PET` é aceito e normalizado; `observacoes` ausente vira null
 - [x] Gate full passa com todos os testes novos e pré-existentes
 
-**Tests**: integration (CreateEstoqueLiquidoEndpointTests, coleção postgres) — 22 casos
-**Gate**: full ✅ (68/68)
+**Tests**: integration (CreateEstoqueLiquidoEndpointTests, coleção postgres) — 27 casos
+**Gate**: full ✅ (68/68 na entrega; 73/73 após fixes)
 
 ---
 
@@ -169,6 +169,24 @@ Cross-phase: T2 -> T3
 ```
 
 Execution is strictly sequential - there is no intra-phase parallelism. A single agent (or batch worker) works one task at a time, in order. Total: 4 tasks, single batch, inline execution.
+
+---
+
+## Fix Tasks (do Verifier)
+
+### FIX-1: Alinhar CriadoEm à precisão de microssegundos do armazenamento
+
+**What**: Truncar `CriadoEm` para µs no serviço antes de persistir, eliminando flap do EST-12 (ticks de 100 ns vs `timestamptz` em µs).
+**Where**: `Features/Estoque/EstoqueLiquidoService.cs`, `tests/EstoqueVegetal.Api.Tests/Estoque/EstoqueLiquidoServiceTests.cs`
+**Requirement**: EST-12
+**Status**: ✅ Done
+
+### FIX-2: Persistir tipo de recipiente em minúsculas
+
+**What**: Conversor explícito no mapeamento (`ToString().ToLowerInvariant()` + parse case-insensitive) para a coluna bruta `tipo_recipiente` armazenar `pet`/`vidro`, com asserção de coluna bruta no teste de integração.
+**Where**: `Data/AppDbContext.cs`, `tests/EstoqueVegetal.Api.Tests/Estoque/CreateEstoqueLiquidoEndpointTests.cs`
+**Requirement**: Edge case de normalização
+**Status**: ✅ Done
 
 ---
 

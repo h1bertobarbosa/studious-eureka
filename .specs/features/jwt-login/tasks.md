@@ -230,9 +230,9 @@ tentativas por minuto por IP.
 
 **Done when:**
 
-- [ ] Token válido retorna somente ID e e-mail com `200`.
-- [ ] Token ausente, inválido ou expirado retorna `401`.
-- [ ] Testes verificam os valores retornados e a validação criptográfica.
+- [x] Token válido retorna somente ID e e-mail com `200`.
+- [x] Token ausente, inválido ou expirado retorna `401`.
+- [x] Testes verificam os valores retornados e a validação criptográfica.
 
 **Tests:** integration
 **Gate:** full

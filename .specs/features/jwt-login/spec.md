@@ -165,9 +165,9 @@ validar que a sexta retorna `429` com `Retry-After`.
 | AUTH-08 | E-mail único | Tasks | Verificado |
 | AUTH-09 | Seed idempotente | Tasks | Verificado |
 | AUTH-10 | Seed opcional | Tasks | Verificado |
-| AUTH-11 | Recurso autenticado | Design | Pendente |
-| AUTH-12 | Rejeição de token inválido | Design | Pendente |
-| AUTH-13 | Validação completa do JWT | Tasks | Implementando |
+| AUTH-11 | Recurso autenticado | Tasks | Verificado |
+| AUTH-12 | Rejeição de token inválido | Tasks | Verificado |
+| AUTH-13 | Validação completa do JWT | Tasks | Verificado |
 | AUTH-14 | Rate limit | Tasks | Verificado |
 | AUTH-15 | Retry-After | Tasks | Verificado |
 | AUTH-16 | Inicialização segura | Tasks | Implementando |

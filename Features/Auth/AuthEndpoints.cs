@@ -1,4 +1,6 @@
 using System.Net.Mail;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
 
 namespace EstoqueVegetal.Features.Auth;
 
@@ -34,7 +36,23 @@ public static class AuthEndpoints
                 return await next(context);
             });
 
+        group.MapGet("/me", GetCurrentUser)
+            .WithName("GetCurrentUser")
+            .Produces<CurrentUserResponse>()
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .RequireAuthorization();
+
         return endpoints;
+    }
+
+    private static IResult GetCurrentUser(ClaimsPrincipal principal)
+    {
+        var subject = principal.FindFirstValue(JwtRegisteredClaimNames.Sub);
+        var email = principal.FindFirstValue(JwtRegisteredClaimNames.Email);
+
+        return Guid.TryParse(subject, out var id) && !string.IsNullOrWhiteSpace(email)
+            ? Results.Ok(new CurrentUserResponse(id, email))
+            : Results.Unauthorized();
     }
 
     private static async Task<IResult> LoginAsync(
@@ -81,3 +99,5 @@ public static class AuthEndpoints
 }
 
 public sealed record LoginRequest(string Email, string Password);
+
+public sealed record CurrentUserResponse(Guid Id, string Email);

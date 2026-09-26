@@ -26,15 +26,11 @@
 
 ## Handoff
 
-- **Feature**: jwt-login / `.specs/features/jwt-login`
-- **Phase / Task**: Phase 1 / T1 - preparar solução, testes e Git
-- **Completed**: none
-- **In-progress**: especificação, contexto, design e tarefas aprovados; nenhuma
-  implementação de T1 foi aplicada
-- **Next step**: liberar um SDK .NET 10 executável, acesso ao daemon Docker e
-  escrita em `.git`, então retomar T1 pelo scaffold de testes
-- **Blockers**: `/snap/bin/dotnet` falha por capability ausente; acesso a
-  `/var/run/docker.sock` é negado; `.git/config` está somente leitura no sandbox
-- **Uncommitted files**: `AGENTS.md`, `.specs/`, arquivos iniciais do projeto e
-  `.gitignore` já aparecem como não rastreados
-- **Branch**: main, repositório sem commit inicial
+- **Feature**: estoque-liquido / `.specs/features/estoque-liquido`
+- **Phase / Task**: Execute concluída (T1-T4 + FIX-1/FIX-2); Verifier reprovou na 1ª passagem (flap de µs no EST-12 e casing da coluna `tipo_recipiente`), fixes aplicados e PASS na re-verificação (iteração 2)
+- **Completed**: POST `/api/v1/estoques-liquidos` e GET `/{id}` com bearer JWT; entrada em litros e persistência em ml (`volume_ml`); migration `AddEstoqueLiquido`; 41 testes novos (73 no total); 7 commits (506402f..ea30f46)
+- **In-progress**: none
+- **Next step**: possível listagem paginada de lançamentos (fora de escopo desta entrega)
+- **Blockers**: none
+- **Uncommitted files**: relatório `validation.md`, rastreio da spec e lições L-001/L-002 a commitar
+- **Branch**: main

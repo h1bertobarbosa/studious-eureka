@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "promote_threshold": 2,
+  "window_days": 45,
+  "quarantine_threshold": 2,
+  "next_id": 3,
+  "lessons": [
+    {
+      "id": "L-001",
+      "key": "ac_gap::alinhe timestamps a precisao do armazenamento μs no postgresql antes de persistir assercoes de igualdade exata entre post e get flapam com ticks de 100 ns",
+      "text": "Alinhe timestamps à precisão do armazenamento (µs no PostgreSQL) antes de persistir; asserções de igualdade exata entre POST e GET flapam com ticks de 100 ns.",
+      "signal": "ac_gap",
+      "scope": "api/ef-core",
+      "status": "candidate",
+      "features": [
+        "estoque-liquido"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "EST-12 / Features/Estoque/EstoqueLiquidoService.cs:29 (api/ef-core)"
+      ],
+      "created": "2026-09-26T17:23:25Z",
+      "last_seen": "2026-09-26T17:23:25Z"
+    },
+    {
+      "id": "L-002",
+      "key": "spec_deviation::hasconversion string de enum persiste o nome do membro com casing original quando a spec exige valor em minusculas na coluna use conversor explicito e assera a coluna bruta por sql",
+      "text": "HasConversion<string>() de enum persiste o nome do membro com casing original; quando a spec exige valor em minúsculas na coluna, use conversor explícito e assera a coluna bruta por SQL.",
+      "signal": "spec_deviation",
+      "scope": "api/ef-core",
+      "status": "candidate",
+      "features": [
+        "estoque-liquido"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "AppDbContext.cs:41 / edge case tipo_recipiente (api/ef-core)"
+      ],
+      "created": "2026-09-26T17:23:25Z",
+      "last_seen": "2026-09-26T17:23:25Z"
+    }
+  ]
+}

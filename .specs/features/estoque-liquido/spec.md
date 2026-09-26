@@ -149,7 +149,7 @@ conferir o corpo; repetir com id aleatório e conferir `404`.
 | Requisito | História | Fase | Status |
 | --------- | -------- | ---- | ------ |
 | EST-01 | Criação com contrato 201 | Tasks | Verified |
-| EST-02 | Persistência em mililitros | Tasks | Implementing |
+| EST-02 | Persistência em mililitros | Tasks | Verified |
 | EST-03 | Validação de volume em litros | Tasks | Verified |
 | EST-04 | Validação de tipo de recipiente | Tasks | Verified |
 | EST-05 | Validação de quantidade de recipientes | Tasks | Verified |

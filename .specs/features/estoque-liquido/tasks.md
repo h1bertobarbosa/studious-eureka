@@ -96,14 +96,14 @@ T3 → T4
 
 **Done when**:
 
-- [ ] 20 litros persistem `VolumeMl` igual a 20000; 20.5 → 20500
-- [ ] `observacoes` em branco grava null; textos persistem sem espaços nas bordas
-- [ ] `CriadoEm` em UTC e `RegistradoPor` gravados na criação
-- [ ] `GetByIdAsync` retorna o lançamento por id e null quando inexistente
-- [ ] Gate quick passa com todos os testes novos
+- [x] 20 litros persistem `VolumeMl` igual a 20000; 20.5 → 20500
+- [x] `observacoes` em branco grava null; textos persistem sem espaços nas bordas
+- [x] `CriadoEm` em UTC e `RegistradoPor` gravados na criação
+- [x] `GetByIdAsync` retorna o lançamento por id e null quando inexistente
+- [x] Gate quick passa com todos os testes novos
 
-**Tests**: unit (EstoqueLiquidoServiceTests, EF InMemory)
-**Gate**: quick
+**Tests**: unit (EstoqueLiquidoServiceTests, EF InMemory) — 9 casos
+**Gate**: quick ✅
 
 ---
 

@@ -155,7 +155,7 @@ conferir o corpo; repetir com id aleatório e conferir `404`.
 | EST-05 | Validação de quantidade de recipientes | Tasks | Pending |
 | EST-06 | Validação de mestre e local | Tasks | Pending |
 | EST-07 | Limite de observações | Tasks | Pending |
-| EST-08 | Observações ausentes como null | Tasks | Pending |
+| EST-08 | Observações ausentes como null | Tasks | Verified |
 | EST-09 | Autenticação obrigatória no POST | Tasks | Pending |
 | EST-10 | Auditoria de criação | Tasks | Pending |
 | EST-11 | Limite de corpo no POST | Tasks | Pending |

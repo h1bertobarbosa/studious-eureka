@@ -204,12 +204,12 @@ tentativas por minuto por IP.
 
 **Done when:**
 
-- [ ] Login válido retorna `200` e o payload exato da especificação.
-- [ ] Entrada inválida retorna Validation Problem Details `400`.
-- [ ] Credenciais inválidas retornam Problem Details genérico `401`.
-- [ ] Media type incorreto retorna `415`.
-- [ ] A sexta tentativa por IP retorna `429` com `Retry-After`.
-- [ ] Testes de integração cobrem todos esses resultados.
+- [x] Login válido retorna `200` e o payload exato da especificação.
+- [x] Entrada inválida retorna Validation Problem Details `400`.
+- [x] Credenciais inválidas retornam Problem Details genérico `401`.
+- [x] Media type incorreto retorna `415`.
+- [x] A sexta tentativa por IP retorna `429` com `Retry-After`.
+- [x] Testes de integração cobrem todos esses resultados.
 
 **Tests:** integration
 **Gate:** full

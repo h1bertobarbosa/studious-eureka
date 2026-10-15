@@ -35,6 +35,13 @@ public static class EstoqueLiquidoEndpoints
                 return await next(context);
             });
 
+        group.MapGet("/", ListAsync)
+            .WithName("ListEstoquesLiquidos")
+            .Produces<PagedEstoqueLiquidoResponse>()
+            .ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .RequireAuthorization();
+
         group.MapGet("/{id}", GetByIdAsync)
             .WithName("GetEstoqueLiquido")
             .Produces<EstoqueLiquidoResponse>()
@@ -87,6 +94,47 @@ public static class EstoqueLiquidoEndpoints
                 CultureInfo.InvariantCulture,
                 $"{http.Scheme}://{http.Host}{BaseRoute}/{estoque.Id}"),
             ToResponse(estoque));
+    }
+
+    private static async Task<IResult> ListAsync(
+        string? mestrePreparo,
+        string? localPreparo,
+        string? observacoes,
+        int? page,
+        int? pageSize,
+        EstoqueLiquidoService service,
+        CancellationToken cancellationToken)
+    {
+        mestrePreparo = NormalizeFilter(mestrePreparo);
+        localPreparo = NormalizeFilter(localPreparo);
+        observacoes = NormalizeFilter(observacoes);
+        var requestedPage = page ?? 1;
+        var requestedPageSize = pageSize ?? 20;
+        var errors = ValidateList(
+            mestrePreparo,
+            localPreparo,
+            observacoes,
+            requestedPage,
+            requestedPageSize);
+        if (errors.Count > 0)
+        {
+            return Results.ValidationProblem(errors);
+        }
+
+        var result = await service.ListAsync(
+            mestrePreparo,
+            localPreparo,
+            observacoes,
+            requestedPage,
+            requestedPageSize,
+            cancellationToken);
+
+        return Results.Ok(new PagedEstoqueLiquidoResponse(
+            result.Items.Select(ToResponse).ToArray(),
+            result.Page,
+            result.PageSize,
+            result.TotalCount,
+            result.TotalPages));
     }
 
     private static async Task<IResult> GetByIdAsync(
@@ -172,6 +220,46 @@ public static class EstoqueLiquidoEndpoints
 
         return errors;
     }
+
+    private static Dictionary<string, string[]> ValidateList(
+        string? mestrePreparo,
+        string? localPreparo,
+        string? observacoes,
+        int page,
+        int pageSize)
+    {
+        var errors = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase);
+
+        if (mestrePreparo?.Length > 200)
+        {
+            errors["mestrePreparo"] = ["mestrePreparo must have at most 200 characters."];
+        }
+
+        if (localPreparo?.Length > 200)
+        {
+            errors["localPreparo"] = ["localPreparo must have at most 200 characters."];
+        }
+
+        if (observacoes?.Length > 1000)
+        {
+            errors["observacoes"] = ["observacoes must have at most 1000 characters."];
+        }
+
+        if (page < 1)
+        {
+            errors["page"] = ["page must be greater than or equal to 1."];
+        }
+
+        if (pageSize is < 1 or > 100)
+        {
+            errors["pageSize"] = ["pageSize must be between 1 and 100."];
+        }
+
+        return errors;
+    }
+
+    private static string? NormalizeFilter(string? value) =>
+        string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 }
 
 public sealed record CreateEstoqueLiquidoRequest(
@@ -191,3 +279,10 @@ public sealed record EstoqueLiquidoResponse(
     string LocalPreparo,
     string? Observacoes,
     DateTimeOffset CriadoEm);
+
+public sealed record PagedEstoqueLiquidoResponse(
+    IReadOnlyList<EstoqueLiquidoResponse> Items,
+    int Page,
+    int PageSize,
+    int TotalCount,
+    int TotalPages);

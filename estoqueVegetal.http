@@ -34,6 +34,11 @@ Authorization: Bearer {{auth_token}}
 
 > {% client.global.set("estoque_id", response.body.id); %}
 
+### List and filter liquid stock entries
+GET {{estoqueVegetal_HostAddress}}/api/v1/estoques-liquidos?mestrePreparo=Maria%20Silva&localPreparo=Galp%C3%A3o%202&observacoes=Primeiro%20lote&page=1&pageSize=20
+Accept: application/json
+Authorization: Bearer {{auth_token}}
+
 ### Get liquid stock entry by id
 GET {{estoqueVegetal_HostAddress}}/api/v1/estoques-liquidos/{{estoque_id}}
 Accept: application/json

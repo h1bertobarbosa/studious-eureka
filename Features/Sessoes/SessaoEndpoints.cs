@@ -37,6 +37,13 @@ public static class SessaoEndpoints
                 return await next(context);
             });
 
+        group.MapGet("/", ListAsync)
+            .WithName("ListSessoes")
+            .Produces<PagedSessaoResponse>()
+            .ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .RequireAuthorization();
+
         group.MapGet("/{id}", GetByIdAsync)
             .WithName("GetSessao")
             .Produces<SessaoResponse>()
@@ -257,9 +264,153 @@ public static class SessaoEndpoints
         return errors;
     }
 
+    internal static SessaoResumoResponse ToResumoResponse(Sessao sessao) =>
+        new(
+            sessao.Id,
+            sessao.Nome,
+            sessao.Data,
+            sessao.TipoSessao,
+            sessao.Dirigente,
+            sessao.MestreAssistente,
+            sessao.QuantidadeFiltradaMl / 1000m,
+            sessao.QuantidadeConsumidaMl / 1000m,
+            sessao.SaldoMl / 1000m,
+            sessao.Copos,
+            sessao.CriadoEm);
+
     private static bool VolumeValido(decimal? volumeLitros) =>
         volumeLitros is > 0m and <= 100000m &&
         volumeLitros == decimal.Round(volumeLitros.Value, 3);
+
+    private static async Task<IResult> ListAsync(
+        string? sessao,
+        string? tipoSessao,
+        string? dirigente,
+        string? mestreAssistente,
+        string? data,
+        string? dataInicial,
+        string? dataFinal,
+        int? page,
+        int? pageSize,
+        SessaoService service,
+        CancellationToken cancellationToken)
+    {
+        sessao = NormalizeFilter(sessao);
+        tipoSessao = NormalizeFilter(tipoSessao);
+        dirigente = NormalizeFilter(dirigente);
+        mestreAssistente = NormalizeFilter(mestreAssistente);
+        var requestedPage = page ?? 1;
+        var requestedPageSize = pageSize ?? 20;
+        var errors = ValidateList(
+            sessao,
+            tipoSessao,
+            dirigente,
+            mestreAssistente,
+            requestedPage,
+            requestedPageSize);
+        var dataExata = ParseDate(data, "data", errors);
+        var inicio = ParseDate(dataInicial, "dataInicial", errors);
+        var fim = ParseDate(dataFinal, "dataFinal", errors);
+
+        if (inicio is not null && fim is not null && inicio > fim)
+        {
+            errors["dataInicial"] = ["dataInicial must not be later than dataFinal."];
+        }
+
+        if (errors.Count > 0)
+        {
+            return Results.ValidationProblem(errors);
+        }
+
+        var result = await service.ListAsync(
+            sessao,
+            tipoSessao,
+            dirigente,
+            mestreAssistente,
+            dataExata,
+            inicio,
+            fim,
+            requestedPage,
+            requestedPageSize,
+            cancellationToken);
+
+        return Results.Ok(new PagedSessaoResponse(
+            result.Items.Select(ToResumoResponse).ToArray(),
+            result.Page,
+            result.PageSize,
+            result.TotalCount,
+            result.TotalPages));
+    }
+
+    private static Dictionary<string, string[]> ValidateList(
+        string? sessao,
+        string? tipoSessao,
+        string? dirigente,
+        string? mestreAssistente,
+        int page,
+        int pageSize)
+    {
+        var errors = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase);
+
+        if (sessao?.Length > 100)
+        {
+            errors["sessao"] = ["sessao must have at most 100 characters."];
+        }
+
+        if (tipoSessao?.Length > 100)
+        {
+            errors["tipoSessao"] = ["tipoSessao must have at most 100 characters."];
+        }
+
+        if (dirigente?.Length > 200)
+        {
+            errors["dirigente"] = ["dirigente must have at most 200 characters."];
+        }
+
+        if (mestreAssistente?.Length > 200)
+        {
+            errors["mestreAssistente"] = ["mestreAssistente must have at most 200 characters."];
+        }
+
+        if (page < 1)
+        {
+            errors["page"] = ["page must be greater than or equal to 1."];
+        }
+
+        if (pageSize is < 1 or > 100)
+        {
+            errors["pageSize"] = ["pageSize must be between 1 and 100."];
+        }
+
+        return errors;
+    }
+
+    private static DateOnly? ParseDate(
+        string? value,
+        string field,
+        Dictionary<string, string[]> errors)
+    {
+        if (value is null)
+        {
+            return null;
+        }
+
+        if (DateOnly.TryParseExact(
+                value,
+                "yyyy-MM-dd",
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.None,
+                out var parsed))
+        {
+            return parsed;
+        }
+
+        errors[field] = [$"{field} must use the yyyy-MM-dd format."];
+        return null;
+    }
+
+    private static string? NormalizeFilter(string? value) =>
+        string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 }
 
 public sealed record SessaoVegetalItemRequest(Guid? EstoqueId, decimal? VolumeLitros);
@@ -279,6 +430,26 @@ public sealed record CreateSessaoRequest(
     decimal? SaldoLitros);
 
 public sealed record SessaoVegetalItemResponse(Guid EstoqueId, decimal VolumeLitros);
+
+public sealed record SessaoResumoResponse(
+    Guid Id,
+    string Sessao,
+    DateOnly Data,
+    string TipoSessao,
+    string Dirigente,
+    string MestreAssistente,
+    decimal QuantidadeFiltradaLitros,
+    decimal QuantidadeConsumidaLitros,
+    decimal SaldoLitros,
+    int Copos,
+    DateTimeOffset CriadoEm);
+
+public sealed record PagedSessaoResponse(
+    IReadOnlyList<SessaoResumoResponse> Items,
+    int Page,
+    int PageSize,
+    int TotalCount,
+    int TotalPages);
 
 public sealed record SessaoResponse(
     Guid Id,

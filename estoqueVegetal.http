@@ -69,6 +69,11 @@ Authorization: Bearer {{auth_token}}
 
 > {% client.global.set("sessao_id", response.body.id); %}
 
+### List and filter sessions
+GET {{estoqueVegetal_HostAddress}}/api/v1/sessoes?sessao=Sess%C3%A3o%2042&tipoSessao=Cerim%C3%B4nia&dirigente=Jo%C3%A3o%20Pereira&mestreAssistente=Maria%20Silva&data=2026-09-26&dataInicial=2026-09-01&dataFinal=2026-09-30&page=1&pageSize=20
+Accept: application/json
+Authorization: Bearer {{auth_token}}
+
 ### Get session by id
 GET {{estoqueVegetal_HostAddress}}/api/v1/sessoes/{{sessao_id}}
 Accept: application/json

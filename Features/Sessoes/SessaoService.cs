@@ -158,4 +158,85 @@ public sealed class SessaoService(AppDbContext dbContext, TimeProvider timeProvi
 
         return (sessao, itens);
     }
+
+    public async Task<PagedResult<Sessao>> ListAsync(
+        string? sessao,
+        string? tipoSessao,
+        string? dirigente,
+        string? mestreAssistente,
+        DateOnly? data,
+        DateOnly? dataInicial,
+        DateOnly? dataFinal,
+        int page,
+        int pageSize,
+        CancellationToken cancellationToken = default)
+    {
+        var query = dbContext.Sessoes.AsNoTracking();
+        var nome = NormalizeFilter(sessao);
+        var tipo = NormalizeFilter(tipoSessao);
+        var mestre = NormalizeFilter(dirigente);
+        var assistente = NormalizeFilter(mestreAssistente);
+
+        if (nome is not null)
+        {
+            var pattern = ContainsPattern(nome);
+            query = query.Where(item => EF.Functions.ILike(item.Nome, pattern, "\\"));
+        }
+
+        if (tipo is not null)
+        {
+            var pattern = ContainsPattern(tipo);
+            query = query.Where(item => EF.Functions.ILike(item.TipoSessao, pattern, "\\"));
+        }
+
+        if (mestre is not null)
+        {
+            var pattern = ContainsPattern(mestre);
+            query = query.Where(item => EF.Functions.ILike(item.Dirigente, pattern, "\\"));
+        }
+
+        if (assistente is not null)
+        {
+            var pattern = ContainsPattern(assistente);
+            query = query.Where(item => EF.Functions.ILike(item.MestreAssistente, pattern, "\\"));
+        }
+
+        if (data is not null)
+        {
+            query = query.Where(item => item.Data == data);
+        }
+
+        if (dataInicial is not null)
+        {
+            query = query.Where(item => item.Data >= dataInicial);
+        }
+
+        if (dataFinal is not null)
+        {
+            query = query.Where(item => item.Data <= dataFinal);
+        }
+
+        var totalCount = await query.CountAsync(cancellationToken);
+        var totalPages = totalCount == 0 ? 0 : (totalCount + pageSize - 1) / pageSize;
+        var offset = (long)(page - 1) * pageSize;
+        IReadOnlyList<Sessao> items = offset > int.MaxValue
+            ? []
+            : await query
+                .OrderByDescending(item => item.Data)
+                .ThenByDescending(item => item.CriadoEm)
+                .ThenByDescending(item => item.Id)
+                .Skip((int)offset)
+                .Take(pageSize)
+                .ToListAsync(cancellationToken);
+
+        return new PagedResult<Sessao>(items, page, pageSize, totalCount, totalPages);
+    }
+
+    private static string? NormalizeFilter(string? value) =>
+        string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+
+    private static string ContainsPattern(string value) =>
+        $"%{value.Replace("\\", "\\\\", StringComparison.Ordinal)
+            .Replace("%", "\\%", StringComparison.Ordinal)
+            .Replace("_", "\\_", StringComparison.Ordinal)}%";
 }

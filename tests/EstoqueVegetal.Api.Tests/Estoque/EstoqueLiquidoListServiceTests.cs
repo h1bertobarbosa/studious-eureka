@@ -42,6 +42,38 @@ public sealed class EstoqueLiquidoListServiceTests(PostgresFixture postgres)
     }
 
     [Fact]
+    public async Task List_filters_local_by_case_insensitive_substring()
+    {
+        await using var factory = await CreateFactoryAsync();
+        var expected = Stock(Guid.NewGuid(), "Ana", "Galpão Verde", null, 10);
+        await SeedAsync(
+            factory,
+            expected,
+            Stock(Guid.NewGuid(), "Bia", "Galpão Azul", null, 20));
+
+        var result = await ListAsync(factory, localPreparo: "PÃO ver");
+
+        Assert.Collection(result.Items, item => Assert.Equal(expected.Id, item.Id));
+        Assert.Equal(1, result.TotalCount);
+    }
+
+    [Fact]
+    public async Task List_filters_observacoes_by_case_insensitive_substring()
+    {
+        await using var factory = await CreateFactoryAsync();
+        var expected = Stock(Guid.NewGuid(), "Ana", "Casa", "Primeiro lote especial", 10);
+        await SeedAsync(
+            factory,
+            expected,
+            Stock(Guid.NewGuid(), "Bia", "Casa", "Primeiro lote comum", 20));
+
+        var result = await ListAsync(factory, observacoes: "LOTE espe");
+
+        Assert.Collection(result.Items, item => Assert.Equal(expected.Id, item.Id));
+        Assert.Equal(1, result.TotalCount);
+    }
+
+    [Fact]
     public async Task List_combines_local_and_observacoes_with_and_semantics()
     {
         await using var factory = await CreateFactoryAsync();

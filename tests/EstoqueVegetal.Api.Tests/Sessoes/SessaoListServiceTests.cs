@@ -192,9 +192,11 @@ public sealed class SessaoListServiceTests(PostgresFixture postgres)
     {
         await using var factory = await CreateFactoryAsync();
         var expected = Session(Guid.NewGuid(), data: new DateOnly(2026, 10, 15));
+        var outsideRange = Session(Guid.NewGuid(), data: new DateOnly(2026, 10, 5));
         await SeedAsync(
             factory,
             expected,
+            outsideRange,
             Session(Guid.NewGuid(), data: new DateOnly(2026, 10, 16)));
 
         var result = await ListAsync(
@@ -205,6 +207,15 @@ public sealed class SessaoListServiceTests(PostgresFixture postgres)
 
         Assert.Collection(result.Items, item => Assert.Equal(expected.Id, item.Id));
         Assert.Equal(1, result.TotalCount);
+
+        var exactOutsideRange = await ListAsync(
+            factory,
+            data: new DateOnly(2026, 10, 5),
+            dataInicial: new DateOnly(2026, 10, 10),
+            dataFinal: new DateOnly(2026, 10, 20));
+
+        Assert.Empty(exactOutsideRange.Items);
+        Assert.Equal(0, exactOutsideRange.TotalCount);
     }
 
     [Fact]

@@ -26,11 +26,11 @@
 
 ## Handoff
 
-- **Feature**: busca e listagem de estoques / `../estoque-veg-app/.specs/features/busca-estoques`
+- **Feature**: busca e listagem de sessões / `.specs/features/busca-sessoes`
 - **Phase / Task**: Complete, Verifier iteration 2 PASS
-- **Completed**: consulta paginada autenticada com filtros por mestre, local e observações; ordenação determinística e validações; 144 testes backend + 120 frontend; 22/22 ACs verificados; 3/3 mutantes mortos; commits `9ab0e39..231cd38`
+- **Completed**: `GET /api/v1/sessoes` paginado com filtros data/dataInicial/dataFinal/sessao/tipoSessao/dirigente/mestreAssistente, resumo de 11 campos por item, intervalo inclusivo validado, exemplo `.http`; 177 testes backend (144 base + 33 novos); 26/26 ACs verificados; sensor 4/4 mutantes mortos após Fix T6; commits `1744087..e909163`
 - **In-progress**: none
 - **Next step**: UAT manual opcional da interface conforme AD-001 do frontend
 - **Blockers**: none
-- **Uncommitted files**: none no backend; artefatos da spec permanecem no frontend sem repositório Git
+- **Uncommitted files**: none
 - **Branch**: master

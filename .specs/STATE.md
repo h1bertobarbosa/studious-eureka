@@ -26,11 +26,11 @@
 
 ## Handoff
 
-- **Feature**: sessoes / `.specs/features/sessoes`
-- **Phase / Task**: Execute concluída (T1-T4 + FIX-1/FIX-2); Verifier reprovou na 1ª passagem (condições de validação sem asserção e mutante sobrevivente do FOR UPDATE), fixes aplicados e PASS na re-verificação (iteração 2)
-- **Completed**: POST `/api/v1/sessoes` e GET `/{id}` com bearer JWT; débito transacional por litros em múltiplos estoques (FOR UPDATE); consumida = usada − saldo; estoque de saldo `Saldo {sessao} M {dirigente}` em `observacoes`; migrations `AddSessoes` e `AddSessaoEstoqueSaldoId`; 48 testes novos (121 no total); 7 commits (fd4dff9..6ee3303)
+- **Feature**: busca e listagem de estoques / `../estoque-veg-app/.specs/features/busca-estoques`
+- **Phase / Task**: Complete, Verifier iteration 2 PASS
+- **Completed**: consulta paginada autenticada com filtros por mestre, local e observações; ordenação determinística e validações; 144 testes backend + 120 frontend; 22/22 ACs verificados; 3/3 mutantes mortos; commits `9ab0e39..231cd38`
 - **In-progress**: none
-- **Next step**: possíveis listagens paginadas de sessões/estoques e consulta de saldo disponível (fora de escopo, registradas em context.md)
+- **Next step**: UAT manual opcional da interface conforme AD-001 do frontend
 - **Blockers**: none
-- **Uncommitted files**: relatório `validation.md`, status da spec e lições L-003/L-004 a commitar
-- **Branch**: main
+- **Uncommitted files**: none no backend; artefatos da spec permanecem no frontend sem repositório Git
+- **Branch**: master

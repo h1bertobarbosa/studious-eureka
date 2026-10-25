@@ -48,7 +48,7 @@ T1 → T2 → T3 → T4
 **Tests**: integration; TenantAuthenticationTests e regressões de autenticação/bootstrap
 **Gate**: Full
 **Done when**:
-- [ ] Token transporta tenant correto; claims ausentes/inválidas, usuário/tenant inativos e vínculos divergentes recebem 401; bootstrap repetido e concorrente não duplica tenant/admin.
+- [x] Token transporta tenant correto; claims ausentes/inválidas, usuário/tenant inativos e vínculos divergentes recebem 401; bootstrap repetido e concorrente não duplica tenant/admin.
 **Commit**: feat(auth): validate tenant membership on requests
 
 ### T3: Operações HTTP e débito isolados

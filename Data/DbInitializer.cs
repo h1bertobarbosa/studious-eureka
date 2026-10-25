@@ -25,25 +25,48 @@ public sealed class DbInitializer(
             return;
         }
 
-        dbContext.TenantContext.Initialize(Tenant.InitialId);
-        var normalizedEmail = User.NormalizeEmail(email);
-        if (await dbContext.Users.AsNoTracking().AnyAsync(
-                user => user.NormalizedEmail == normalizedEmail,
-                cancellationToken))
+        var configuredId = configuration["BOOTSTRAP_TENANT_ID"];
+        var tenantId = Tenant.InitialId;
+        if (configuredId is not null &&
+            (!Guid.TryParse(configuredId, out tenantId) || tenantId == Guid.Empty))
         {
+            throw new InvalidOperationException("BOOTSTRAP_TENANT_ID must be a non-empty UUID.");
+        }
+        var tenantName = configuration["BOOTSTRAP_TENANT_NAME"] ?? "Organização inicial";
+        if (string.IsNullOrWhiteSpace(tenantName) || tenantName.Trim().Length > 200)
+        {
+            throw new InvalidOperationException("BOOTSTRAP_TENANT_NAME requires 1 to 200 characters.");
+        }
+
+        dbContext.TenantContext.Initialize(tenantId);
+        var normalizedEmail = User.NormalizeEmail(email);
+        var existing = await dbContext.Users.AsNoTracking().SingleOrDefaultAsync(
+            user => user.NormalizedEmail == normalizedEmail, cancellationToken);
+        if (existing is not null)
+        {
+            if (existing.TenantId != tenantId)
+            {
+                throw new InvalidOperationException("The bootstrap user already belongs to another tenant.");
+            }
             return;
         }
+
+        // Bootstrap is a trusted administrative path, before an HTTP identity exists.
+        // Conflict handling also protects simultaneous application startup.
+        await dbContext.Database.ExecuteSqlInterpolatedAsync(
+            $"INSERT INTO tenants (id, name, is_active) VALUES ({tenantId}, {tenantName.Trim()}, TRUE) ON CONFLICT (id) DO NOTHING",
+            cancellationToken);
 
         var user = new User
         {
             Id = Guid.NewGuid(),
+            TenantId = tenantId,
             Email = email.Trim(),
             NormalizedEmail = normalizedEmail,
             PasswordHash = string.Empty,
             CreatedAt = DateTimeOffset.UtcNow,
         };
         user.PasswordHash = passwordHasher.HashPassword(user, password);
-
         dbContext.Users.Add(user);
 
         try
@@ -57,9 +80,8 @@ public sealed class DbInitializer(
             })
         {
             dbContext.Entry(user).State = EntityState.Detached;
-
             if (!await dbContext.Users.AsNoTracking().AnyAsync(
-                    existing => existing.NormalizedEmail == normalizedEmail,
+                    candidate => candidate.NormalizedEmail == normalizedEmail && candidate.TenantId == tenantId,
                     cancellationToken))
             {
                 throw;

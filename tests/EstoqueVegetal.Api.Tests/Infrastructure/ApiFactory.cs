@@ -11,7 +11,11 @@ public sealed class ApiFactory(string connectionString) : WebApplicationFactory<
     {
         builder.ConfigureServices(services =>
         {
-            services.AddScoped(_ => new TenantContext(Tenant.InitialId));
+            services.AddHttpContextAccessor();
+            services.AddScoped(provider =>
+                provider.GetRequiredService<Microsoft.AspNetCore.Http.IHttpContextAccessor>().HttpContext is null
+                    ? new TenantContext(Tenant.InitialId)
+                    : new TenantContext());
         });
         builder
             .UseEnvironment("Testing")

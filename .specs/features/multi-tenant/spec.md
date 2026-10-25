@@ -116,10 +116,10 @@ registros globais e registrar sessões que debitam qualquer estoque conhecido.
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| TEN-01 | Autenticação | Specify | Pending |
-| TEN-02 | Autenticação | Specify | Pending |
-| TEN-03 | Autenticação | Specify | Pending |
-| TEN-04 | Autenticação | Specify | Pending |
+| TEN-01 | Autenticação | Execute | Implementing |
+| TEN-02 | Autenticação | Execute | Implementing |
+| TEN-03 | Autenticação | Execute | Implementing |
+| TEN-04 | Autenticação | Execute | Implementing |
 | TEN-05 | Consulta e criação | Specify | Pending |
 | TEN-06 | Consulta e criação | Specify | Pending |
 | TEN-07 | Consulta e criação | Execute | Implementing |
@@ -129,8 +129,8 @@ registros globais e registrar sessões que debitam qualquer estoque conhecido.
 | TEN-11 | Débito | Specify | Pending |
 | TEN-12 | Débito | Specify | Pending |
 | TEN-13 | Instalação | Execute | Implementing |
-| TEN-14 | Atualização | Specify | Pending |
-| TEN-15 | Atualização | Specify | Pending |
+| TEN-14 | Atualização | Execute | Implementing |
+| TEN-15 | Atualização | Execute | Implementing |
 
 ## Success Criteria
 

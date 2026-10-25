@@ -1,4 +1,5 @@
 using System.Globalization;
+using EstoqueVegetal.Features.Tenancy;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using Microsoft.Extensions.Options;
@@ -14,11 +15,17 @@ public sealed class TokenService(
 
     public TokenResult Create(User user)
     {
+        if (user.TenantId == Guid.Empty)
+        {
+            throw new InvalidOperationException("A tenant is required to issue an access token.");
+        }
+
         var issuedAt = timeProvider.GetUtcNow();
         var expiresAt = issuedAt.AddMinutes(jwtOptions.ExpirationMinutes);
         var claims = new[]
         {
             new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
+            new Claim(TenantContext.ClaimType, user.TenantId.ToString()),
             new Claim(JwtRegisteredClaimNames.Email, user.Email),
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
             new Claim(

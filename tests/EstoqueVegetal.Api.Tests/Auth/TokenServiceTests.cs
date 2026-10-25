@@ -1,3 +1,4 @@
+using EstoqueVegetal.Features.Tenancy;
 using System.IdentityModel.Tokens.Jwt;
 using EstoqueVegetal.Features.Auth;
 using Microsoft.Extensions.Options;
@@ -18,6 +19,7 @@ public sealed class TokenServiceTests
         var user = new User
         {
             Id = Guid.Parse("b934f649-95c8-4f47-a125-2a5df44ef75d"),
+            TenantId = Tenant.InitialId,
             Email = "admin@example.com",
             NormalizedEmail = "ADMIN@EXAMPLE.COM",
             PasswordHash = "not-used",
@@ -123,6 +125,7 @@ public sealed class TokenServiceTests
     private static User CreateUser() => new()
     {
         Id = Guid.NewGuid(),
+        TenantId = Tenant.InitialId,
         Email = "admin@example.com",
         NormalizedEmail = "ADMIN@EXAMPLE.COM",
         PasswordHash = "not-used",

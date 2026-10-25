@@ -53,7 +53,10 @@ public sealed class AuthService
 
         if (user is null ||
             !user.IsActive ||
-            verification == PasswordVerificationResult.Failed)
+            verification == PasswordVerificationResult.Failed ||
+            !await dbContext.Tenants.AsNoTracking().AnyAsync(
+                tenant => tenant.Id == user.TenantId && tenant.IsActive,
+                cancellationToken))
         {
             return null;
         }

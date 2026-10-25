@@ -47,6 +47,7 @@ builder.Services
     .AddJwtBearer(options =>
     {
         options.MapInboundClaims = false;
+        options.Events = new JwtBearerEvents { OnTokenValidated = TenantTokenValidator.ValidateAsync };
         options.TokenValidationParameters = configuredJwt.CreateValidationParameters();
     });
 builder.Services.AddAuthorization();

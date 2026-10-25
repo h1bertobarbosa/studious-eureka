@@ -1,3 +1,4 @@
+using EstoqueVegetal.Features.Tenancy;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
@@ -101,6 +102,7 @@ public sealed class CurrentUserEndpointTests(PostgresFixture postgres)
         var user = new User
         {
             Id = Guid.NewGuid(),
+            TenantId = Tenant.InitialId,
             Email = "admin@example.com",
             NormalizedEmail = "ADMIN@EXAMPLE.COM",
             PasswordHash = string.Empty,
@@ -124,6 +126,7 @@ public sealed class CurrentUserEndpointTests(PostgresFixture postgres)
         var user = new User
         {
             Id = Guid.NewGuid(),
+            TenantId = Tenant.InitialId,
             Email = "admin@example.com",
             NormalizedEmail = "ADMIN@EXAMPLE.COM",
             PasswordHash = "not-used",

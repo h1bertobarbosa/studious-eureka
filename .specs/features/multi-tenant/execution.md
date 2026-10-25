@@ -79,3 +79,11 @@ de documentação/configuração; a suíte completa confirma os contratos existe
 
 Revisão: configurações correspondem ao DbInitializer, links relativos existem,
 exemplos preservam os contratos e explicam a distinção entre schema e dados legados.
+
+## Encerramento
+Verificador independente: PASS, 15/15 critérios com evidências em validation.md.
+Gate reexecutado pelo verificador: build, 221 testes backend e formatação passam.
+Sensor: seis mutações comportamentais mortas; uma tentativa redundante documentada
+foi excluída da contagem e substituída. Worktree removida, árvore real preservada.
+Frontend: 150 testes e `npm run build` (inclui type-check) passaram. Sem alterações
+no código frontend. Nenhum banco local foi apagado ou dados legados migrados.

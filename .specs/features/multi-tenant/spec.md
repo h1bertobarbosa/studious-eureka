@@ -1,6 +1,6 @@
 # Multi-tenant Specification
 
-Status: Em implementação; escopo ajustado em 2026-10-24 após orientação do responsável.
+Status: Verified — verificação independente PASS em 2026-10-24; 15/15 critérios atendidos.
 
 ## Problem Statement
 
@@ -10,9 +10,9 @@ registros globais e registrar sessões que debitam qualquer estoque conhecido.
 
 ## Goals
 
-- [ ] Isolar leituras, escritas e consumo de estoque por organização/núcleo.
-- [ ] Manter o fluxo de login por e-mail e senha, usando instalação nova do banco.
-- [ ] Provar isolamento com dois tenants nos testes de integração PostgreSQL.
+- [x] Isolar leituras, escritas e consumo de estoque por organização/núcleo.
+- [x] Manter o fluxo de login por e-mail e senha, usando instalação nova do banco.
+- [x] Provar isolamento com dois tenants nos testes de integração PostgreSQL.
 
 ## Out of Scope
 
@@ -116,25 +116,25 @@ registros globais e registrar sessões que debitam qualquer estoque conhecido.
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| TEN-01 | Autenticação | Execute | Implementing |
-| TEN-02 | Autenticação | Execute | Implementing |
-| TEN-03 | Autenticação | Execute | Implementing |
-| TEN-04 | Autenticação | Execute | Implementing |
-| TEN-05 | Consulta e criação | Execute | Implementing |
-| TEN-06 | Consulta e criação | Execute | Implementing |
-| TEN-07 | Consulta e criação | Execute | Implementing |
-| TEN-08 | Consulta e criação | Execute | Implementing |
-| TEN-09 | Consulta e criação | Execute | Implementing |
-| TEN-10 | Débito | Execute | Implementing |
-| TEN-11 | Débito | Execute | Implementing |
-| TEN-12 | Débito | Execute | Implementing |
-| TEN-13 | Instalação | Execute | Implementing |
-| TEN-14 | Atualização | Execute | Implementing |
-| TEN-15 | Atualização | Execute | Implementing |
+| TEN-01 | Autenticação | Validation | Verified |
+| TEN-02 | Autenticação | Validation | Verified |
+| TEN-03 | Autenticação | Validation | Verified |
+| TEN-04 | Autenticação | Validation | Verified |
+| TEN-05 | Consulta e criação | Validation | Verified |
+| TEN-06 | Consulta e criação | Validation | Verified |
+| TEN-07 | Consulta e criação | Validation | Verified |
+| TEN-08 | Consulta e criação | Validation | Verified |
+| TEN-09 | Consulta e criação | Validation | Verified |
+| TEN-10 | Débito | Validation | Verified |
+| TEN-11 | Débito | Validation | Verified |
+| TEN-12 | Débito | Validation | Verified |
+| TEN-13 | Instalação | Validation | Verified |
+| TEN-14 | Instalação | Validation | Verified |
+| TEN-15 | Instalação | Validation | Verified |
 
 ## Success Criteria
 
-- [ ] Testes de integração comprovam isolamento entre dois tenants, incluindo totais e débito cruzado.
-- [ ] Teste em banco novo comprova schema com tenant obrigatório e bootstrap idempotente.
-- [ ] Build, testes aplicáveis e verificação de formatação passam.
-- [ ] Verificador independente registra evidências por critério e sensor de discriminação em validation.md.
+- [x] Testes de integração comprovam isolamento entre dois tenants, incluindo totais e débito cruzado.
+- [x] Teste em banco novo comprova schema com tenant obrigatório e bootstrap idempotente.
+- [x] Build, testes aplicáveis e verificação de formatação passam.
+- [x] Verificador independente registra evidências por critério e sensor de discriminação em validation.md.

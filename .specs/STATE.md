@@ -41,12 +41,16 @@
 ## Handoff
 
 - **Feature**: multi-tenant / `.specs/features/multi-tenant`
-- **Phase / Task**: T1–T4 completas; verificação independente pendente
-- **Completed**: tenant obrigatório, JWT com vínculo ativo, filtros e gravação protegidos,
-  FKs compostas, bootstrap por organização, débito isolado, documentação operacional;
-  221 testes backend e 150 frontend passaram. Build e formatação passaram.
-- **In-progress**: Verifier e sensor em worktree temporária
-- **Next step**: verificação independente da especificação e finalização das evidências
+- **Phase / Task**: Complete; Verifier PASS, 15/15 critérios
+- **Completed**: tenant obrigatório, JWT com vínculo ativo por requisição, filtros
+  e escrita protegidos, FKs compostas, bootstrap por organização e débito isolado;
+  guia operacional, exemplos HTTP e OpenAPI atualizados. 221 testes backend e
+  150 frontend passam; build dos dois projetos, type-check e formatação passam.
+  Sensor: 6/6 mutações comportamentais mortas, worktree removida, árvore preservada.
+- **In-progress**: none
+- **Next step**: iniciar ambiente de desenvolvimento com banco novo e configurar
+  BOOTSTRAP_TENANT_ID/BOOTSTRAP_TENANT_NAME; sem preservação de dados legados,
+  conforme orientação explícita do responsável
 - **Blockers**: none
-- **Uncommitted files**: none após commit T4
+- **Uncommitted files**: none após commit final de evidências
 - **Branch**: master

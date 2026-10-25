@@ -1,7 +1,11 @@
+using EstoqueVegetal.Features.Tenancy;
+
 namespace EstoqueVegetal.Features.Auth;
 
-public sealed class User
+public sealed class User : ITenantOwned
 {
+    public Guid TenantId { get; set; }
+
     public Guid Id { get; set; }
 
     public required string Email { get; set; }

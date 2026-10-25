@@ -1,3 +1,5 @@
+using EstoqueVegetal.Features.Tenancy;
+
 namespace EstoqueVegetal.Features.Estoque;
 
 public enum TipoRecipiente
@@ -6,8 +8,10 @@ public enum TipoRecipiente
     Vidro = 2,
 }
 
-public sealed class EstoqueLiquido
+public sealed class EstoqueLiquido : ITenantOwned
 {
+    public Guid TenantId { get; set; }
+
     public Guid Id { get; set; }
 
     public TipoRecipiente TipoRecipiente { get; set; }

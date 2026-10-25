@@ -1,3 +1,4 @@
+using EstoqueVegetal.Features.Tenancy;
 using EstoqueVegetal.Data;
 using EstoqueVegetal.Features.Estoque;
 using Microsoft.EntityFrameworkCore;
@@ -154,7 +155,7 @@ public sealed class EstoqueLiquidoServiceTests
         var options = new DbContextOptionsBuilder<AppDbContext>()
             .UseInMemoryDatabase(Guid.NewGuid().ToString())
             .Options;
-        return new AppDbContext(options);
+        return new AppDbContext(options, new TenantContext(Tenant.InitialId));
     }
 
     private static EstoqueLiquidoService CreateService(AppDbContext dbContext) =>

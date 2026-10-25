@@ -1,3 +1,4 @@
+using EstoqueVegetal.Features.Tenancy;
 using EstoqueVegetal.Api.Tests.Infrastructure;
 using EstoqueVegetal.Data;
 using EstoqueVegetal.Features.Auth;
@@ -112,7 +113,7 @@ public sealed class DbInitializerTests(PostgresFixture postgres)
         var options = new DbContextOptionsBuilder<AppDbContext>()
             .UseNpgsql(postgres.ConnectionString)
             .Options;
-        return new AppDbContext(options);
+        return new AppDbContext(options, new TenantContext(Tenant.InitialId));
     }
 
     private static DbInitializer CreateInitializer(

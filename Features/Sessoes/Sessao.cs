@@ -1,7 +1,11 @@
+using EstoqueVegetal.Features.Tenancy;
+
 namespace EstoqueVegetal.Features.Sessoes;
 
-public sealed class Sessao
+public sealed class Sessao : ITenantOwned
 {
+    public Guid TenantId { get; set; }
+
     public Guid Id { get; set; }
 
     public string Nome { get; set; } = string.Empty;

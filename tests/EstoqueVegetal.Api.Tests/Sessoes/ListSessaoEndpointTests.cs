@@ -232,12 +232,13 @@ public sealed class ListSessaoEndpointTests(PostgresFixture postgres)
     {
         await using var scope = factory.Services.CreateAsyncScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        var stock = await SessaoTestHelpers.SeedEstoqueAsync(factory, 10000);
         var session = Session(Guid.NewGuid());
         var item = new SessaoVegetal
         {
             Id = Guid.NewGuid(),
             SessaoId = session.Id,
-            EstoqueId = Guid.NewGuid(),
+            EstoqueId = stock.Id,
             VolumeMl = 10000,
         };
         dbContext.Sessoes.Add(session);

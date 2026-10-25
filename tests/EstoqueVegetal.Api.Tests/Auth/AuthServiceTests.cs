@@ -1,3 +1,4 @@
+using EstoqueVegetal.Features.Tenancy;
 using EstoqueVegetal.Data;
 using EstoqueVegetal.Features.Auth;
 using Microsoft.AspNetCore.Identity;
@@ -82,7 +83,10 @@ public sealed class AuthServiceTests
         var options = new DbContextOptionsBuilder<AppDbContext>()
             .UseInMemoryDatabase(Guid.NewGuid().ToString())
             .Options;
-        return new AppDbContext(options);
+        var db = new AppDbContext(options, new TenantContext(Tenant.InitialId));
+        db.Tenants.Add(new Tenant { Id = Tenant.InitialId, Name = "Test" });
+        db.SaveChanges();
+        return db;
     }
 
     private static AuthService CreateService(

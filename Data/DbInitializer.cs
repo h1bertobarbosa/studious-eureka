@@ -1,4 +1,5 @@
 using EstoqueVegetal.Features.Auth;
+using EstoqueVegetal.Features.Tenancy;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
@@ -24,6 +25,7 @@ public sealed class DbInitializer(
             return;
         }
 
+        dbContext.TenantContext.Initialize(Tenant.InitialId);
         var normalizedEmail = User.NormalizeEmail(email);
         if (await dbContext.Users.AsNoTracking().AnyAsync(
                 user => user.NormalizedEmail == normalizedEmail,

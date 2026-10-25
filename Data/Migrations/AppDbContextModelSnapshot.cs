@@ -54,11 +54,18 @@ namespace EstoqueVegetal.Data.Migrations
                         .HasColumnType("character varying(1024)")
                         .HasColumnName("password_hash");
 
+                    b.Property<Guid>("TenantId")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uuid")
+                        .HasColumnName("tenant_id");
+
                     b.HasKey("Id");
 
                     b.HasIndex("NormalizedEmail")
                         .IsUnique()
                         .HasDatabaseName("ux_users_normalized_email");
+
+                    b.HasIndex("TenantId");
 
                     b.ToTable("users", (string)null);
                 });
@@ -97,6 +104,11 @@ namespace EstoqueVegetal.Data.Migrations
                     b.Property<Guid>("RegistradoPor")
                         .HasColumnType("uuid")
                         .HasColumnName("registrado_por");
+
+                    b.Property<Guid>("TenantId")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uuid")
+                        .HasColumnName("tenant_id");
 
                     b.Property<string>("TipoRecipiente")
                         .IsRequired()
@@ -185,6 +197,11 @@ namespace EstoqueVegetal.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("saldo_ml");
 
+                    b.Property<Guid>("TenantId")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uuid")
+                        .HasColumnName("tenant_id");
+
                     b.Property<string>("TipoSessao")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -192,6 +209,8 @@ namespace EstoqueVegetal.Data.Migrations
                         .HasColumnName("tipo_sessao");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("TenantId", "EstoqueSaldoId");
 
                     b.ToTable("sessoes", (string)null);
                 });
@@ -210,22 +229,105 @@ namespace EstoqueVegetal.Data.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("sessao_id");
 
+                    b.Property<Guid>("TenantId")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uuid")
+                        .HasColumnName("tenant_id");
+
                     b.Property<int>("VolumeMl")
                         .HasColumnType("integer")
                         .HasColumnName("volume_ml");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("SessaoId");
+                    b.HasIndex("TenantId", "EstoqueId");
+
+                    b.HasIndex("TenantId", "SessaoId");
 
                     b.ToTable("sessao_vegetais", (string)null);
                 });
 
+            modelBuilder.Entity("EstoqueVegetal.Features.Tenancy.Tenant", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("tenants", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("11111111-1111-4111-8111-111111111111"),
+                            IsActive = true,
+                            Name = "Organização inicial"
+                        });
+                });
+
+            modelBuilder.Entity("EstoqueVegetal.Features.Auth.User", b =>
+                {
+                    b.HasOne("EstoqueVegetal.Features.Tenancy.Tenant", null)
+                        .WithMany()
+                        .HasForeignKey("TenantId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("EstoqueVegetal.Features.Estoque.EstoqueLiquido", b =>
+                {
+                    b.HasOne("EstoqueVegetal.Features.Tenancy.Tenant", null)
+                        .WithMany()
+                        .HasForeignKey("TenantId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("EstoqueVegetal.Features.Sessoes.Sessao", b =>
+                {
+                    b.HasOne("EstoqueVegetal.Features.Tenancy.Tenant", null)
+                        .WithMany()
+                        .HasForeignKey("TenantId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EstoqueVegetal.Features.Estoque.EstoqueLiquido", null)
+                        .WithMany()
+                        .HasForeignKey("TenantId", "EstoqueSaldoId")
+                        .HasPrincipalKey("TenantId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
             modelBuilder.Entity("EstoqueVegetal.Features.Sessoes.SessaoVegetal", b =>
                 {
+                    b.HasOne("EstoqueVegetal.Features.Tenancy.Tenant", null)
+                        .WithMany()
+                        .HasForeignKey("TenantId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EstoqueVegetal.Features.Estoque.EstoqueLiquido", null)
+                        .WithMany()
+                        .HasForeignKey("TenantId", "EstoqueId")
+                        .HasPrincipalKey("TenantId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("EstoqueVegetal.Features.Sessoes.Sessao", null)
                         .WithMany()
-                        .HasForeignKey("SessaoId")
+                        .HasForeignKey("TenantId", "SessaoId")
+                        .HasPrincipalKey("TenantId", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

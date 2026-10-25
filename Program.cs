@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Threading.RateLimiting;
 using EstoqueVegetal.Data;
+using EstoqueVegetal.Features.Tenancy;
 using EstoqueVegetal.Features.Auth;
 using EstoqueVegetal.Features.Estoque;
 using EstoqueVegetal.Features.Sessoes;
@@ -22,6 +23,7 @@ if (string.IsNullOrWhiteSpace(connectionString))
     throw new InvalidOperationException("ConnectionStrings:Default is required.");
 }
 
+builder.Services.AddScoped<TenantContext>();
 builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString));
 builder.Services.AddScoped<DbInitializer>();
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();

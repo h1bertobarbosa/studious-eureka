@@ -1,4 +1,6 @@
 using Microsoft.AspNetCore.Hosting;
+using EstoqueVegetal.Features.Tenancy;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace EstoqueVegetal.Api.Tests.Infrastructure;
@@ -7,6 +9,10 @@ public sealed class ApiFactory(string connectionString) : WebApplicationFactory<
 {
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
+        builder.ConfigureServices(services =>
+        {
+            services.AddScoped(_ => new TenantContext(Tenant.InitialId));
+        });
         builder
             .UseEnvironment("Testing")
             .UseSetting("ConnectionStrings:Default", connectionString)

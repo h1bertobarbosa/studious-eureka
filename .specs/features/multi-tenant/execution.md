@@ -40,3 +40,28 @@ Mapeamento reverso: cada teste novo corresponde a uma linha acima. Diretriz AGEN
 PostgreSQL e contratos HTTP. Sem remoção ou alteração de asserções anteriores.
 
 Gate T2: 211 testes backend passaram; zero falhas/skips. Frontend: 150 testes passaram. Adequação: resultados concretos de status, claims, vínculos e contratos; nenhum teste especulativo.
+
+## T3: Contratos HTTP e débito
+Premissa: o tenant vem da identidade validada; parâmetros extras nunca alteram esse
+contexto. Arquivos: SessaoService e TenantEndpointTests. Reutilizar os endpoints,
+DTOs, erros, transação e teste concorrente existentes.
+
+| Critério | Evidência em TenantEndpointTests.cs | Resultado definido |
+| --- | --- | --- |
+| TEN-05 | :35 `Assert.Equal(2, ...totalCount)`; :36 totalPages; :38/:39 inclusão/exclusão; :45 total B igual a 3 | Paginação, filtros e totais particionados em ambos os recursos |
+| TEN-06 | :63 `Assert.Equal(HttpStatusCode.NotFound, foreign.StatusCode)`, :67 igualdade de detail e :69 sucesso do dono | UUID estrangeiro indistinguível de ausente |
+| TEN-07 estoque | :98 `Assert.Equal(a.TenantId, stock.TenantId)` e :99 autor | Persistência no tenant/usuário autenticado |
+| TEN-07 sessão/itens/saldo | :122 tenant sessão, :126 tenant item, :131 tenant saldo; :127/:128 relações e :129/:132 volumes | Todos os registros no tenant correto |
+| TEN-08 | :98, :122, :126, :131 após body/query/header de B | Entrada não substitui tenant autenticado |
+| TEN-10 | :157 `Assert.Equal(HttpStatusCode.UnprocessableEntity, response.StatusCode)` e :159 mensagem exata | 422 com erro de estoque ausente |
+| TEN-11 | :163/:164 volume original 10000; :165..:168 coleções vazias | Rollback de débito misto e estrangeiro |
+| TEN-12 | SessaoServiceTests.cs:197 `Assert.Equal(4, resultados.Count(resultado => resultado.Sucesso))` e :199 `Assert.Equal(0, ...VolumeMl)` | Concorrência real preservada, sem volume negativo |
+| Bloqueio estrangeiro | :184 `Assert.Equal(HttpStatusCode.UnprocessableEntity, response.StatusCode)` sob lock de B | Rejeição sem aguardar lock de outro tenant |
+| Cancelamento | :202 `Assert.ThrowsAnyAsync<OperationCanceledException>` e :204 volume 10000; :205/:206 vazios | Cancelamento durante save não persiste débito/sessão/saldo |
+| TEN-15 | :94/:118 Location, :91/:115 201 e :136 detalhe 200 | Contratos existentes preservados |
+
+Mapeamento reverso: todos os testes e asserções novos pertencem às linhas acima.
+Asserções de valores por campo cobrem o payload persistido; sem testes tautológicos.
+Diretriz: AGENTS.md; contratos HTTP reais e PostgreSQL, sem E2E frontend.
+
+Gate T3: 221 testes backend passaram; zero falhas/skips. Adequação: filtros, valores persistidos, integridade, erros, cancelamento e concorrência têm asserções concretas.

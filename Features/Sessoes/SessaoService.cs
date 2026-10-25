@@ -43,11 +43,12 @@ public sealed class SessaoService(AppDbContext dbContext, TimeProvider timeProvi
         await using var transacao = await dbContext.Database
             .BeginTransactionAsync(cancellationToken);
 
+        var tenantId = dbContext.CurrentTenantId
+            ?? throw new InvalidOperationException("A tenant is required to register a session.");
         var ids = command.Vegetal.Select(item => item.EstoqueId).ToArray();
         var estoques = await dbContext.EstoquesLiquidos
-            .FromSqlRaw(
-                "SELECT * FROM estoques_liquidos WHERE id = ANY({0}) FOR UPDATE",
-                ids)
+            .FromSqlInterpolated(
+                $"SELECT * FROM estoques_liquidos WHERE tenant_id = {tenantId} AND id = ANY({ids}) ORDER BY id FOR UPDATE")
             .ToDictionaryAsync(item => item.Id, cancellationToken);
 
         foreach (var debito in command.Vegetal)

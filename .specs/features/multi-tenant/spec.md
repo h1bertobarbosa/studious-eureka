@@ -120,14 +120,14 @@ registros globais e registrar sessões que debitam qualquer estoque conhecido.
 | TEN-02 | Autenticação | Execute | Implementing |
 | TEN-03 | Autenticação | Execute | Implementing |
 | TEN-04 | Autenticação | Execute | Implementing |
-| TEN-05 | Consulta e criação | Specify | Pending |
-| TEN-06 | Consulta e criação | Specify | Pending |
+| TEN-05 | Consulta e criação | Execute | Implementing |
+| TEN-06 | Consulta e criação | Execute | Implementing |
 | TEN-07 | Consulta e criação | Execute | Implementing |
-| TEN-08 | Consulta e criação | Specify | Pending |
+| TEN-08 | Consulta e criação | Execute | Implementing |
 | TEN-09 | Consulta e criação | Execute | Implementing |
-| TEN-10 | Débito | Specify | Pending |
-| TEN-11 | Débito | Specify | Pending |
-| TEN-12 | Débito | Specify | Pending |
+| TEN-10 | Débito | Execute | Implementing |
+| TEN-11 | Débito | Execute | Implementing |
+| TEN-12 | Débito | Execute | Implementing |
 | TEN-13 | Instalação | Execute | Implementing |
 | TEN-14 | Atualização | Execute | Implementing |
 | TEN-15 | Atualização | Execute | Implementing |

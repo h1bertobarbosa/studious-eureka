@@ -59,7 +59,7 @@ T1 → T2 → T3 → T4
 **Tests**: integration; TenantEndpointTests e teste concorrente existente
 **Gate**: Full
 **Done when**:
-- [ ] Listagens/totais e consultas não expõem outro tenant; criações usam tenant autenticado; débito misto retorna 422 sem alterar volumes ou gravar sessão/saldo.
+- [x] Listagens/totais e consultas não expõem outro tenant; criações usam tenant autenticado; débito misto retorna 422 sem alterar volumes ou gravar sessão/saldo.
 **Commit**: feat(sessoes): enforce tenant isolation in stock debit
 
 ### T4: Operação e evidências

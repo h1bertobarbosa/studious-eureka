@@ -1,5 +1,10 @@
 @estoqueVegetal_HostAddress = http://localhost:5212
 
+# Use a fresh development database; see docs/multi-tenant.md.
+# Bootstrap credentials belong to the configured organization.
+# Sign in again after this update: old tokens without tenant_id receive 401.
+# Tenant selection comes from the signed token, never a request parameter.
+
 ### Login
 POST {{estoqueVegetal_HostAddress}}/api/v1/auth/login
 Content-Type: application/json

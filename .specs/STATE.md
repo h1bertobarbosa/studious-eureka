@@ -24,13 +24,29 @@
 - **Date**: 2026-09-26
 - **Status**: active
 
+### AD-003
+
+- **Decision**: Isolar organizações por tenant_id no PostgreSQL compartilhado;
+  cada usuário pertence a um tenant, e-mail permanece globalmente único.
+  Derivar o contexto scoped do JWT após validar o vínculo ativo em cada requisição.
+  Recursos de negócio usam filtros globais, proteção de escrita e FKs compostas.
+- **Reason**: Atender isolamento de estoques, sessões e débito sem novos serviços
+  nem mudança nos contratos do frontend.
+- **Trade-off**: SQL administrativo e consultas globais de autenticação exigem
+  contexto de confiança explícito; novo código de negócio não deve ignorar filtros.
+- **Scope**: Autenticação, persistência e operações de toda a API.
+- **Date**: 2026-10-24
+- **Status**: active
+
 ## Handoff
 
-- **Feature**: busca e listagem de sessões / `.specs/features/busca-sessoes`
-- **Phase / Task**: Complete, Verifier iteration 2 PASS
-- **Completed**: `GET /api/v1/sessoes` paginado com filtros data/dataInicial/dataFinal/sessao/tipoSessao/dirigente/mestreAssistente, resumo de 11 campos por item, intervalo inclusivo validado, exemplo `.http`; 177 testes backend (144 base + 33 novos); 26/26 ACs verificados; sensor 4/4 mutantes mortos após Fix T6; commits `1744087..e909163`
-- **In-progress**: none
-- **Next step**: UAT manual opcional da interface conforme AD-001 do frontend
+- **Feature**: multi-tenant / `.specs/features/multi-tenant`
+- **Phase / Task**: T1–T4 completas; verificação independente pendente
+- **Completed**: tenant obrigatório, JWT com vínculo ativo, filtros e gravação protegidos,
+  FKs compostas, bootstrap por organização, débito isolado, documentação operacional;
+  221 testes backend e 150 frontend passaram. Build e formatação passaram.
+- **In-progress**: Verifier e sensor em worktree temporária
+- **Next step**: verificação independente da especificação e finalização das evidências
 - **Blockers**: none
-- **Uncommitted files**: none
+- **Uncommitted files**: none após commit T4
 - **Branch**: master

@@ -15,6 +15,7 @@ public static class AuthEndpoints
 
         group.MapPost("/login", LoginAsync)
             .WithName("Login")
+            .WithDescription("Returns a signed JWT containing the user ID and tenant_id for an active user and tenant.")
             .Accepts<LoginRequest>("application/json")
             .Produces<TokenResult>()
             .ProducesValidationProblem()
@@ -38,6 +39,7 @@ public static class AuthEndpoints
 
         group.MapGet("/me", GetCurrentUser)
             .WithName("GetCurrentUser")
+            .WithDescription("Requires a JWT with an active user membership in an active tenant. Returns the existing id and email fields.")
             .Produces<CurrentUserResponse>()
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .RequireAuthorization();

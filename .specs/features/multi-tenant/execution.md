@@ -65,3 +65,17 @@ Asserções de valores por campo cobrem o payload persistido; sem testes tautol�
 Diretriz: AGENTS.md; contratos HTTP reais e PostgreSQL, sem E2E frontend.
 
 Gate T3: 221 testes backend passaram; zero falhas/skips. Adequação: filtros, valores persistidos, integridade, erros, cancelamento e concorrência têm asserções concretas.
+
+## T4: Operação e evidências
+Premissa: nenhuma operação destrutiva ou remota autorizada. Arquivos: guia em
+`docs/multi-tenant.md`, `.env.example`, `compose.yaml`, `.http`, descrições OpenAPI,
+STATE e artefatos da feature. Nenhum banco local foi apagado.
+
+Gate: build zero avisos/erros, 221 testes backend passaram (baseline 177), zero
+skips/falhas, formatação da solução sem alterações, `docker compose config --quiet`
+válido e `dotnet-ef migrations has-pending-model-changes` sem divergências.
+Frontend: 150 testes Vitest passaram. A matriz dispensa novos testes para a tarefa
+de documentação/configuração; a suíte completa confirma os contratos existentes.
+
+Revisão: configurações correspondem ao DbInitializer, links relativos existem,
+exemplos preservam os contratos e explicam a distinção entre schema e dados legados.

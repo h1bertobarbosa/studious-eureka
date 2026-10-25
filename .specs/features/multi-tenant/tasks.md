@@ -4,7 +4,7 @@
 Implementar com tlc-spec-driven, testes derivados dos critérios, gate antes do commit
 e verificador independente com sensor ao final. Quatro tarefas executadas localmente.
 
-**Status**: In Progress
+**Status**: Done
 **Design**: `.specs/features/multi-tenant/design.md`
 
 ## Test Coverage Matrix
@@ -20,7 +20,7 @@ Diretrizes: AGENTS.md; testes existentes xUnit, Testcontainers PostgreSQL e EF I
 | Gate Level | When to Use | Command |
 | --- | --- | --- |
 | Full | Após alteração de comportamento | dotnet test |
-| Build | Encerramento | dotnet build && dotnet test && dotnet format --verify-no-changes |
+| Build | Encerramento | dotnet build && dotnet test && dotnet format estoqueVegetal.slnx --verify-no-changes |
 
 ## Execution Plan
 ### Phase 1: Isolamento
@@ -70,7 +70,7 @@ T1 → T2 → T3 → T4
 **Tests**: none; documentação/configuração, sem novo comportamento
 **Gate**: Build
 **Done when**:
-- [ ] Guia e .http refletem contrato vigente; build, suíte e formatação passam.
+- [x] Guia e .http refletem contrato vigente; build, suíte e formatação passam.
 **Commit**: docs(tenancy): document tenant provisioning and verification
 
 ## Task Granularity Check

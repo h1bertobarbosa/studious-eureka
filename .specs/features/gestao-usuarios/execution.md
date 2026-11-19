@@ -4,8 +4,8 @@ Escopo médio, design inline e cinco entregas coesas. Aplicar tlc-spec-driven; g
 1. [x] API de manutenção de usuários: User, AppDbContext, migration, bootstrap, TenantTokenValidator, AuthEndpoints e Features/Usuarios, Program e testes HTTP. Validar perfil administrativo por banco a cada requisição, isolamento, paginação, validação, conflitos e concorrência. Commit feat(users): add tenant scoped user management.
 2. [x] Operações de senha: serviço e endpoints de senhas, TokenService e validação de versão, testes HTTP. Verificar senha atual, redefinição, revogação e limites. Commit feat(auth): add password changes and session revocation.
 3. [x] Cliente HTTP de usuários: types, index, http e testes de contrato. Verificar payloads, If-Match e tratamento de erros. Frontend sem Git, registrar desvio sem inicializar repositório.
-4. [ ] Tela de usuários: listagem e formulário com testes de componentes, busca, paginação, estados, confirmação e salvamento. Verificar DOM e contratos com mocks.
-5. [ ] Minha senha e navegação: view, router, AppShell e testes. Verificar menu por perfil e fluxo de troca com logout, build, type-check, lint e suíte completa.
+4. [x] Tela de usuários: listagem e formulário com testes de componentes, busca, paginação, estados, confirmação e salvamento. Verificar DOM e contratos com mocks.
+5. [x] Minha senha e navegação: view, router, AppShell e testes. Verificar menu por perfil e fluxo de troca com logout, build, type-check, lint e suíte completa.
 
 Gates: API dotnet build, dotnet test, dotnet format --verify-no-changes. Front npm run test:unit -- --run; npm run build; npm run lint. Não há repositório Git no frontend; alterações permanecem locais. Não executar migrations no banco do usuário; testes usam PostgreSQL efêmero via Testcontainers.
 
@@ -38,3 +38,22 @@ Cliente: 6 testes de contrato aprovados, cobrindo busca, criação, edição e v
 | USR-08 | ../estoque-veg-app/src/services/api/__tests__/users.spec.ts:31 `expect(fetchMock).toHaveBeenCalledWith('/api/v1/usuarios/a%2Fb', expect.objectContaining({ method: 'PUT', body: JSON.stringify(input), headers: { Authorization: 'Bearer token', 'Content-Type': 'application/json', 'If-Match': '"2"' } }))` | Conforme AC; manter |
 
 Adequação: todos os casos novos correspondem a USR-01..11; falhas verificam preservação do acesso e credenciais. Os comandos não expõem senhas do ambiente.
+
+## Entrega 4
+12 testes de componentes aprovados, cobrindo USR-01..04, USR-07..09 e USR-13..14. Busca, paginação, sucesso, erro, campos preservados, confirmação, estado inativo e bloqueio de duplicação verificados no DOM. Sem suíte E2E.
+
+## Entrega 5 e revisão de concorrência
+179 testes frontend aprovados, build/type-check e lint aprovados. As expectativas antigas de navegação ganharam os destinos autorizados; nenhuma rota anterior foi retirada. Perfil administrativo é revalidado após lock por organização antes de alteração de acesso, protegendo demissões concorrentes.
+
+| Critério | Evidência + asserção | Mapeamento reverso |
+| --- | --- | --- |
+| USR-05 | ../estoque-veg-app/src/layouts/__tests__/AppShell.spec.ts:16 `expect(wrapper.find('[data-route="users"]').exists()).toBe(false)` | Conforme AC; manter |
+| USR-10 | ../estoque-veg-app/src/views/usuarios/__tests__/OwnPasswordView.spec.ts:24 `expect(localStorage.getItem('ev.auth.token')).toBeNull()` | Conforme AC; manter |
+| USR-11 | ../estoque-veg-app/src/views/usuarios/__tests__/OwnPasswordView.spec.ts:47 `expect(w.get('[role="alert"]').text()).toBe('A senha atual está incorreta.')` | Conforme AC; manter |
+| USR-13 | ../estoque-veg-app/src/views/usuarios/__tests__/UsersView.spec.ts:116 `expect(createUser).toHaveBeenCalledOnce(); expect(w.get('[data-testid="save-user"]').attributes('disabled')).toBeDefined()` | Conforme AC; manter |
+| USR-14 | ../estoque-veg-app/src/views/usuarios/__tests__/UsersView.spec.ts:48 `expect(w.text()).toContain('Nenhum usuário encontrado.')` | Conforme AC; manter |
+| USR-07 | tests/EstoqueVegetal.Api.Tests/Usuarios/UserManagementTests.cs:143 `Assert.Equal(1, await db.Users.CountAsync(user => user.IsAdmin && user.IsActive));` | Conforme AC; manter |
+
+Adequação: testes derivam dos ACs; valores, formulários, estados e payloads verificados. Nomes acessíveis e estado disabled no DOM. AD-001 do frontend preservado. Frontend não tem Git; seus arquivos são entregues no workspace. Verificação independente pendente.
+
+Gate final do autor: 236/236 testes API, 179/179 frontend; build/type-check/lint frontend e dotnet format --verify-no-changes aprovados. Teste de concorrência confirma um administrador restante e 403 no ator cujo acesso foi removido.

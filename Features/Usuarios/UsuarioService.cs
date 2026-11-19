@@ -31,8 +31,12 @@ public sealed class UsuarioService(AppDbContext db, IPasswordHasher<User> hasher
     {
         var user = new User
         {
-            Id = Guid.NewGuid(), Email = request.Email!.Trim(), NormalizedEmail = User.NormalizeEmail(request.Email),
-            PasswordHash = "", IsAdmin = request.IsAdmin, CreatedAt = clock.GetUtcNow(),
+            Id = Guid.NewGuid(),
+            Email = request.Email!.Trim(),
+            NormalizedEmail = User.NormalizeEmail(request.Email),
+            PasswordHash = "",
+            IsAdmin = request.IsAdmin,
+            CreatedAt = clock.GetUtcNow(),
         };
         user.PasswordHash = hasher.HashPassword(user, request.Password!);
         db.Users.Add(user);
@@ -41,6 +45,13 @@ public sealed class UsuarioService(AppDbContext db, IPasswordHasher<User> hasher
 
     public async Task<UsuarioOperation> UpdateAsync(User user, UpdateUsuario request, Guid actor, CancellationToken ct)
     {
+        // Serialize access changes per organization and recheck the actor under the lock.
+        // This prevents two administrators from concurrently removing each other's access.
+        await using var transaction = await db.Database.BeginTransactionAsync(ct);
+        await db.Database.ExecuteSqlInterpolatedAsync(
+            $"SELECT 1 FROM tenants WHERE id = {db.CurrentTenantId} FOR UPDATE", ct);
+        if (!await Scoped.AnyAsync(candidate => candidate.Id == actor && candidate.IsActive && candidate.IsAdmin, ct))
+            return new(403, null, "Seu acesso administrativo foi alterado. Entre novamente.");
         if (user.Id == actor && (!request.IsActive!.Value || !request.IsAdmin!.Value))
             return new(409, null, "Você não pode desativar sua conta ou remover seu próprio perfil de administrador.");
         if (user.IsActive != request.IsActive!.Value) user.AuthVersion++;
@@ -49,7 +60,9 @@ public sealed class UsuarioService(AppDbContext db, IPasswordHasher<User> hasher
         user.IsAdmin = request.IsAdmin!.Value;
         user.IsActive = request.IsActive!.Value;
         user.Version++;
-        return await SaveAsync(user, ct);
+        var result = await SaveAsync(user, ct);
+        if (result.User is not null) await transaction.CommitAsync(ct);
+        return result;
     }
 
     public async Task<UsuarioOperation> ChangePasswordAsync(User user, string? currentPassword, string password, bool requireCurrent, CancellationToken ct)

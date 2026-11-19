@@ -122,6 +122,42 @@ public sealed class UserManagementTests(PostgresFixture postgres)
         Assert.Equal(HttpStatusCode.Unauthorized, (await member.GetAsync("/api/v1/auth/me")).StatusCode);
     }
 
+    [Fact]
+    public async Task Concurrent_administrators_cannot_remove_all_administrative_access()
+    {
+        await using var factory = await Setup();
+        using var first = await Client(factory, true);
+        var secondUser = await Seed(factory, "second-admin@example.com", true);
+        using var second = factory.CreateClient();
+        await using (var scope = factory.Services.CreateAsyncScope())
+            second.DefaultRequestHeaders.Authorization = new("Bearer", scope.ServiceProvider.GetRequiredService<TokenService>().Create(secondUser).AccessToken);
+        var me = await first.GetFromJsonAsync<JsonElement>("/api/v1/auth/me");
+        var firstId = me.GetProperty("id").GetGuid();
+        var responses = await Task.WhenAll(
+            Update(first, $"/api/v1/usuarios/{secondUser.Id}", "\"0\"", secondUser.Email, false, true),
+            Update(second, $"/api/v1/usuarios/{firstId}", "\"0\"", "admin@example.com", false, true));
+        Assert.Contains(responses, response => response.StatusCode == HttpStatusCode.OK);
+        Assert.Contains(responses, response => response.StatusCode == HttpStatusCode.Forbidden);
+        await using var verification = factory.Services.CreateAsyncScope();
+        var db = verification.ServiceProvider.GetRequiredService<AppDbContext>();
+        Assert.Equal(1, await db.Users.CountAsync(user => user.IsAdmin && user.IsActive));
+    }
+
+    [Fact]
+    public async Task Update_rejects_invalid_fields_and_duplicate_email_without_changing_saved_values()
+    {
+        await using var factory = await Setup();
+        using var client = await Client(factory, true);
+        var member = await Seed(factory, "member@example.com", false);
+        var path = $"/api/v1/usuarios/{member.Id}";
+        Assert.Equal(HttpStatusCode.BadRequest, (await Update(client, path, "\"0\"", "invalid", false, true)).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await client.PutAsJsonAsync(path, new { email = member.Email })).StatusCode);
+        Assert.Equal(HttpStatusCode.Conflict, (await Update(client, path, "\"0\"", "ADMIN@example.com", false, true)).StatusCode);
+        var saved = await client.GetFromJsonAsync<JsonElement>(path);
+        Assert.Equal(member.Email, saved.GetProperty("email").GetString());
+        Assert.Equal(0, saved.GetProperty("version").GetInt32());
+    }
+
     private async Task<ApiFactory> Setup()
     {
         var factory = new ApiFactory(postgres.ConnectionString);

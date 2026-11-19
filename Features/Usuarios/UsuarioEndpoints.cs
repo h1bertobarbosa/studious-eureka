@@ -17,13 +17,13 @@ public static class UsuarioEndpoints
                 return Results.Problem(statusCode: 413, detail: "O corpo da requisição excede o limite permitido.");
             return await next(context);
         });
-        group.MapGet("", List).WithName("ListUsuarios").Produces<PagedUsuarios>().ProducesValidationProblem();
-        group.MapGet("/{id:guid}", Get).WithName("GetUsuario").Produces<UsuarioResponse>().ProducesProblem(404);
+        group.MapGet("", List).WithName("ListUsuarios").Produces<PagedUsuarios>().ProducesValidationProblem().ProducesProblem(401).ProducesProblem(403);
+        group.MapGet("/{id:guid}", Get).WithName("GetUsuario").Produces<UsuarioResponse>().ProducesProblem(401).ProducesProblem(403).ProducesProblem(404);
         group.MapPost("", Create).WithName("CreateUsuario").Accepts<CreateUsuario>("application/json")
-            .Produces<UsuarioResponse>(201).ProducesValidationProblem().ProducesProblem(409);
+            .Produces<UsuarioResponse>(201).ProducesValidationProblem().ProducesProblem(401).ProducesProblem(403).ProducesProblem(409);
         group.MapPut("/{id:guid}", Update).WithName("UpdateUsuario").Accepts<UpdateUsuario>("application/json")
             .Produces<UsuarioResponse>().ProducesValidationProblem().ProducesProblem(404).ProducesProblem(409)
-            .ProducesProblem(412).ProducesProblem(428);
+            .ProducesProblem(401).ProducesProblem(403).ProducesProblem(412).ProducesProblem(428);
         group.MapPut("/{id:guid}/senha", ResetPassword).WithName("ResetUsuarioPassword")
             .Accepts<ResetUsuarioPassword>("application/json").Produces<UsuarioResponse>()
             .ProducesValidationProblem().ProducesProblem(401).ProducesProblem(403).ProducesProblem(404)

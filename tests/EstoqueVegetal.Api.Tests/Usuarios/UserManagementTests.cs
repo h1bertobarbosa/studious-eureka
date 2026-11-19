@@ -64,7 +64,7 @@ public sealed class UserManagementTests(PostgresFixture postgres)
     {
         await using var factory = await Setup();
         using var client = await Client(factory, true);
-        foreach (var password in new[] { "short", new string('x', 129) })
+        foreach (var password in new[] { "short", new string('x', 11), new string('x', 129) })
             Assert.Equal(HttpStatusCode.BadRequest, (await client.PostAsJsonAsync("/api/v1/usuarios", new { email = "new@example.com", password })).StatusCode);
         foreach (var email in new[] { "invalid", new string('x', 321) + "@a.com" })
             Assert.Equal(HttpStatusCode.BadRequest, (await client.PostAsJsonAsync("/api/v1/usuarios", new { email, password = Password })).StatusCode);
@@ -156,6 +156,61 @@ public sealed class UserManagementTests(PostgresFixture postgres)
         var saved = await client.GetFromJsonAsync<JsonElement>(path);
         Assert.Equal(member.Email, saved.GetProperty("email").GetString());
         Assert.Equal(0, saved.GetProperty("version").GetInt32());
+    }
+
+    [Fact]
+    public async Task Default_pagination_sorts_and_filters_accounts_with_exact_metadata()
+    {
+        await using var factory = await Setup();
+        using var client = await Client(factory, true);
+        var expected = Enumerable.Range(0, 23).Select(index => $"batch{index:00}@example.com").ToArray();
+        User? last = null;
+        foreach (var email in expected.Reverse())
+        {
+            var user = await Seed(factory, email, false);
+            if (email == expected[^1]) last = user;
+        }
+        await Seed(factory, "batch-foreign@example.com", false, Guid.NewGuid());
+        Assert.Equal(HttpStatusCode.OK, (await Update(client, $"/api/v1/usuarios/{last!.Id}", "\"0\"", last.Email, false, false)).StatusCode);
+
+        var all = await client.GetFromJsonAsync<JsonElement>("/api/v1/usuarios");
+        Assert.Equal(1, all.GetProperty("page").GetInt32());
+        Assert.Equal(20, all.GetProperty("pageSize").GetInt32());
+        Assert.Equal(24, all.GetProperty("totalCount").GetInt32());
+        Assert.Equal(2, all.GetProperty("totalPages").GetInt32());
+        Assert.Equal(20, all.GetProperty("items").GetArrayLength());
+
+        var first = await client.GetFromJsonAsync<JsonElement>("/api/v1/usuarios?email=BATCH");
+        var second = await client.GetFromJsonAsync<JsonElement>("/api/v1/usuarios?email=batch&page=2");
+        Assert.Equal(expected.Take(20), first.GetProperty("items").EnumerateArray().Select(item => item.GetProperty("email").GetString()));
+        Assert.Equal(expected.Skip(20), second.GetProperty("items").EnumerateArray().Select(item => item.GetProperty("email").GetString()));
+        Assert.Equal(23, first.GetProperty("totalCount").GetInt32());
+        Assert.Equal(2, second.GetProperty("page").GetInt32());
+
+        var inactive = await client.GetFromJsonAsync<JsonElement>("/api/v1/usuarios?email=batch&isActive=false");
+        Assert.Equal(1, inactive.GetProperty("totalCount").GetInt32());
+        Assert.Equal(last.Email, inactive.GetProperty("items")[0].GetProperty("email").GetString());
+        var active = await client.GetFromJsonAsync<JsonElement>("/api/v1/usuarios?email=batch&isActive=true");
+        Assert.Equal(22, active.GetProperty("totalCount").GetInt32());
+    }
+
+    [Theory]
+    [InlineData(12)]
+    [InlineData(128)]
+    public async Task Create_accepts_exact_password_boundaries_and_administrator_profile(int length)
+    {
+        await using var factory = await Setup();
+        using var client = await Client(factory, true);
+        var password = new string('x', length);
+        var created = await client.PostAsJsonAsync("/api/v1/usuarios", new { email = "new-admin@example.com", password, isAdmin = true });
+        Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+        var saved = await created.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.True(saved.GetProperty("isAdmin").GetBoolean());
+        var login = await client.PostAsJsonAsync("/api/v1/auth/login", new LoginRequest("new-admin@example.com", password));
+        Assert.Equal(HttpStatusCode.OK, login.StatusCode);
+        var token = await login.Content.ReadFromJsonAsync<TokenResult>();
+        client.DefaultRequestHeaders.Authorization = new("Bearer", token!.AccessToken);
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/api/v1/usuarios")).StatusCode);
     }
 
     private async Task<ApiFactory> Setup()

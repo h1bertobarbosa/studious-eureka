@@ -73,6 +73,30 @@ public sealed class PasswordEndpointTests(PostgresFixture postgres)
         Assert.Equal(HttpStatusCode.Unauthorized, (await Reset(client, $"/api/v1/usuarios/{Guid.NewGuid()}/senha", "\"0\"", New)).StatusCode);
     }
 
+    [Theory]
+    [InlineData(12)]
+    [InlineData(128)]
+    public async Task Own_change_and_reset_accept_inclusive_boundaries_and_preserve_spaces(int length)
+    {
+        await using var factory = await Setup();
+        using var admin = await UserManagementTests.Client(factory, true);
+        using var member = await UserManagementTests.Client(factory, false);
+        var me = await member.GetFromJsonAsync<JsonElement>("/api/v1/auth/me");
+        var ownPassword = " " + new string('x', length - 2) + " ";
+        Assert.Equal(HttpStatusCode.OK, (await member.PutAsJsonAsync("/api/v1/auth/senha", new { currentPassword = Old, password = ownPassword })).StatusCode);
+        var ownLogin = await member.PostAsJsonAsync("/api/v1/auth/login", new LoginRequest("member@example.com", ownPassword));
+        Assert.Equal(HttpStatusCode.OK, ownLogin.StatusCode);
+        var ownToken = await ownLogin.Content.ReadFromJsonAsync<TokenResult>();
+        member.DefaultRequestHeaders.Authorization = new("Bearer", ownToken!.AccessToken);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await member.PostAsJsonAsync("/api/v1/auth/login", new LoginRequest("member@example.com", ownPassword.Trim()))).StatusCode);
+        var resetPassword = " " + new string('y', length - 2) + " ";
+        var path = "/api/v1/usuarios/" + me.GetProperty("id").GetGuid() + "/senha";
+        Assert.Equal(HttpStatusCode.OK, (await Reset(admin, path, "\"1\"", resetPassword)).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await member.GetAsync("/api/v1/auth/me")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await member.PostAsJsonAsync("/api/v1/auth/login", new LoginRequest("member@example.com", resetPassword))).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await member.PostAsJsonAsync("/api/v1/auth/login", new LoginRequest("member@example.com", resetPassword.Trim()))).StatusCode);
+    }
+
     private static Task<HttpResponseMessage> Reset(HttpClient client, string path, string? tag, string password)
     {
         var request = new HttpRequestMessage(HttpMethod.Put, path) { Content = JsonContent.Create(new { password }) };

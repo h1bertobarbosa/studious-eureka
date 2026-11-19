@@ -57,3 +57,19 @@ Adequação: todos os casos novos correspondem a USR-01..11; falhas verificam pr
 Adequação: testes derivam dos ACs; valores, formulários, estados e payloads verificados. Nomes acessíveis e estado disabled no DOM. AD-001 do frontend preservado. Frontend não tem Git; seus arquivos são entregues no workspace. Verificação independente pendente.
 
 Gate final do autor: 236/236 testes API, 179/179 frontend; build/type-check/lint frontend e dotnet format --verify-no-changes aprovados. Teste de concorrência confirma um administrador restante e 403 no ator cujo acesso foi removido.
+
+## Correção das lacunas do verificador (iteração 1)
+6. [x] Reforçar contratos HTTP de paginação e limites de senha (M6/M9): mais de uma página semeada fora de ordem, tenant estrangeiro, default 20, metadados, offset, busca e estados; cadastro/troca/reset com 12 e 128 caracteres, espaços preservados e login exato. Arquivos: UserManagementTests.cs e PasswordEndpointTests.cs.
+7. [x] Provar ausência de credenciais em qualquer chave de localStorage/sessionStorage e em console, tanto no sucesso como no erro (M10). Arquivo: OwnPasswordView.spec.ts. 181 testes frontend, type-check e lint aprovados.
+Nenhum comportamento de produção precisou mudar. As três lições foram registradas com lessons.py como L-005..007.
+
+| Requisito | Evidência + asserção | Resultado / mapeamento reverso |
+| --- | --- | --- |
+| USR-01 | tests/EstoqueVegetal.Api.Tests/Usuarios/UserManagementTests.cs:178 `Assert.Equal(20, all.GetProperty("pageSize").GetInt32());` | Conforme AC; manter |
+| USR-02 | tests/EstoqueVegetal.Api.Tests/Usuarios/UserManagementTests.cs:208 `Assert.True(saved.GetProperty("isAdmin").GetBoolean());` | Conforme AC; manter |
+| USR-10 | tests/EstoqueVegetal.Api.Tests/Usuarios/PasswordEndpointTests.cs:88 `Assert.Equal(HttpStatusCode.OK, ownLogin.StatusCode);` | Conforme AC; manter |
+| USR-11 | ../estoque-veg-app/src/views/usuarios/__tests__/OwnPasswordView.spec.ts:58 `expect(captured).not.toContain('new-password-456')` | Conforme AC; manter |
+
+Adequação: testes adicionais correspondem somente às lacunas M6/M9/M10 demonstradas. Asserções originais preservadas; limites inclusivos, payloads e estado efetivo verificados. Revalidação independente pendente.
+
+Gate da correção: 241/241 testes API aprovados; 181/181 frontend aprovados. Formatação aplicada somente aos testes novos da API. Nenhum teste ignorado/removido.

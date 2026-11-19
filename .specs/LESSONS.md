@@ -14,29 +14,23 @@ _none_
 
 Seen once or not yet corroborated. Tracked, not trusted.
 
-### L-001 - Alinhe timestamps à precisão do armazenamento (µs no PostgreSQL) antes de persistir; asserções de igualdade exata entre POST e GET flapam com ticks de 100 ns.
-- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `api/ef-core` · harmful: 0
-- features: estoque-liquido
-- evidence: EST-12 / Features/Estoque/EstoqueLiquidoService.cs:29 (api/ef-core)
-- last seen: 2026-09-26T17:23:25Z
+### L-005 - Assert API pagination with more records than a page, including the default size and database ordering.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `usuarios/api` · harmful: 0
+- features: gestao-usuarios
+- evidence: M6 (usuarios/api)
+- last seen: 2026-11-19T00:37:39Z
 
-### L-002 - HasConversion<string>() de enum persiste o nome do membro com casing original; quando a spec exige valor em minúsculas na coluna, use conversor explícito e assera a coluna bruta por SQL.
-- signal: `spec_deviation` · recurrence: 1 feature(s) · scope: `api/ef-core` · harmful: 0
-- features: estoque-liquido
-- evidence: AppDbContext.cs:41 / edge case tipo_recipiente (api/ef-core)
-- last seen: 2026-09-26T17:23:25Z
+### L-006 - Test successful password changes at both exact inclusive length boundaries with the original credential bytes.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `auth/password` · harmful: 0
+- features: gestao-usuarios
+- evidence: M9 (auth/password)
+- last seen: 2026-11-19T00:37:39Z
 
-### L-003 - Bloqueio pessimista (FOR UPDATE) só é provado por teste concorrente real (N operações paralelas sobre o mesmo recurso); testes sequenciais não detectam a remoção do lock.
-- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `api/ef-core` · harmful: 0
-- features: sessoes
-- evidence: SessaoService.cs FOR UPDATE / SessaoServiceTests.cs:175 (api/ef-core)
-- last seen: 2026-09-26T18:53:19Z
-
-### L-004 - Quando a spec enumera condições de validação por campo (ausente, vazio, limite), cada condição enumerada precisa de sua própria asserção; um teste por campo não basta.
-- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `api/testing` · harmful: 0
-- features: sessoes
-- evidence: SES-11/SES-12 (api/testing)
-- last seen: 2026-09-26T18:53:19Z
+### L-007 - Assert that secrets are never written to either browser storage regardless of the storage key.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `auth/frontend` · harmful: 0
+- features: gestao-usuarios
+- evidence: M10 (auth/frontend)
+- last seen: 2026-11-19T00:37:40Z
 
 ## Quarantined (failed when applied - ignore)
 

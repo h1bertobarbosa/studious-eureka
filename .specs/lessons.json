@@ -3,79 +3,61 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 5,
+  "next_id": 8,
   "lessons": [
     {
-      "id": "L-001",
-      "key": "ac_gap::alinhe timestamps a precisao do armazenamento μs no postgresql antes de persistir assercoes de igualdade exata entre post e get flapam com ticks de 100 ns",
-      "text": "Alinhe timestamps à precisão do armazenamento (µs no PostgreSQL) antes de persistir; asserções de igualdade exata entre POST e GET flapam com ticks de 100 ns.",
-      "signal": "ac_gap",
-      "scope": "api/ef-core",
-      "status": "candidate",
-      "features": [
-        "estoque-liquido"
-      ],
-      "recurrence": 1,
-      "harmful": 0,
-      "evidence": [
-        "EST-12 / Features/Estoque/EstoqueLiquidoService.cs:29 (api/ef-core)"
-      ],
-      "created": "2026-09-26T17:23:25Z",
-      "last_seen": "2026-09-26T17:23:25Z"
-    },
-    {
-      "id": "L-002",
-      "key": "spec_deviation::hasconversion string de enum persiste o nome do membro com casing original quando a spec exige valor em minusculas na coluna use conversor explicito e assera a coluna bruta por sql",
-      "text": "HasConversion<string>() de enum persiste o nome do membro com casing original; quando a spec exige valor em minúsculas na coluna, use conversor explícito e assera a coluna bruta por SQL.",
-      "signal": "spec_deviation",
-      "scope": "api/ef-core",
-      "status": "candidate",
-      "features": [
-        "estoque-liquido"
-      ],
-      "recurrence": 1,
-      "harmful": 0,
-      "evidence": [
-        "AppDbContext.cs:41 / edge case tipo_recipiente (api/ef-core)"
-      ],
-      "created": "2026-09-26T17:23:25Z",
-      "last_seen": "2026-09-26T17:23:25Z"
-    },
-    {
-      "id": "L-003",
-      "key": "surviving_mutant::bloqueio pessimista for update so e provado por teste concorrente real n operacoes paralelas sobre o mesmo recurso testes sequenciais nao detectam a remocao do lock",
-      "text": "Bloqueio pessimista (FOR UPDATE) só é provado por teste concorrente real (N operações paralelas sobre o mesmo recurso); testes sequenciais não detectam a remoção do lock.",
+      "id": "L-005",
+      "key": "surviving_mutant::assert api pagination with more records than a page including the default size and database ordering",
+      "text": "Assert API pagination with more records than a page, including the default size and database ordering.",
       "signal": "surviving_mutant",
-      "scope": "api/ef-core",
+      "scope": "usuarios/api",
       "status": "candidate",
       "features": [
-        "sessoes"
+        "gestao-usuarios"
       ],
       "recurrence": 1,
       "harmful": 0,
       "evidence": [
-        "SessaoService.cs FOR UPDATE / SessaoServiceTests.cs:175 (api/ef-core)"
+        "M6 (usuarios/api)"
       ],
-      "created": "2026-09-26T18:53:19Z",
-      "last_seen": "2026-09-26T18:53:19Z"
+      "created": "2026-11-19T00:37:39Z",
+      "last_seen": "2026-11-19T00:37:39Z"
     },
     {
-      "id": "L-004",
-      "key": "ac_gap::quando a spec enumera condicoes de validacao por campo ausente vazio limite cada condicao enumerada precisa de sua propria assercao um teste por campo nao basta",
-      "text": "Quando a spec enumera condições de validação por campo (ausente, vazio, limite), cada condição enumerada precisa de sua própria asserção; um teste por campo não basta.",
-      "signal": "ac_gap",
-      "scope": "api/testing",
+      "id": "L-006",
+      "key": "surviving_mutant::test successful password changes at both exact inclusive length boundaries with the original credential bytes",
+      "text": "Test successful password changes at both exact inclusive length boundaries with the original credential bytes.",
+      "signal": "surviving_mutant",
+      "scope": "auth/password",
       "status": "candidate",
       "features": [
-        "sessoes"
+        "gestao-usuarios"
       ],
       "recurrence": 1,
       "harmful": 0,
       "evidence": [
-        "SES-11/SES-12 (api/testing)"
+        "M9 (auth/password)"
       ],
-      "created": "2026-09-26T18:53:19Z",
-      "last_seen": "2026-09-26T18:53:19Z"
+      "created": "2026-11-19T00:37:39Z",
+      "last_seen": "2026-11-19T00:37:39Z"
+    },
+    {
+      "id": "L-007",
+      "key": "surviving_mutant::assert that secrets are never written to either browser storage regardless of the storage key",
+      "text": "Assert that secrets are never written to either browser storage regardless of the storage key.",
+      "signal": "surviving_mutant",
+      "scope": "auth/frontend",
+      "status": "candidate",
+      "features": [
+        "gestao-usuarios"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "M10 (auth/frontend)"
+      ],
+      "created": "2026-11-19T00:37:40Z",
+      "last_seen": "2026-11-19T00:37:40Z"
     }
   ]
 }

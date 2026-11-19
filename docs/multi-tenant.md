@@ -119,3 +119,7 @@ A migration `AddUserAdministration` preserva os registros e promove a conta ativ
 O menu Usuários administra somente a organização autenticada. O administrador pode cadastrar, editar e-mail/perfil, ativar/desativar e redefinir senhas. Não pode desativar a própria conta nem remover o próprio perfil administrativo. A desativação preserva históricos e invalida tokens, mesmo após reativação. Trocar ou redefinir senha também invalida os tokens anteriores; todos podem trocar a própria senha informando a atual. Senhas novas têm de 12 a 128 caracteres.
 
 As respostas de usuários incluem `version`; alterações administrativas exigem `If-Match: "<version>"`. Sem versão, a API retorna 428; versão desatualizada retorna 412. A interface pede atualização em caso de conflito. `/api/v1/auth/me` mantém `id` e `email` e acrescenta `isAdmin`. Permissões são lidas do banco em cada requisição, independentemente do JWT antigo.
+
+### Nome da pessoa
+
+`name` identifica a pessoa e é retornado em usuários e `/auth/me`. O formulário exige de 1 a 200 caracteres após remover espaços externos. Para compatibilidade com clientes anteriores, a API aceita nome omitido/null; na edição, isso preserva o nome existente. Valores não nulos vazios ou maiores que 200 são rejeitados com 400. A migration `AddUserName` acrescenta uma coluna nullable e mantém as contas anteriores sem nome até edição manual, sem alterar credenciais ou permissões.

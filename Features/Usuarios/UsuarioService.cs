@@ -32,6 +32,7 @@ public sealed class UsuarioService(AppDbContext db, IPasswordHasher<User> hasher
         var user = new User
         {
             Id = Guid.NewGuid(),
+            Name = request.Name?.Trim(),
             Email = request.Email!.Trim(),
             NormalizedEmail = User.NormalizeEmail(request.Email),
             PasswordHash = "",
@@ -55,6 +56,7 @@ public sealed class UsuarioService(AppDbContext db, IPasswordHasher<User> hasher
         if (user.Id == actor && (!request.IsActive!.Value || !request.IsAdmin!.Value))
             return new(409, null, "Você não pode desativar sua conta ou remover seu próprio perfil de administrador.");
         if (user.IsActive != request.IsActive!.Value) user.AuthVersion++;
+        if (request.Name is not null) user.Name = request.Name.Trim();
         user.Email = request.Email!.Trim();
         user.NormalizedEmail = User.NormalizeEmail(request.Email);
         user.IsAdmin = request.IsAdmin!.Value;
@@ -95,10 +97,10 @@ public sealed class UsuarioService(AppDbContext db, IPasswordHasher<User> hasher
 }
 
 public sealed record UsuarioOperation(int Status, User? User, string? Detail = null);
-public sealed record CreateUsuario(string? Email, string? Password, bool IsAdmin = false);
-public sealed record UpdateUsuario(string? Email, bool? IsAdmin, bool? IsActive);
-public sealed record UsuarioResponse(Guid Id, string Email, bool IsAdmin, bool IsActive, DateTimeOffset CreatedAt, int Version)
+public sealed record CreateUsuario(string? Email, string? Password, bool IsAdmin = false, string? Name = null);
+public sealed record UpdateUsuario(string? Email, bool? IsAdmin, bool? IsActive, string? Name = null);
+public sealed record UsuarioResponse(Guid Id, string Email, bool IsAdmin, bool IsActive, DateTimeOffset CreatedAt, int Version, string? Name)
 {
-    public static UsuarioResponse From(User user) => new(user.Id, user.Email, user.IsAdmin, user.IsActive, user.CreatedAt, user.Version);
+    public static UsuarioResponse From(User user) => new(user.Id, user.Email, user.IsAdmin, user.IsActive, user.CreatedAt, user.Version, user.Name);
 }
 public sealed record PagedUsuarios(IReadOnlyList<UsuarioResponse> Items, int Page, int PageSize, int TotalCount, int TotalPages);

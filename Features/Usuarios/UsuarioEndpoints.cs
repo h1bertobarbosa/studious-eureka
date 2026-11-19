@@ -78,6 +78,7 @@ public static class UsuarioEndpoints
     private static async Task<IResult> Create(CreateUsuario request, HttpContext http, UsuarioService service, CancellationToken ct)
     {
         var errors = ValidateEmail(request.Email);
+        ValidateName(request.Name, errors);
         ValidatePassword(request.Password, errors);
         if (errors.Count > 0) return Results.ValidationProblem(errors);
         var result = await service.CreateAsync(request, ct);
@@ -89,6 +90,7 @@ public static class UsuarioEndpoints
     private static async Task<IResult> Update(Guid id, UpdateUsuario request, HttpContext http, UsuarioService service, CancellationToken ct)
     {
         var errors = ValidateEmail(request.Email);
+        ValidateName(request.Name, errors);
         if (request.IsAdmin is null || request.IsActive is null) errors["profile"] = ["Informe perfil e estado do usuário."];
         if (errors.Count > 0) return Results.ValidationProblem(errors);
         var user = await service.GetAsync(id, ct);
@@ -119,6 +121,12 @@ public static class UsuarioEndpoints
         if (string.IsNullOrWhiteSpace(email) || email.Trim().Length > 320 || !MailAddress.TryCreate(email.Trim(), out var address) || address.Address != email.Trim())
             errors["email"] = ["Informe um e-mail válido com até 320 caracteres."];
         return errors;
+    }
+
+    private static void ValidateName(string? name, Dictionary<string, string[]> errors)
+    {
+        if (name is not null && (string.IsNullOrWhiteSpace(name) || name.Trim().Length > 200))
+            errors["name"] = ["Informe o nome com até 200 caracteres."];
     }
 
     internal static void ValidatePassword(string? password, Dictionary<string, string[]> errors)

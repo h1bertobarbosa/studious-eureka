@@ -34,7 +34,8 @@ public sealed class CurrentUserEndpointTests(PostgresFixture postgres)
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var json = await response.Content.ReadFromJsonAsync<JsonElement>();
-        Assert.Equal(3, json.EnumerateObject().Count());
+        Assert.Equal(4, json.EnumerateObject().Count());
+        Assert.Equal(JsonValueKind.Null, json.GetProperty("name").ValueKind);
         Assert.False(json.GetProperty("isAdmin").GetBoolean());
         Assert.Equal(user.Id, json.GetProperty("id").GetGuid());
         Assert.Equal(user.Email, json.GetProperty("email").GetString());

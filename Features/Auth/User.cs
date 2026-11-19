@@ -8,6 +8,8 @@ public sealed class User : ITenantOwned
 
     public Guid Id { get; set; }
 
+    public string? Name { get; set; }
+
     public required string Email { get; set; }
 
     public required string NormalizedEmail { get; set; }

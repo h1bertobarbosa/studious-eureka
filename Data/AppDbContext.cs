@@ -51,6 +51,7 @@ public sealed class AppDbContext(
         user.ToTable("users");
         user.HasKey(item => item.Id);
         user.Property(item => item.Id).HasColumnName("id").ValueGeneratedNever();
+        user.Property(item => item.Name).HasColumnName("name").HasMaxLength(200);
         user.Property(item => item.Email).HasColumnName("email").HasMaxLength(320);
         user.Property(item => item.NormalizedEmail)
             .HasColumnName("normalized_email")

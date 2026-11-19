@@ -55,7 +55,7 @@ public static class AuthEndpoints
         if (!Guid.TryParse(subject, out var id)) return Results.Unauthorized();
         var user = await db.Users.AsNoTracking().SingleOrDefaultAsync(
             user => user.Id == id && user.TenantId == db.CurrentTenantId, cancellationToken);
-        return user is null ? Results.Unauthorized() : Results.Ok(new CurrentUserResponse(user.Id, user.Email, user.IsAdmin));
+        return user is null ? Results.Unauthorized() : Results.Ok(new CurrentUserResponse(user.Id, user.Email, user.IsAdmin, user.Name));
     }
 
     private static async Task<IResult> LoginAsync(
@@ -103,4 +103,4 @@ public static class AuthEndpoints
 
 public sealed record LoginRequest(string Email, string Password);
 
-public sealed record CurrentUserResponse(Guid Id, string Email, bool IsAdmin = false);
+public sealed record CurrentUserResponse(Guid Id, string Email, bool IsAdmin = false, string? Name = null);

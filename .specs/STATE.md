@@ -40,17 +40,12 @@
 
 ## Handoff
 
-- **Feature**: multi-tenant / `.specs/features/multi-tenant`
-- **Phase / Task**: Complete; Verifier PASS, 15/15 critérios
-- **Completed**: tenant obrigatório, JWT com vínculo ativo por requisição, filtros
-  e escrita protegidos, FKs compostas, bootstrap por organização e débito isolado;
-  guia operacional, exemplos HTTP e OpenAPI atualizados. 221 testes backend e
-  150 frontend passam; build dos dois projetos, type-check e formatação passam.
-  Sensor: 6/6 mutações comportamentais mortas, worktree removida, árvore preservada.
+- **Feature**: gestão de usuários / estoqueVegetal/.specs/features/gestao-usuarios
+- **Phase / Task**: Complete; Verifier PASS após uma correção de cobertura
+- **Completed**: menu administrativo, cadastro, busca/listagem paginada, edição de e-mail/perfil, ativação/desativação, redefinição e troca da própria senha; tenant e permissões por banco, versões e revogação de sessões. 241 testes API + 181 frontend; builds, type-check, lint e formatação aprovados; 14/14 ACs, 10/10 mutantes mortos.
 - **In-progress**: none
-- **Next step**: iniciar ambiente de desenvolvimento com banco novo e configurar
-  BOOTSTRAP_TENANT_ID/BOOTSTRAP_TENANT_NAME; sem preservação de dados legados,
-  conforme orientação explícita do responsável
+- **Next step**: recarregar o frontend para buscar o perfil administrativo; UAT visual manual opcional conforme regra do frontend
 - **Blockers**: none
-- **Uncommitted files**: none após commit final de evidências
+- **Runtime**: API Docker local reconstruída, migration aplicada, conta informada pelo usuário confirmada ativa/administradora; banco preservado e backup privado em /tmp
 - **Branch**: master
+- **Uncommitted files**: none após commit de fechamento

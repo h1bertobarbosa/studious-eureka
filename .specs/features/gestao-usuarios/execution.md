@@ -73,3 +73,8 @@ Nenhum comportamento de produção precisou mudar. As três lições foram regis
 Adequação: testes adicionais correspondem somente às lacunas M6/M9/M10 demonstradas. Asserções originais preservadas; limites inclusivos, payloads e estado efetivo verificados. Revalidação independente pendente.
 
 Gate da correção: 241/241 testes API aprovados; 181/181 frontend aprovados. Formatação aplicada somente aos testes novos da API. Nenhum teste ignorado/removido.
+
+## Fechamento
+Verificador independente PASS na iteração 1 de correção: 14/14 critérios demonstrados, 10/10 mutantes mortos, 241 testes API e 181 frontend aprovados. Builds, type-check, lint e formatação aprovados. validation.md contém asserções, locais e limites do UAT manual.
+
+Ambiente local atualizado após o usuário informar ausência do menu: API Docker antiga foi reconstruída/recriada, após backup privado do banco em /tmp/estoque-before-user-admin-6dL92N.dump. Volume preservado, migration AddUserAdministration aplicada e conta informada confirmada ativa/administradora. Proxy do frontend em localhost:5173 encaminha para localhost:8080; /api/v1/usuarios retorna 401 sem autenticação. O usuário foi orientado a recarregar a sessão. Visibilidade real no navegador não foi observada; extensão Chrome requer autorização e não foi usada como gate.

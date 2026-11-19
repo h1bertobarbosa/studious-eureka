@@ -59,17 +59,17 @@ Os critérios USR-04 a USR-08 e USR-11 a USR-14 cobrem entradas inválidas, falh
 ## Requirement Traceability
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| USR-01 | P1 | Execute | Implementing |
-| USR-02 | P1 | Execute | Implementing |
-| USR-03 | P1 | Execute | Implementing |
-| USR-04 | P1 | Execute | Implementing |
-| USR-05 | P1 | Execute | Implementing |
-| USR-06 | P1 | Execute | Implementing |
-| USR-07 | P1 | Execute | Implementing |
-| USR-08 | P1 | Execute | Implementing |
-| USR-09 | P1 | Execute | Pending |
-| USR-10 | P1 | Execute | Pending |
-| USR-11 | P1 | Execute | Pending |
-| USR-12 | P1 | Execute | Implementing |
-| USR-13 | P1 | Execute | Pending |
-| USR-14 | P1 | Execute | Pending |
+| USR-01 | P1 | Execute | Verified |
+| USR-02 | P1 | Execute | Verified |
+| USR-03 | P1 | Execute | Verified |
+| USR-04 | P1 | Execute | Verified |
+| USR-05 | P1 | Execute | Verified |
+| USR-06 | P1 | Execute | Verified |
+| USR-07 | P1 | Execute | Verified |
+| USR-08 | P1 | Execute | Verified |
+| USR-09 | P1 | Execute | Verified |
+| USR-10 | P1 | Execute | Verified |
+| USR-11 | P1 | Execute | Verified |
+| USR-12 | P1 | Execute | Verified |
+| USR-13 | P1 | Execute | Verified |
+| USR-14 | P1 | Execute | Verified |

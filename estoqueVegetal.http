@@ -87,3 +87,37 @@ Authorization: Bearer {{auth_token}}
 ### OpenAPI (Development only)
 GET {{estoqueVegetal_HostAddress}}/openapi/v1.json
 Accept: application/json
+
+### Listar usuários (administrador da organização)
+GET {{estoqueVegetal_HostAddress}}/api/v1/usuarios?email=&page=1&pageSize=20
+Authorization: Bearer {{auth_token}}
+
+### Cadastrar usuário (administrador)
+POST {{estoqueVegetal_HostAddress}}/api/v1/usuarios
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{"email":"operador@example.com","password":"uma-frase-longa-local","isAdmin":false}
+
+### Editar perfil/estado com a versão retornada na listagem
+PUT {{estoqueVegetal_HostAddress}}/api/v1/usuarios/{{userId}}
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+If-Match: "0"
+
+{"email":"operador@example.com","isAdmin":false,"isActive":false}
+
+### Redefinir senha (administrador)
+PUT {{estoqueVegetal_HostAddress}}/api/v1/usuarios/{{userId}}/senha
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+If-Match: "1"
+
+{"password":"outra-frase-longa-local"}
+
+### Alterar minha senha e invalidar os tokens anteriores
+PUT {{estoqueVegetal_HostAddress}}/api/v1/auth/senha
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{"currentPassword":"uma-frase-longa-local","password":"outra-frase-longa-local"}

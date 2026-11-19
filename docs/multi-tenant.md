@@ -111,3 +111,11 @@ dotnet format estoqueVegetal.slnx --verify-no-changes
 
 Integration tests use isolated PostgreSQL containers and require Docker. The
 frontend contracts remain unchanged; its Vitest suite also verifies compatibility.
+
+## Administração de usuários
+
+A migration `AddUserAdministration` preserva os registros e promove a conta ativa mais antiga de cada organização a administrador, com desempate pelo ID. Novas contas criadas pelo bootstrap são administradores. Contas existentes não são promovidas novamente a cada inicialização.
+
+O menu Usuários administra somente a organização autenticada. O administrador pode cadastrar, editar e-mail/perfil, ativar/desativar e redefinir senhas. Não pode desativar a própria conta nem remover o próprio perfil administrativo. A desativação preserva históricos e invalida tokens, mesmo após reativação. Trocar ou redefinir senha também invalida os tokens anteriores; todos podem trocar a própria senha informando a atual. Senhas novas têm de 12 a 128 caracteres.
+
+As respostas de usuários incluem `version`; alterações administrativas exigem `If-Match: "<version>"`. Sem versão, a API retorna 428; versão desatualizada retorna 412. A interface pede atualização em caso de conflito. `/api/v1/auth/me` mantém `id` e `email` e acrescenta `isAdmin`. Permissões são lidas do banco em cada requisição, independentemente do JWT antigo.

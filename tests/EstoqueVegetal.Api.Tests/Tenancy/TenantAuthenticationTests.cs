@@ -37,7 +37,8 @@ public sealed class TenantAuthenticationTests(PostgresFixture postgres)
         var me = await client.GetAsync("/api/v1/auth/me");
         Assert.Equal(HttpStatusCode.OK, me.StatusCode);
         var current = await me.Content.ReadFromJsonAsync<JsonElement>();
-        Assert.Equal(2, current.EnumerateObject().Count());
+        Assert.Equal(3, current.EnumerateObject().Count());
+        Assert.False(current.GetProperty("isAdmin").GetBoolean());
         Assert.Equal(user.Id, current.GetProperty("id").GetGuid());
         Assert.Equal(user.Email, current.GetProperty("email").GetString());
     }

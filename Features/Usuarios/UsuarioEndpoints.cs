@@ -24,7 +24,40 @@ public static class UsuarioEndpoints
         group.MapPut("/{id:guid}", Update).WithName("UpdateUsuario").Accepts<UpdateUsuario>("application/json")
             .Produces<UsuarioResponse>().ProducesValidationProblem().ProducesProblem(404).ProducesProblem(409)
             .ProducesProblem(412).ProducesProblem(428);
+        group.MapPut("/{id:guid}/senha", ResetPassword).WithName("ResetUsuarioPassword")
+            .Accepts<ResetUsuarioPassword>("application/json").Produces<UsuarioResponse>()
+            .ProducesValidationProblem().ProducesProblem(401).ProducesProblem(403).ProducesProblem(404)
+            .ProducesProblem(412).ProducesProblem(428).ProducesProblem(429)
+            .RequireRateLimiting("password");
+        endpoints.MapPut("/api/v1/auth/senha", ChangeOwnPassword).WithTags("Authentication")
+            .WithName("ChangeOwnPassword").RequireAuthorization().RequireRateLimiting("password")
+            .Accepts<ChangeOwnPasswordRequest>("application/json").Produces<PasswordChanged>()
+            .ProducesValidationProblem().ProducesProblem(400).ProducesProblem(401).ProducesProblem(412).ProducesProblem(429);
         return endpoints;
+    }
+
+    private static async Task<IResult> ResetPassword(Guid id, ResetUsuarioPassword request, HttpContext http, UsuarioService service, CancellationToken ct)
+    {
+        var errors = new Dictionary<string, string[]>();
+        ValidatePassword(request.Password, errors);
+        if (errors.Count > 0) return Results.ValidationProblem(errors);
+        var user = await service.GetAsync(id, ct);
+        if (user is null) return Results.Problem(statusCode: 404, detail: "Usuário não encontrado.");
+        if (CheckVersion(http, user) is { } failure) return failure;
+        return Respond(http, await service.ChangePasswordAsync(user, null, request.Password!, false, ct));
+    }
+
+    private static async Task<IResult> ChangeOwnPassword(ChangeOwnPasswordRequest request, HttpContext http, UsuarioService service, CancellationToken ct)
+    {
+        http.Response.Headers.CacheControl = "no-store";
+        var errors = new Dictionary<string, string[]>();
+        ValidatePassword(request.Password, errors);
+        if (errors.Count > 0) return Results.ValidationProblem(errors);
+        var id = Guid.Parse(http.User.FindFirstValue(JwtRegisteredClaimNames.Sub)!);
+        var user = await service.GetAsync(id, ct);
+        if (user is null) return Results.Unauthorized();
+        var result = await service.ChangePasswordAsync(user, request.CurrentPassword, request.Password!, true, ct);
+        return result.User is null ? Respond(http, result) : Results.Ok(new PasswordChanged("Senha alterada. Entre novamente."));
     }
 
     private static async Task<IResult> List(string? email, bool? isActive, int? page, int? pageSize, UsuarioService service, CancellationToken ct)
@@ -94,3 +127,7 @@ public static class UsuarioEndpoints
             errors["password"] = ["A senha deve ter entre 12 e 128 caracteres."];
     }
 }
+
+public sealed record ResetUsuarioPassword(string? Password);
+public sealed record ChangeOwnPasswordRequest(string? CurrentPassword, string? Password);
+public sealed record PasswordChanged(string Message);

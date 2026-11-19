@@ -52,6 +52,17 @@ public sealed class UsuarioService(AppDbContext db, IPasswordHasher<User> hasher
         return await SaveAsync(user, ct);
     }
 
+    public async Task<UsuarioOperation> ChangePasswordAsync(User user, string? currentPassword, string password, bool requireCurrent, CancellationToken ct)
+    {
+        if (requireCurrent && (string.IsNullOrEmpty(currentPassword) || currentPassword.Length > 128 ||
+            hasher.VerifyHashedPassword(user, user.PasswordHash, currentPassword) == PasswordVerificationResult.Failed))
+            return new(400, null, "A senha atual está incorreta.");
+        user.PasswordHash = hasher.HashPassword(user, password);
+        user.AuthVersion++;
+        user.Version++;
+        return await SaveAsync(user, ct);
+    }
+
     internal async Task<UsuarioOperation> SaveAsync(User user, CancellationToken ct)
     {
         try

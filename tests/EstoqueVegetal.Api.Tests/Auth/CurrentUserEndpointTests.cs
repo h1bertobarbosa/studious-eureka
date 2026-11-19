@@ -18,7 +18,7 @@ namespace EstoqueVegetal.Api.Tests.Auth;
 public sealed class CurrentUserEndpointTests(PostgresFixture postgres)
 {
     [Fact]
-    public async Task Token_from_login_returns_only_the_authenticated_id_and_email()
+    public async Task Token_from_login_returns_the_authenticated_id_email_and_admin_permission()
     {
         await using var factory = await CreateFactoryAsync();
         var user = await SeedUserAsync(factory);
@@ -34,7 +34,8 @@ public sealed class CurrentUserEndpointTests(PostgresFixture postgres)
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var json = await response.Content.ReadFromJsonAsync<JsonElement>();
-        Assert.Equal(2, json.EnumerateObject().Count());
+        Assert.Equal(3, json.EnumerateObject().Count());
+        Assert.False(json.GetProperty("isAdmin").GetBoolean());
         Assert.Equal(user.Id, json.GetProperty("id").GetGuid());
         Assert.Equal(user.Email, json.GetProperty("email").GetString());
     }

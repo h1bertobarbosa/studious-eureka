@@ -1,4 +1,6 @@
 using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Globalization;
 using EstoqueVegetal.Data;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
@@ -20,16 +22,21 @@ public static class TenantTokenValidator
         }
 
         var db = context.HttpContext.RequestServices.GetRequiredService<AppDbContext>();
-        var activeMembership = await db.Users.AsNoTracking().AnyAsync(
+        var user = await db.Users.AsNoTracking().SingleOrDefaultAsync(
             user => user.Id == userId && user.IsActive && user.TenantId == tenantId &&
                     db.Tenants.Any(tenant => tenant.Id == tenantId && tenant.IsActive),
             context.HttpContext.RequestAborted);
-        if (!activeMembership)
+        if (user is null ||
+            (context.Principal.FindFirstValue("auth_version") ?? "0") != user.AuthVersion.ToString(CultureInfo.InvariantCulture))
         {
             context.Fail("Invalid authentication context.");
             return;
         }
 
+        // Administrative access is derived from the live account, never trusted from JWT claims.
+        var identity = (ClaimsIdentity)context.Principal.Identity!;
+        foreach (var claim in identity.FindAll("can_manage_users").ToArray()) identity.RemoveClaim(claim);
+        if (user.IsAdmin) identity.AddClaim(new Claim("can_manage_users", "true"));
         db.TenantContext.Initialize(tenantId);
     }
 }

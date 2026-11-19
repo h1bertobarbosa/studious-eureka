@@ -16,6 +16,12 @@ public sealed class User : ITenantOwned
 
     public bool IsActive { get; set; } = true;
 
+    public bool IsAdmin { get; set; }
+
+    public int Version { get; set; }
+
+    public int AuthVersion { get; set; }
+
     public DateTimeOffset CreatedAt { get; set; }
 
     public static string NormalizeEmail(string email) =>

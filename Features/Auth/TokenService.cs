@@ -27,6 +27,7 @@ public sealed class TokenService(
             new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
             new Claim(TenantContext.ClaimType, user.TenantId.ToString()),
             new Claim(JwtRegisteredClaimNames.Email, user.Email),
+            new Claim("auth_version", user.AuthVersion.ToString(CultureInfo.InvariantCulture)),
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
             new Claim(
                 JwtRegisteredClaimNames.Iat,

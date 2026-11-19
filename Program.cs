@@ -5,6 +5,7 @@ using EstoqueVegetal.Features.Tenancy;
 using EstoqueVegetal.Features.Auth;
 using EstoqueVegetal.Features.Estoque;
 using EstoqueVegetal.Features.Sessoes;
+using EstoqueVegetal.Features.Usuarios;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -29,6 +30,7 @@ builder.Services.AddScoped<DbInitializer>();
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<UsuarioService>();
 builder.Services.AddScoped<EstoqueLiquidoService>();
 builder.Services.AddScoped<SessaoService>();
 builder.Services.AddSingleton(TimeProvider.System);
@@ -50,7 +52,8 @@ builder.Services
         options.Events = new JwtBearerEvents { OnTokenValidated = TenantTokenValidator.ValidateAsync };
         options.TokenValidationParameters = configuredJwt.CreateValidationParameters();
     });
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorization(options =>
+    options.AddPolicy("ManageUsers", policy => policy.RequireAuthenticatedUser().RequireClaim("can_manage_users", "true")));
 
 builder.Services.AddRateLimiter(options =>
 {
@@ -106,6 +109,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapAuthEndpoints();
+app.MapUsuarioEndpoints();
 app.MapEstoqueLiquidoEndpoints();
 app.MapSessaoEndpoints();
 

@@ -1,4 +1,6 @@
 using System.Net.Mail;
+using EstoqueVegetal.Data;
+using Microsoft.EntityFrameworkCore;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 
@@ -47,14 +49,13 @@ public static class AuthEndpoints
         return endpoints;
     }
 
-    private static IResult GetCurrentUser(ClaimsPrincipal principal)
+    private static async Task<IResult> GetCurrentUser(ClaimsPrincipal principal, AppDbContext db, CancellationToken cancellationToken)
     {
         var subject = principal.FindFirstValue(JwtRegisteredClaimNames.Sub);
-        var email = principal.FindFirstValue(JwtRegisteredClaimNames.Email);
-
-        return Guid.TryParse(subject, out var id) && !string.IsNullOrWhiteSpace(email)
-            ? Results.Ok(new CurrentUserResponse(id, email))
-            : Results.Unauthorized();
+        if (!Guid.TryParse(subject, out var id)) return Results.Unauthorized();
+        var user = await db.Users.AsNoTracking().SingleOrDefaultAsync(
+            user => user.Id == id && user.TenantId == db.CurrentTenantId, cancellationToken);
+        return user is null ? Results.Unauthorized() : Results.Ok(new CurrentUserResponse(user.Id, user.Email, user.IsAdmin));
     }
 
     private static async Task<IResult> LoginAsync(
@@ -102,4 +103,4 @@ public static class AuthEndpoints
 
 public sealed record LoginRequest(string Email, string Password);
 
-public sealed record CurrentUserResponse(Guid Id, string Email);
+public sealed record CurrentUserResponse(Guid Id, string Email, bool IsAdmin = false);

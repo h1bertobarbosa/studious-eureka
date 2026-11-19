@@ -65,6 +65,7 @@ public sealed class DbInitializer(
             NormalizedEmail = normalizedEmail,
             PasswordHash = string.Empty,
             CreatedAt = DateTimeOffset.UtcNow,
+            IsAdmin = true,
         };
         user.PasswordHash = passwordHasher.HashPassword(user, password);
         dbContext.Users.Add(user);

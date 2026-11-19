@@ -59,6 +59,9 @@ public sealed class AppDbContext(
             .HasColumnName("password_hash")
             .HasMaxLength(1024);
         user.Property(item => item.IsActive).HasColumnName("is_active");
+        user.Property(item => item.IsAdmin).HasColumnName("is_admin");
+        user.Property(item => item.Version).HasColumnName("version").IsConcurrencyToken();
+        user.Property(item => item.AuthVersion).HasColumnName("auth_version");
         user.Property(item => item.CreatedAt).HasColumnName("created_at");
         user.HasIndex(item => item.NormalizedEmail)
             .IsUnique()

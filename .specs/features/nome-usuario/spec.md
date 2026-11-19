@@ -27,7 +27,7 @@ Busca por nome, alteração de login, mudanças de permissões e preenchimento i
 ## Requirement Traceability
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| NAME-01 | P1 | Execute | Pending |
-| NAME-02 | P1 | Execute | Pending |
-| NAME-03 | P1 | Execute | Pending |
-| NAME-04 | P1 | Execute | Pending |
+| NAME-01 | P1 | Execute | Verified |
+| NAME-02 | P1 | Execute | Verified |
+| NAME-03 | P1 | Execute | Verified |
+| NAME-04 | P1 | Execute | Verified |

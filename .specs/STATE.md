@@ -40,12 +40,12 @@
 
 ## Handoff
 
-- **Feature**: gestão de usuários / estoqueVegetal/.specs/features/gestao-usuarios
-- **Phase / Task**: Complete; Verifier PASS após uma correção de cobertura
-- **Completed**: menu administrativo, cadastro, busca/listagem paginada, edição de e-mail/perfil, ativação/desativação, redefinição e troca da própria senha; tenant e permissões por banco, versões e revogação de sessões. 241 testes API + 181 frontend; builds, type-check, lint e formatação aprovados; 14/14 ACs, 10/10 mutantes mortos.
+- **Feature**: nome do usuário / estoqueVegetal/.specs/features/nome-usuario
+- **Phase / Task**: Complete; Verifier PASS
+- **Completed**: nome no cadastro, edição, listagem e identidade logada; formulário exige 1..200 caracteres após trim; API mantém compatibilidade com omissão/null e preserva nomes em alterações legadas. Contas anteriores permanecem sem nome até edição. 247 testes API completos do autor; 187 frontend; verificador independente com 6 HTTP de nome, builds, lint, format, 4/4 ACs e sensor 3/3.
 - **In-progress**: none
-- **Next step**: recarregar o frontend para buscar o perfil administrativo; UAT visual manual opcional conforme regra do frontend
+- **Next step**: recarregar a página e editar o cadastro para preencher o nome; UAT visual manual opcional conforme regras do frontend
 - **Blockers**: none
-- **Runtime**: API Docker local reconstruída, migration aplicada, conta informada pelo usuário confirmada ativa/administradora; banco preservado e backup privado em /tmp
+- **Runtime**: API Docker local atualizada e AddUserName aplicada; banco/contas/permissões preservados, backup privado em /tmp
 - **Branch**: master
 - **Uncommitted files**: none após commit de fechamento

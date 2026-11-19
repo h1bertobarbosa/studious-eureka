@@ -16,3 +16,8 @@ Seguir tlc-spec-driven. Design inline: coluna users.name nullable até 200 carac
 | NAME-04 | ../estoque-veg-app/src/layouts/__tests__/AppShell.spec.ts:27 `expect(wrapper.get('[data-testid="user-name"]').text()).toBe('Ana Silva')` | Conforme AC; manter |
 
 Asserções verificam nome persistido/retornado, valores limite, preservação nas operações legadas, validação e DOM. Testes seguem os AGENTS de cada projeto. Verificador independente pendente.
+
+## Fechamento
+Verificação independente: PASS, 4/4 critérios, sensor 3/3 mutantes mortos (persistência do nome no cadastro, validação no formulário e preservação em PUT legado). Gates independentes: 187 testes frontend, 6 casos HTTP de nome, builds, formatação e lint. Suíte API completa do autor: 247 testes aprovados. validation.md reúne as evidências.
+
+API Docker local reconstruída/recriada após backup privado em /tmp/estoque-before-user-name-1F3v0g.dump. AddUserName aplicada; coluna nullable varchar200 confirmada. Conta atual continua ativa/administradora; nenhum nome foi inventado. O usuário foi orientado a recarregar e editar seu cadastro. Fontes preservadas pelo sensor; único artefato gerado removido pelo lint independente: .eslintcache, sem impacto no código.

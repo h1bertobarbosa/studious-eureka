@@ -3,6 +3,7 @@ using System.Threading.RateLimiting;
 using EstoqueVegetal.Data;
 using EstoqueVegetal.Features.Tenancy;
 using EstoqueVegetal.Features.Auth;
+using EstoqueVegetal.Features.Contas;
 using EstoqueVegetal.Features.Estoque;
 using EstoqueVegetal.Features.Sessoes;
 using EstoqueVegetal.Features.Usuarios;
@@ -31,6 +32,7 @@ builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<UsuarioService>();
+builder.Services.AddScoped<ContaService>();
 builder.Services.AddScoped<EstoqueLiquidoService>();
 builder.Services.AddScoped<SessaoService>();
 builder.Services.AddSingleton(TimeProvider.System);
@@ -88,6 +90,16 @@ builder.Services.AddRateLimiter(options =>
                 QueueLimit = 0,
                 Window = TimeSpan.FromMinutes(1),
             }));
+    options.AddPolicy(ContaEndpoints.SignupRateLimitPolicy, httpContext =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            _ => new FixedWindowRateLimiterOptions
+            {
+                AutoReplenishment = true,
+                PermitLimit = 5,
+                QueueLimit = 0,
+                Window = TimeSpan.FromMinutes(1),
+            }));
     options.AddPolicy(AuthEndpoints.LoginRateLimitPolicy, httpContext =>
         RateLimitPartition.GetFixedWindowLimiter(
             httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
@@ -120,6 +132,7 @@ app.UseAuthorization();
 
 app.MapAuthEndpoints();
 app.MapUsuarioEndpoints();
+app.MapContaEndpoints();
 app.MapEstoqueLiquidoEndpoints();
 app.MapSessaoEndpoints();
 

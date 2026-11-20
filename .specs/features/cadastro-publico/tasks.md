@@ -9,7 +9,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: none (padrões existentes: `AuthService`/`UsuarioService`/`DbInitializer`)
-**Status**: In Progress
+**Status**: Done
 
 ---
 
@@ -109,6 +109,8 @@ T1 → T2
 **Gate**: build
 
 **Commit**: `feat(contas): add public account signup endpoint`
+
+**Status**: ✅ Complete (23 testes de endpoint/service; 270/270 na suíte; build+format verdes; `ApiFactory` ganhou settings opcionais para testar a flag)
 
 ---
 

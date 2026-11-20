@@ -84,6 +84,20 @@ GET {{estoqueVegetal_HostAddress}}/api/v1/sessoes/{{sessao_id}}
 Accept: application/json
 Authorization: Bearer {{auth_token}}
 
+### Cadastro público de conta (tenant + admin, sem autenticação)
+POST {{estoqueVegetal_HostAddress}}/api/v1/contas
+Content-Type: application/json
+Accept: application/json
+
+{
+  "organizationName": "Núcleo Verde",
+  "name": "Maria Silva",
+  "email": "maria@example.com",
+  "password": "uma-frase-longa-local"
+}
+
+> {% client.global.set("conta_tenant_id", response.body.tenantId); %}
+
 ### OpenAPI (Development only)
 GET {{estoqueVegetal_HostAddress}}/openapi/v1.json
 Accept: application/json

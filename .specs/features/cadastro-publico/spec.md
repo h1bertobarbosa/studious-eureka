@@ -101,17 +101,17 @@ OpenAPI e `.http` em sincronia com o contrato.
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| CAD-01 | P1: Provisionamento | Implement | Pending |
+| CAD-01 | P1: Provisionamento | Implement | Verified |
 | CAD-02 | P1: Provisionamento | Implement | Verified |
-| CAD-03 | P1: Provisionamento | Implement | Pending |
-| CAD-04 | P1: Provisionamento | Implement | Pending |
-| CAD-05 | P1: Provisionamento | Implement | Implementing |
-| CAD-06 | P1: Provisionamento | Implement | Pending |
-| CAD-07 | P1: Provisionamento | Implement | Pending |
-| CAD-08 | P1: Provisionamento | Implement | Pending |
-| CAD-09 | P1: Provisionamento | Implement | Pending |
-| CAD-10 | P2: Documentação | Implement | Pending |
-| CAD-11 | P2: Documentação | Implement | Pending |
+| CAD-03 | P1: Provisionamento | Implement | Verified |
+| CAD-04 | P1: Provisionamento | Implement | Verified |
+| CAD-05 | P1: Provisionamento | Implement | Verified |
+| CAD-06 | P1: Provisionamento | Implement | Verified |
+| CAD-07 | P1: Provisionamento | Implement | Verified |
+| CAD-08 | P1: Provisionamento | Implement | Verified |
+| CAD-09 | P1: Provisionamento | Implement | Verified |
+| CAD-10 | P2: Documentação | Implement | Verified |
+| CAD-11 | P2: Documentação | Implement | Verified |
 
 **Coverage:** 11 total, 11 mapped to tasks, 0 unmapped
 

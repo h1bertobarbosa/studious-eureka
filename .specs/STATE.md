@@ -40,12 +40,12 @@
 
 ## Handoff
 
-- **Feature**: nome do usuário / estoqueVegetal/.specs/features/nome-usuario
-- **Phase / Task**: Complete; Verifier PASS
-- **Completed**: nome no cadastro, edição, listagem e identidade logada; formulário exige 1..200 caracteres após trim; API mantém compatibilidade com omissão/null e preserva nomes em alterações legadas. Contas anteriores permanecem sem nome até edição. 247 testes API completos do autor; 187 frontend; verificador independente com 6 HTTP de nome, builds, lint, format, 4/4 ACs e sensor 3/3.
+- **Feature**: cadastro público / estoqueVegetal/.specs/features/cadastro-publico e estoque-veg-app/.specs/features/cadastro-publico
+- **Phase / Task**: Complete; Verifier PASS (rodada 2, 2026-11-20)
+- **Completed**: POST /api/v1/contas provisiona tenant ativo + admin numa transação (Location /api/v1/usuarios/{id}); flag SIGNUP_ENABLED (ausente=true, false/inválido=403 antes da validação); validação por campo 400; 409 sem tenant órfão; rate limit 5/min/IP com Retry-After; 413 >16KiB; OpenAPI CreateConta + .http + .env.example. Frontend: /cadastro (publicOnly), SignUpView, createAccount, handoff pós-cadastro para /login com e-mail pré-preenchido e mensagem. 271 testes API (+24); 212 frontend (+25); sensor 7/7 morto na rodada 2; lições L-008/L-009 gravadas.
 - **In-progress**: none
-- **Next step**: recarregar a página e editar o cadastro para preencher o nome; UAT visual manual opcional conforme regras do frontend
+- **Next step**: UAT de navegador já executado nesta sessão (fluxo completo verde); remova contas de teste locais se desejar (probe@example.com, browser@teste.com)
 - **Blockers**: none
-- **Runtime**: API Docker local atualizada e AddUserName aplicada; banco/contas/permissões preservados, backup privado em /tmp
+- **Runtime**: API local em execução já serve o novo endpoint (verificado via POST 201); banco preservado
 - **Branch**: master
-- **Uncommitted files**: none após commit de fechamento
+- **Uncommitted files**: relatórios/traceability de fechamento (commit docs a seguir)

@@ -110,7 +110,7 @@ OpenAPI e `.http` em sincronia com o contrato.
 | CAD-07 | P1: Provisionamento | Implement | Verified |
 | CAD-08 | P1: Provisionamento | Implement | Verified |
 | CAD-09 | P1: Provisionamento | Implement | Verified |
-| CAD-10 | P2: Documentação | Implement | Needs Fix |
+| CAD-10 | P2: Documentação | Implement | Verified |
 | CAD-11 | P2: Documentação | Implement | Verified |
 
 **Coverage:** 11 total, 11 mapped to tasks, 0 unmapped

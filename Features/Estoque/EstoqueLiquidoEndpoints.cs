@@ -42,6 +42,13 @@ public static class EstoqueLiquidoEndpoints
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .RequireAuthorization();
 
+        group.MapGet("/resumo", GetResumoAsync)
+            .WithName("GetEstoqueResumo")
+            .WithDescription("Returns the tenant's current stock aggregate in liters, split between preparations and session balances.")
+            .Produces<EstoqueResumo>()
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .RequireAuthorization();
+
         group.MapGet("/{id}", GetByIdAsync)
             .WithName("GetEstoqueLiquido")
             .Produces<EstoqueLiquidoResponse>()
@@ -52,6 +59,11 @@ public static class EstoqueLiquidoEndpoints
 
         return endpoints;
     }
+
+    private static async Task<IResult> GetResumoAsync(
+        EstoqueLiquidoService service,
+        CancellationToken cancellationToken) =>
+        Results.Ok(await service.ResumoAsync(cancellationToken));
 
     private static async Task<IResult> CreateAsync(
         HttpRequest http,

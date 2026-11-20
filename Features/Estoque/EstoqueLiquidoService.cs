@@ -44,6 +44,35 @@ public sealed class EstoqueLiquidoService(AppDbContext dbContext, TimeProvider t
             .AsNoTracking()
             .SingleOrDefaultAsync(item => item.Id == id, cancellationToken);
 
+    public async Task<EstoqueResumo> ResumoAsync(CancellationToken cancellationToken = default)
+    {
+        var aggregate = await dbContext.EstoquesLiquidos
+            .AsNoTracking()
+            .GroupBy(_ => 1)
+            .Select(group => new
+            {
+                TotalMl = group.Sum(item => item.VolumeMl),
+                TotalRegistros = group.Count(),
+                SaldoMl = group.Sum(item => dbContext.Sessoes.Any(
+                    sessao => sessao.EstoqueSaldoId == item.Id)
+                    ? item.VolumeMl
+                    : 0),
+                SaldoRegistros = group.Count(item => dbContext.Sessoes.Any(
+                    sessao => sessao.EstoqueSaldoId == item.Id)),
+            })
+            .SingleOrDefaultAsync(cancellationToken);
+
+        return new EstoqueResumo(
+            Litros(aggregate?.TotalMl ?? 0),
+            Litros((aggregate?.TotalMl ?? 0) - (aggregate?.SaldoMl ?? 0)),
+            Litros(aggregate?.SaldoMl ?? 0),
+            aggregate?.TotalRegistros ?? 0,
+            (aggregate?.TotalRegistros ?? 0) - (aggregate?.SaldoRegistros ?? 0),
+            aggregate?.SaldoRegistros ?? 0);
+    }
+
+    private static decimal Litros(int volumeMl) => volumeMl / 1000m;
+
     public async Task<PagedResult<EstoqueLiquido>> ListAsync(
         string? mestrePreparo,
         string? localPreparo,
@@ -107,3 +136,11 @@ public sealed record PagedResult<T>(
     int PageSize,
     int TotalCount,
     int TotalPages);
+
+public sealed record EstoqueResumo(
+    decimal TotalLitros,
+    decimal PreparacoesLitros,
+    decimal SaldoLitros,
+    int TotalRegistros,
+    int PreparacoesRegistros,
+    int SaldoRegistros);

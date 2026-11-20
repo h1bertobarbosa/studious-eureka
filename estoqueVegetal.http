@@ -98,6 +98,11 @@ Accept: application/json
 
 > {% client.global.set("conta_tenant_id", response.body.tenantId); %}
 
+### Resumo de estoque do painel (volumes atuais em litros)
+GET {{estoqueVegetal_HostAddress}}/api/v1/estoques-liquidos/resumo
+Accept: application/json
+Authorization: Bearer {{auth_token}}
+
 ### OpenAPI (Development only)
 GET {{estoqueVegetal_HostAddress}}/openapi/v1.json
 Accept: application/json

@@ -15,7 +15,7 @@ namespace EstoqueVegetal.Api.Tests.Usuarios;
 [Trait("Category", "Integration")]
 public sealed class UserManagementTests(PostgresFixture postgres)
 {
-    private const string Password = "Correct-password-123!";
+    private const string Password = "Correct-pass-123!";
 
     [Fact]
     public async Task Admin_can_create_list_read_and_edit_without_exposing_secrets()
@@ -64,7 +64,7 @@ public sealed class UserManagementTests(PostgresFixture postgres)
     {
         await using var factory = await Setup();
         using var client = await Client(factory, true);
-        foreach (var password in new[] { "short", new string('x', 11), new string('x', 129) })
+        foreach (var password in new[] { "short", new string('x', 5), new string('x', 21) })
             Assert.Equal(HttpStatusCode.BadRequest, (await client.PostAsJsonAsync("/api/v1/usuarios", new { email = "new@example.com", password })).StatusCode);
         foreach (var email in new[] { "invalid", new string('x', 321) + "@a.com" })
             Assert.Equal(HttpStatusCode.BadRequest, (await client.PostAsJsonAsync("/api/v1/usuarios", new { email, password = Password })).StatusCode);
@@ -195,8 +195,8 @@ public sealed class UserManagementTests(PostgresFixture postgres)
     }
 
     [Theory]
-    [InlineData(12)]
-    [InlineData(128)]
+    [InlineData(6)]
+    [InlineData(20)]
     public async Task Create_accepts_exact_password_boundaries_and_administrator_profile(int length)
     {
         await using var factory = await Setup();

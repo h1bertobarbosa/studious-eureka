@@ -93,7 +93,7 @@ Accept: application/json
   "organizationName": "Núcleo Verde",
   "name": "Maria Silva",
   "email": "maria@example.com",
-  "password": "uma-frase-longa-local"
+  "password": "frase-local-123"
 }
 
 > {% client.global.set("conta_tenant_id", response.body.tenantId); %}

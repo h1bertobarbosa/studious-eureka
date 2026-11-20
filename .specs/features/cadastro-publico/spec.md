@@ -61,7 +61,7 @@ cadastro funcional.
 1. WHEN a requisição apresenta nome de organização, nome, e-mail e senha válidos THEN the API SHALL retornar `201 Created` com corpo contendo `tenantId` e `userId` persistidos e cabeçalho `Location` igual a `/api/v1/usuarios/{userId}`. (CAD-01)
 2. WHEN o cadastro é bem-sucedido THEN the sistema SHALL persistir, em uma única transação, um tenant ativo com nome trimado de 1 a 200 caracteres e um usuário ativo com `IsAdmin = true`, e-mail normalizado, `NormalizedEmail` único e senha armazenada como hash, ambos vinculados ao mesmo tenant. (CAD-02)
 3. WHEN credenciais recém-cadastradas são usadas em `POST /api/v1/auth/login` THEN the API SHALL retornar `200` com JWT contendo `tenant_id` igual ao `tenantId` criado. (CAD-03)
-4. IF qualquer campo está ausente, vazio, excede os limites (organização/nome > 200, e-mail > 320, senha fora de 12–128) ou tem formato inválido THEN the API SHALL retornar `400` com `application/problem+json` e erros por campo (`organizationName`, `name`, `email`, `password`) sem persistir tenant nem usuário. (CAD-04)
+4. IF qualquer campo está ausente, vazio, excede os limites (organização/nome > 200, e-mail > 320, senha fora de 6–20) ou tem formato inválido THEN the API SHALL retornar `400` com `application/problem+json` e erros por campo (`organizationName`, `name`, `email`, `password`) sem persistir tenant nem usuário. (CAD-04)
 5. IF o e-mail normalizado já pertence a outro usuário THEN the API SHALL retornar `409` com detail "Não foi possível utilizar este e-mail." e o sistema SHALL não persistir tenant órfão. (CAD-05)
 6. IF `SIGNUP_ENABLED` resolve para `false` THEN the API SHALL retornar `403` com problem+json para qualquer requisição a `POST /api/v1/contas`, antes de validar ou persistir o corpo. (CAD-06)
 7. WHEN o mesmo IP excede 5 requisições de cadastro em 1 minuto THEN the API SHALL retornar `429` com cabeçalho `Retry-After` em segundos. (CAD-07)
@@ -94,7 +94,7 @@ OpenAPI e `.http` em sincronia com o contrato.
 - IF dois cadastros concorrentes usam o mesmo e-mail THEN the API SHALL aceitar exatamente um e retornar `409` ao perdedor, sem tenants órfãos (índice único de `normalized_email` decide). (CAD-05)
 - IF o e-mail contém espaços nas bordas THEN the API SHALL validar e normalizar após trim, igual ao endpoint de usuários. (CAD-04)
 - IF `SIGNUP_ENABLED` contém valor não booleano THEN the API SHALL tratar como `false`. (CAD-06)
-- IF a senha contém 12 a 128 caracteres com qualquer conteúdo unicode THEN the API SHALL aceitar sem regras extras de composição, igual ao endpoint de usuários. (CAD-04)
+- IF a senha contém 6 a 20 caracteres com qualquer conteúdo unicode THEN the API SHALL aceitar sem regras extras de composição, igual ao endpoint de usuários. (CAD-04)
 - WHEN o cadastro é criado THEN o tenant SHALL iniciar ativo e o usuário SHALL iniciar ativo, sem necessidade de ativação posterior. (CAD-02)
 
 ## Requirement Traceability

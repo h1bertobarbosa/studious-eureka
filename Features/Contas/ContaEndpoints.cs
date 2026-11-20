@@ -88,8 +88,8 @@ public static class ContaEndpoints
             address.Address != request.Email.Trim())
             errors[nameof(request.Email)] = ["Informe um e-mail válido com até 320 caracteres."];
 
-        if (string.IsNullOrWhiteSpace(request.Password) || request.Password.Length is < 12 or > 128)
-            errors[nameof(request.Password)] = ["A senha deve ter entre 12 e 128 caracteres."];
+        if (string.IsNullOrWhiteSpace(request.Password) || request.Password.Length is < 6 or > 20)
+            errors[nameof(request.Password)] = ["A senha deve ter entre 6 e 20 caracteres."];
 
         return errors;
     }

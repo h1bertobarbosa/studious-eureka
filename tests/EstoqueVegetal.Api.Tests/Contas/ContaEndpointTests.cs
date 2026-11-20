@@ -110,8 +110,8 @@ public sealed class ContaEndpointTests(PostgresFixture postgres)
         "long-name" => (new CreateConta("Núcleo Verde", new string('n', 201), "maria@example.com", Senha), "Name"),
         "invalid-email" => (new CreateConta("Núcleo Verde", "Maria Silva", "maria-at-example", Senha), "Email"),
         "long-email" => (new CreateConta("Núcleo Verde", "Maria Silva", new string('e', 321) + "@example.com", Senha), "Email"),
-        "short-password" => (new CreateConta("Núcleo Verde", "Maria Silva", "maria@example.com", "short"), "Password"),
-        _ => (new CreateConta("Núcleo Verde", "Maria Silva", "maria@example.com", new string('s', 129)), "Password"),
+        "short-password" => (new CreateConta("Núcleo Verde", "Maria Silva", "maria@example.com", "curta"), "Password"),
+        _ => (new CreateConta("Núcleo Verde", "Maria Silva", "maria@example.com", new string('s', 21)), "Password"),
     };
 
     [Fact]

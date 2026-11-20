@@ -131,8 +131,8 @@ public static class UsuarioEndpoints
 
     internal static void ValidatePassword(string? password, Dictionary<string, string[]> errors)
     {
-        if (string.IsNullOrWhiteSpace(password) || password.Length is < 12 or > 128)
-            errors["password"] = ["A senha deve ter entre 12 e 128 caracteres."];
+        if (string.IsNullOrWhiteSpace(password) || password.Length is < 6 or > 20)
+            errors["password"] = ["A senha deve ter entre 6 e 20 caracteres."];
     }
 }
 

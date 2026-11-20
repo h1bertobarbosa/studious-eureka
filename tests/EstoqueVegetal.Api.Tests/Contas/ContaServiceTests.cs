@@ -62,7 +62,7 @@ public sealed class ContaServiceTests(PostgresFixture postgres)
     {
         await using var dbContext = await CreateCleanContextAsync();
         var service = CreateService(dbContext);
-        const string senhaUnicode = "frase secreta com acentuação";
+        const string senhaUnicode = "frase com acentuação";
 
         var result = await service.CreateAsync(
             new CreateConta("Núcleo Verde", "Maria Silva", "maria@example.com", senhaUnicode));

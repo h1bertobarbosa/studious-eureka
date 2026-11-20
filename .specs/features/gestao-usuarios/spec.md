@@ -19,7 +19,7 @@ Entregar menu, listagem paginada, cadastro, edição, ativação/desativação, 
 | Permissões | Apenas administradores mantêm contas; todos trocam a própria senha com a atual | Decisão explícita do usuário | yes |
 | Primeiro administrador | Migration promove a conta ativa mais antiga de cada organização; novas contas bootstrap são administradores | Dar acesso às instalações existentes sem promover todos | no |
 | Dados editáveis | E-mail, perfil administrador e estado ativo | Campos necessários ao controle de acesso | no |
-| Senha | Entre 12 e 128 caracteres, sem trim; confirmação na interface | Limite claro e suporte a frases longas | no |
+| Senha | Entre 6 e 20 caracteres, sem trim; confirmação na interface | Limite claramente definido; decisão do responsável em 20/11/2026 (era 12–128) | y |
 | Proteção do próprio acesso | Administrador não se desativa nem remove seu próprio perfil | Sempre preserva ao menos um administrador ativo mesmo com operações concorrentes | no |
 | Sessões | Troca/redefinição de senha e alteração de estado invalidam tokens anteriores | Mudança de acesso tem efeito imediato | no |
 | Concorrência | Versão em ETag/If-Match nas alterações administrativas; 428 ausente, 412 desatualizada | Evitar sobrescritas silenciosas | no |
@@ -32,7 +32,7 @@ Entregar menu, listagem paginada, cadastro, edição, ativação/desativação, 
 **User Story**: Como administrador, mantenho usuários da minha organização.
 **Acceptance Criteria**:
 1. WHEN um administrador abre Usuários THEN the system SHALL listar apenas contas de sua organização com e-mail, perfil, estado e paginação de 20 itens, busca por e-mail e filtro de estado (USR-01).
-2. WHEN um administrador cadastra e-mail válido e senha de 12 a 128 caracteres THEN the system SHALL criar conta no tenant autenticado com 201 e Location, sem expor hash ou senha (USR-02).
+2. WHEN um administrador cadastra e-mail válido e senha de 6 a 20 caracteres THEN the system SHALL criar conta no tenant autenticado com 201 e Location, sem expor hash ou senha (USR-02).
 3. WHEN um administrador edita e-mail, perfil ou estado com If-Match atual THEN the system SHALL persistir a alteração com 200 e nova versão; ativar/desativar SHALL preservar a conta e os históricos (USR-03).
 4. IF e-mail é inválido/maior que 320, senha sai dos limites ou paginação sai de page>=1/pageSize 1..100 THEN the system SHALL responder 400; e-mail duplicado globalmente SHALL responder 409 sem identificar a outra conta (USR-04).
 5. IF uma requisição administrativa não tem autenticação válida THEN the system SHALL responder 401; usuário comum SHALL receber 403 e não visualizar o menu administrativo (USR-05).

@@ -13,7 +13,7 @@ namespace EstoqueVegetal.Api.Tests.Usuarios;
 [Trait("Category", "Integration")]
 public sealed class PasswordEndpointTests(PostgresFixture postgres)
 {
-    private const string Old = "Correct-password-123!";
+    private const string Old = "Correct-pass-123!";
     private const string New = "New-password-456!";
 
     [Fact]
@@ -74,8 +74,8 @@ public sealed class PasswordEndpointTests(PostgresFixture postgres)
     }
 
     [Theory]
-    [InlineData(12)]
-    [InlineData(128)]
+    [InlineData(6)]
+    [InlineData(20)]
     public async Task Own_change_and_reset_accept_inclusive_boundaries_and_preserve_spaces(int length)
     {
         await using var factory = await Setup();

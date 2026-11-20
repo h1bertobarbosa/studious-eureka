@@ -58,6 +58,24 @@ public sealed class ContaServiceTests(PostgresFixture postgres)
     }
 
     [Fact]
+    public async Task Create_accepts_composition_free_unicode_password()
+    {
+        await using var dbContext = await CreateCleanContextAsync();
+        var service = CreateService(dbContext);
+        const string senhaUnicode = "frase secreta com acentuação";
+
+        var result = await service.CreateAsync(
+            new CreateConta("Núcleo Verde", "Maria Silva", "maria@example.com", senhaUnicode));
+
+        Assert.Equal(201, result.Status);
+        var user = await dbContext.Users.AsNoTracking()
+            .SingleAsync(item => item.Id == result.Conta!.UserId);
+        Assert.Equal(
+            PasswordVerificationResult.Success,
+            new PasswordHasher<User>().VerifyHashedPassword(user, user.PasswordHash, senhaUnicode));
+    }
+
+    [Fact]
     public async Task Create_returns_conflict_for_duplicate_email_and_keeps_no_orphan_tenant()
     {
         await using var seedContext = await CreateCleanContextAsync();

@@ -32,6 +32,18 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: M10 (auth/frontend)
 - last seen: 2026-11-19T00:37:40Z
 
+### L-008 - OpenAPI contract tests must assert the documented response statuses per endpoint, not only the operationId.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `api-tests` · harmful: 0
+- features: cadastro-publico
+- evidence: CAD-10 / tests/EstoqueVegetal.Api.Tests/Contas/ContaEndpointTests.cs:216 (api-tests)
+- last seen: 2026-11-20T19:32:45Z
+
+### L-009 - When the contract promises no password composition rules, include a composition-free unicode password case in the suite.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `api-tests` · harmful: 0
+- features: cadastro-publico
+- evidence: CAD-04 edge / tests/EstoqueVegetal.Api.Tests/Contas/ContaServiceTests.cs:16 (api-tests)
+- last seen: 2026-11-20T19:32:45Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

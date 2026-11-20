@@ -49,6 +49,30 @@ T1 → T2
 
 ## Task Breakdown
 
+### F3: Asserir respostas documentadas no OpenAPI (CAD-10)
+
+**What**: Teste OpenAPI passa a assertir o conjunto de status documentados (201/400/403/409/413/429) além do operationId.
+**Where**: `tests/EstoqueVegetal.Api.Tests/Contas/ContaEndpointTests.cs`
+**Depends on**: None (Verifier gap 2)
+**Requirement**: CAD-10
+
+**Tests**: integration
+**Gate**: quick
+
+**Status**: ✅ Complete
+
+### F4: Aceitar senha unicode sem composição (CAD-04 edge)
+
+**What**: Teste de serviço com senha `"frase secreta com acentuação"` → 201 + hash verificável.
+**Where**: `tests/EstoqueVegetal.Api.Tests/Contas/ContaServiceTests.cs`
+**Depends on**: None (Verifier gap 4)
+**Requirement**: CAD-04
+
+**Tests**: integration
+**Gate**: quick
+
+**Status**: ✅ Complete
+
 ### T1: Service de provisionamento de conta
 
 **What**: Criar `ContaService` que provisiona tenant ativo e usuário administrador ativo numa única transação (padrão `DbInitializer`: `TenantContext.Initialize` + `PasswordHasher`), retornando resultado tipado com `TenantId`/`UserId` ou conflito de e-mail.

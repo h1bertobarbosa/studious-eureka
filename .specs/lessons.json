@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 8,
+  "next_id": 10,
   "lessons": [
     {
       "id": "L-005",
@@ -58,6 +58,42 @@
       ],
       "created": "2026-11-19T00:37:40Z",
       "last_seen": "2026-11-19T00:37:40Z"
+    },
+    {
+      "id": "L-008",
+      "key": "ac_gap::openapi contract tests must assert the documented response statuses per endpoint not only the operationid",
+      "text": "OpenAPI contract tests must assert the documented response statuses per endpoint, not only the operationId.",
+      "signal": "ac_gap",
+      "scope": "api-tests",
+      "status": "candidate",
+      "features": [
+        "cadastro-publico"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "CAD-10 / tests/EstoqueVegetal.Api.Tests/Contas/ContaEndpointTests.cs:216 (api-tests)"
+      ],
+      "created": "2026-11-20T19:32:45Z",
+      "last_seen": "2026-11-20T19:32:45Z"
+    },
+    {
+      "id": "L-009",
+      "key": "ac_gap::when the contract promises no password composition rules include a composition free unicode password case in the suite",
+      "text": "When the contract promises no password composition rules, include a composition-free unicode password case in the suite.",
+      "signal": "ac_gap",
+      "scope": "api-tests",
+      "status": "candidate",
+      "features": [
+        "cadastro-publico"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "CAD-04 edge / tests/EstoqueVegetal.Api.Tests/Contas/ContaServiceTests.cs:16 (api-tests)"
+      ],
+      "created": "2026-11-20T19:32:45Z",
+      "last_seen": "2026-11-20T19:32:45Z"
     }
   ]
 }

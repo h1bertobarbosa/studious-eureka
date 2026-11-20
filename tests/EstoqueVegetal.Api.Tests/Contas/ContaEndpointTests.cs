@@ -215,6 +215,9 @@ public sealed class ContaEndpointTests(PostgresFixture postgres)
         var document = await response.Content.ReadFromJsonAsync<JsonElement>();
         var post = document.GetProperty("paths").GetProperty("/api/v1/contas").GetProperty("post");
         Assert.Equal("CreateConta", post.GetProperty("operationId").GetString());
+        Assert.Equal(
+            new[] { "201", "400", "403", "409", "413", "429" },
+            post.GetProperty("responses").EnumerateObject().Select(item => item.Name).Order().ToArray());
     }
 
     private async Task<ApiFactory> CreateFactoryAsync(string? signupEnabled = null)

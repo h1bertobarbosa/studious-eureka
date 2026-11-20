@@ -77,15 +77,15 @@ tenant vazio (zeros) e sem token (401).
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| RES-01 | P1: Agregado | Implement | Pending |
-| RES-02 | P1: Agregado | Implement | Pending |
-| RES-03 | P1: Agregado | Implement | Pending |
-| RES-04 | P1: Agregado | Implement | Pending |
-| RES-05 | P1: Agregado | Implement | Pending |
-| RES-06 | P1: Agregado | Implement | Pending |
-| RES-07 | P1: Agregado | Implement | Pending |
-| RES-08 | P1: Agregado | Implement | Pending |
-| RES-09 | P1: Agregado | Implement | Pending |
+| RES-01 | P1: Agregado | Implement | Verified |
+| RES-02 | P1: Agregado | Implement | Verified |
+| RES-03 | P1: Agregado | Implement | Verified |
+| RES-04 | P1: Agregado | Implement | Verified |
+| RES-05 | P1: Agregado | Implement | Verified |
+| RES-06 | P1: Agregado | Implement | Verified |
+| RES-07 | P1: Agregado | Implement | Verified |
+| RES-08 | P1: Agregado | Implement | Verified |
+| RES-09 | P1: Agregado | Implement | Verified |
 
 **Coverage:** 9 total, 9 mapped to tasks, 0 unmapped
 

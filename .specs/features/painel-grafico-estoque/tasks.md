@@ -73,7 +73,7 @@ T1
 
 **Commit**: `feat(estoque): add tenant stock summary with session balances`
 
-**Status**: Draft
+**Status**: ✅ Complete (8/8 testes; 279/279 na suíte; build+format verdes)
 
 ---
 

@@ -40,12 +40,12 @@
 
 ## Handoff
 
-- **Feature**: cadastro público / estoqueVegetal/.specs/features/cadastro-publico e estoque-veg-app/.specs/features/cadastro-publico
-- **Phase / Task**: Complete; Verifier PASS (rodada 2, 2026-11-20)
-- **Completed**: POST /api/v1/contas provisiona tenant ativo + admin numa transação (Location /api/v1/usuarios/{id}); flag SIGNUP_ENABLED (ausente=true, false/inválido=403 antes da validação); validação por campo 400; 409 sem tenant órfão; rate limit 5/min/IP com Retry-After; 413 >16KiB; OpenAPI CreateConta + .http + .env.example. Frontend: /cadastro (publicOnly), SignUpView, createAccount, handoff pós-cadastro para /login com e-mail pré-preenchido e mensagem. 271 testes API (+24); 212 frontend (+25); sensor 7/7 morto na rodada 2; lições L-008/L-009 gravadas.
+- **Feature**: política de senha 6–20 / backend + frontend
+- **Phase / Task**: Complete (mudança transversal; specs atualizadas: cadastro-publico CAD-04/UICAD-03 e gestao-usuarios USR-02)
+- **Completed**: regra `< 6 or > 20` com mensagem "A senha deve ter entre 6 e 20 caracteres." em UsuarioEndpoints (criar/reset/própria senha) e ContaEndpoints (cadastro público); guard de senha atual em UsuarioService mantido em 128 para senhas legadas; .http atualizado; limites de teste 5/21 rejeitados e 6/20 aceitos; 271/271 + format verdes; commit 1d409b6.
 - **In-progress**: none
-- **Next step**: UAT de navegador já executado nesta sessão (fluxo completo verde); remova contas de teste locais se desejar (probe@example.com, browser@teste.com)
+- **Next step**: servidores locais estavam parados no fechamento; ao subir, conferir hint "Use entre 6 e 20 caracteres." nas telas
 - **Blockers**: none
-- **Runtime**: API local em execução já serve o novo endpoint (verificado via POST 201); banco preservado
+- **Runtime**: banco preservado; contas de teste anteriores (probe@example.com, browser@teste.com, policy probes não criados) seguem no banco local
 - **Branch**: master
-- **Uncommitted files**: relatórios/traceability de fechamento (commit docs a seguir)
+- **Uncommitted files**: none

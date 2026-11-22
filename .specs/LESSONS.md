@@ -44,6 +44,12 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: CAD-04 edge / tests/EstoqueVegetal.Api.Tests/Contas/ContaServiceTests.cs:16 (api-tests)
 - last seen: 2026-11-20T19:32:45Z
 
+### L-010 - When an aggregate returns record counts alongside sums, seed at least one zero-quantity row so tests catch filters that silently drop it from counts.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `Features/Estoque` · harmful: 0
+- features: painel-grafico-estoque
+- evidence: tests/EstoqueVegetal.Api.Tests/Estoque/EstoqueResumoTests.cs:24 (Features/Estoque)
+- last seen: 2026-11-21T00:06:23Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

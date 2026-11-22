@@ -93,6 +93,23 @@ public sealed class EstoqueResumoTests(PostgresFixture postgres)
     }
 
     [Fact]
+    public async Task Zero_volume_stock_stays_counted_with_zero_volume()
+    {
+        await using var factory = await SessaoTestHelpers.CreateFactoryAsync(postgres.ConnectionString);
+        await SeedClassificationAsync(factory, (20000, false), (0, false));
+        var (client, _) = await SessaoTestHelpers.AuthenticateAsync(factory);
+
+        var json = await client.GetFromJsonAsync<JsonElement>("/api/v1/estoques-liquidos/resumo");
+
+        Assert.Equal(2, json.GetProperty("totalRegistros").GetInt32());
+        Assert.Equal(2, json.GetProperty("preparacoesRegistros").GetInt32());
+        Assert.Equal(0, json.GetProperty("saldoRegistros").GetInt32());
+        Assert.Equal(20m, json.GetProperty("totalLitros").GetDecimal());
+        Assert.Equal(20m, json.GetProperty("preparacoesLitros").GetDecimal());
+        Assert.Equal(0m, json.GetProperty("saldoLitros").GetDecimal());
+    }
+
+    [Fact]
     public async Task Missing_token_is_unauthorized()
     {
         await using var factory = await SessaoTestHelpers.CreateFactoryAsync(postgres.ConnectionString);

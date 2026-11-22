@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 10,
+  "next_id": 11,
   "lessons": [
     {
       "id": "L-005",
@@ -94,6 +94,24 @@
       ],
       "created": "2026-11-20T19:32:45Z",
       "last_seen": "2026-11-20T19:32:45Z"
+    },
+    {
+      "id": "L-010",
+      "key": "surviving_mutant::when an aggregate returns record counts alongside sums seed at least one zero quantity row so tests catch filters that silently drop it from counts",
+      "text": "When an aggregate returns record counts alongside sums, seed at least one zero-quantity row so tests catch filters that silently drop it from counts.",
+      "signal": "surviving_mutant",
+      "scope": "Features/Estoque",
+      "status": "candidate",
+      "features": [
+        "painel-grafico-estoque"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "tests/EstoqueVegetal.Api.Tests/Estoque/EstoqueResumoTests.cs:24 (Features/Estoque)"
+      ],
+      "created": "2026-11-21T00:06:23Z",
+      "last_seen": "2026-11-21T00:06:23Z"
     }
   ]
 }

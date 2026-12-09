@@ -8,6 +8,7 @@ using EstoqueVegetal.Features.Estoque;
 using EstoqueVegetal.Features.Sessoes;
 using EstoqueVegetal.Features.Usuarios;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
@@ -17,6 +18,17 @@ using Microsoft.Extensions.Options;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
+
+// Atras do nginx do swarm: confia em X-Forwarded-For so de redes privadas (overlay),
+// com 1 salto. O nginx acrescenta o IP real ao final, entao valores forjados pelo
+// cliente ficam a esquerda e sao ignorados.
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.ForwardLimit = 1;
+    options.KnownIPNetworks.Add(System.Net.IPNetwork.Parse("10.0.0.0/8"));
+    options.KnownIPNetworks.Add(System.Net.IPNetwork.Parse("172.16.0.0/12"));
+});
 builder.Services.AddProblemDetails();
 
 var connectionString = builder.Configuration.GetConnectionString("Default");
@@ -113,6 +125,8 @@ builder.Services.AddRateLimiter(options =>
 });
 
 var app = builder.Build();
+
+app.UseForwardedHeaders();
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();

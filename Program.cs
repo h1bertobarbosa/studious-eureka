@@ -136,12 +136,21 @@ app.MapContaEndpoints();
 app.MapEstoqueLiquidoEndpoints();
 app.MapSessaoEndpoints();
 
-await using (var scope = app.Services.CreateAsyncScope())
+// `--migrate-only` aplica migrations + bootstrap e encerra (job do deploy).
+// Em producao, Database:MigrateOnStartup=false evita migrations concorrentes entre replicas.
+var migrateOnly = args.Contains("--migrate-only");
+if (migrateOnly || app.Configuration.GetValue("Database:MigrateOnStartup", true))
 {
+    await using var scope = app.Services.CreateAsyncScope();
     _ = scope.ServiceProvider.GetRequiredService<IOptions<JwtOptions>>().Value;
     await scope.ServiceProvider
         .GetRequiredService<DbInitializer>()
         .InitializeAsync();
+}
+
+if (migrateOnly)
+{
+    return;
 }
 
 await app.RunAsync();
